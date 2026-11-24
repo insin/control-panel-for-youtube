@@ -1,56 +1,26 @@
 {
   "scripts": {
-    "create-browser-action": "node ./scripts/create-browser-action.js",
-    "watch-options-html": "npx -y chokidar-cli options.html -c \"npm run create-browser-action\" --initial",
+    "dev:options": "soext preview options",
+    "create-browser-action": "soext popup",
+    "watch-options-html": "soext popup --watch",
     "create-store-description": "node ./scripts/create-store-description.mjs",
     "typecheck": "npx --yes -p typescript tsc -p jsconfig.json --noEmit && npx --yes -p typescript tsc -p scripts/jsconfig.json --noEmit",
-    "release": "node ./scripts/release.js",
-    "prebuild": "npm run create-browser-action",
-    "build": "node ./scripts/build.js",
-    "build-mv2": "node ./scripts/build.js 2",
-    "build-mv3": "node ./scripts/build.js 3",
-    "lint-mv2": "npm run copy-mv2 && web-ext lint",
-    "lint-mv3": "npm run copy-mv3 && web-ext lint",
-    "copy-mv2": "node ./scripts/copy.js manifest.mv2.json manifest.json",
-    "copy-mv3": "node ./scripts/copy.js manifest.mv3.json manifest.json",
-    "start": "npm run firefox",
-    "prefirefox": "npm run create-browser-action && npm run copy-mv2",
-    "firefox": "web-ext run --start-url https://www.youtube.com",
-    "prechrome": "npm run create-browser-action && npm run copy-mv3",
-    "chrome": "web-ext run --target chromium --start-url https://www.youtube.com",
-    "preedge": "npm run create-browser-action && npm run copy-mv3",
-    "edge": "web-ext run --target chromium --chromium-binary \"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe\" --start-url https://www.youtube.com",
-    "preedge-mac": "npm run create-browser-action && npm run copy-mv3",
-    "edge-mac": "web-ext run --target chromium --chromium-binary \"/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge\" --start-url https://www.youtube.com",
-    "preandroid": "npm run create-browser-action && npm run copy-mv2",
-    "android": "web-ext run -t firefox-android --firefox-apk org.mozilla.fenix"
-  },
-  "webExt": {
-    "ignoreFiles": [
-      "**/*",
-      "!_locales",
-      "!_locales/**",
-      "!icons",
-      "!icons/icon{16,32,48,64,96,128}{,-disabled}.png",
-      "!background.js",
-      "!browser_action.html",
-      "!content.js",
-      "!embed.js",
-      "!manifest.json",
-      "!NOTICE",
-      "!options-icon.png",
-      "!options-icon-disabled.png",
-      "!options.css",
-      "!options.html",
-      "!options.js",
-      "!page.js"
-    ]
+    "release": "soext version",
+    "build": "soext build",
+    "build-mv2": "soext build --mv 2",
+    "build-mv3": "soext build --mv 3",
+    "copy-mv2": "soext prepare --mv 2",
+    "copy-mv3": "soext prepare --mv 3",
+    "clean": "soext clean",
+    "locales:update": "soext locales update",
+    "locales:remove": "soext locales remove",
+    "translations:merge": "soext translations merge"
   },
   "devDependencies": {
+    "@soitis/soext": "0.0.1",
     "@types/chrome": "0.1.x",
+    "@types/node": "25.x",
     "@types/trusted-types": "2.x",
-    "clipboardy": "5.x",
-    "semver": "7.x",
-    "web-ext": "9.x"
+    "clipboardy": "5.x"
   }
 }

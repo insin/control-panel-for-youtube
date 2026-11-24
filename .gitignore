@@ -2,6 +2,7 @@
 .scratch
 TODO.md
 browser_action.html
+dist/
 manifest.json
 node_modules/
 scripts/**/translations.json
@@ -9,5 +10,4 @@ scripts/locales/desktop/*
 scripts/locales/locales.js
 scripts/locales/mobile/*
 scripts/locales/player-js/*
-web-ext-artifacts/
 wip/
