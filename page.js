@@ -3250,23 +3250,32 @@ const configureCss = (() => {
               display: block !important;
               white-space: nowrap;
               overflow: hidden;
-            }
-            .ytContentMetadataViewModelMetadataRow:has(> .ytContentMetadataViewModelLeadingIcon) > span {
-              vertical-align: middle;
+              & > span {
+                vertical-align: middle;
+              }
             }
             .ytContentMetadataViewModelDelimiter:has(+ .ytContentMetadataViewModelLeadingIcon) {
               display: block !important;
               height: 0;
             }
             /* Adjust bullet spacing when the delimiter contains whitespace */
-            .ytContentMetadataViewModelDelimiter:not(:empty):has(+ .ytContentMetadataViewModelMetadataTextLastPart) {
+            .ytContentMetadataViewModelLeadingIcon + .ytContentMetadataViewModelMetadataText + .ytContentMetadataViewModelDelimiter:not(:empty) {
               margin-left: 2px;
             }
           }
-          yt-lockup-view-model .ytContentMetadataViewModelDelimiter:has(+ .ytContentMetadataViewModelMetadataTextLastPart) {
+          yt-lockup-view-model .ytContentMetadataViewModelLeadingIcon + .ytContentMetadataViewModelMetadataText + .ytContentMetadataViewModelDelimiter {
             /* Restore the bullet between views and date */
             &::after {
               content: "•";
+            }
+          }
+          /* Fix excess spacing between collaborator channel names */
+          yt-lockup-view-model .ytContentMetadataViewModelMetadataRow:first-child {
+            & > .ytContentMetadataViewModelMetadataText:first-child + .ytContentMetadataViewModelDelimiter:empty {
+              margin: 0 2px;
+            }
+            & > .ytContentMetadataViewModelMetadataText:first-child + .ytContentMetadataViewModelIcon + .ytContentMetadataViewModelDelimiter:empty {
+              margin: 0 1px;
             }
           }
         `)
