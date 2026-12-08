@@ -6,5 +6,5 @@
     "target": "es2024",
     "types": ["node"]
   },
-  "include": ["*.js", "locales/*.js"]
+  "include": ["**/*.mjs"]
 }

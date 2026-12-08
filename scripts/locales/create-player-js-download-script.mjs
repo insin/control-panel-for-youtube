@@ -1,5 +1,5 @@
-const fs = require('fs')
-const path = require('path')
+import fs from 'node:fs'
+import path from 'node:path'
 
 const userAgent =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36'
@@ -13,15 +13,15 @@ user_agent=${quoteForShell(userAgent)}
 downloads=(
 `
 
-for (let file of fs.readdirSync('./desktop')) {
+for (const file of fs.readdirSync('./desktop')) {
   if (!file.endsWith('.html')) continue
 
-  let localeCode = file.slice(0, -'.html'.length)
-  let html = fs.readFileSync(path.join('desktop', file), 'utf8')
-  let match = html.match(/"PLAYER_JS_URL":"((?:\\.|[^"\\])+)"/)
+  const localeCode = file.slice(0, -'.html'.length)
+  const html = fs.readFileSync(path.join('desktop', file), 'utf8')
+  const match = html.match(/"PLAYER_JS_URL":"((?:\\.|[^"\\])+)"/)
 
   if (!match) {
-    console.log('could not find PLAYER_JS_URL', {file, localeCode})
+    console.log('could not find PLAYER_JS_URL', { file, localeCode })
     continue
   }
 

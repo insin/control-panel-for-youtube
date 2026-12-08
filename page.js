@@ -1,14 +1,9 @@
 void function() {
 
-//#region Default config
+//#region Default settings
 let prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-/** @type {import("./types").SiteConfig} */
-let defaultConfig = {
-  enabled: true,
-  debug: false,
-  debugLogGetElementStats: false,
-  debugLogGridObservers: false,
-  debugManualHiding: false,
+/** @type {import("./types").PageSettings} */
+const DEFAULT_SETTINGS = {
   blockAds: true,
   disableAIGeneratedChapters: true,
   disableAmbientMode: true,
@@ -123,44 +118,6 @@ let defaultConfig = {
   mobileGridView: true,
 }
 //#endregion
-
-let debug = false
-let debugLogGetElementStats = false
-let debugLogGridObservers = false
-let debugManualHiding = false
-
-let mobile = location.hostname == 'm.youtube.com'
-let desktop = !mobile
-/** @type {import("./types").Version} */
-let version = mobile ? 'mobile' : 'desktop'
-/** @type {string} */
-let lang = document.documentElement.lang || ''
-let loggedIn = /(^|; )SID=/.test(document.cookie)
-
-function log(...args) {
-  if (debug) {
-    console.log('🙋', ...args)
-  }
-}
-
-function warn(...args) {
-  if (debug) {
-    console.log('❗️', ...args)
-  }
-}
-
-/** @type {import("./types").SiteConfigKey[]} */
-const cachedConfigKeys = [
-  'blockAds',
-  'debug',
-  'disableAIGeneratedChapters',
-  'enabled',
-  'hideExperiencingInterruptions',
-  'playerRemoveDelhiExperimentFlags',
-  'revertWatchLayout',
-]
-/** @type {import("./types").SiteConfig} */
-let config = {...defaultConfig}
 
 //#region Locales
 /**
@@ -1000,13 +957,9 @@ const locales = {
     SHORTS: 'Okufushane',
   },
 }
+//#endregion
 
-
-const langCodes = lang.split('-')
-  .map((_, index, parts) => parts.slice(0, parts.length - index).join('-'))
-  .filter(langCode => Object.hasOwn(locales, langCode))
-  .concat('en')
-
+//#region Locale functions
 /**
  * @param {import("./types").LocaleKey} code
  * @returns {string}
@@ -1030,6 +983,15 @@ function getYtString(...keys) {
 //#endregion
 
 //#region Constants
+/** @type {import('./types').UserSettingsKey[]} */
+const cachedSettingsKeys = [
+  'blockAds',
+  'disableAIGeneratedChapters',
+  'hideExperiencingInterruptions',
+  'playerRemoveDelhiExperimentFlags',
+  'revertWatchLayout',
+]
+
 const ANIMATE_HIDE_DURATION_MS = 350
 const UNDO_HIDE_DELAY_MS = 5000
 
@@ -1080,6 +1042,31 @@ const URL_CHANNEL_TAB_RE = /\/(featured|videos|shorts|streams|podcasts|playlists
 //#endregion
 
 //#region State
+let enabled = true
+let debug = false
+let debugLogGetElementStats = false
+let debugLogGridObservers = false
+let debugManualHiding = false
+
+let mobile = location.hostname == 'm.youtube.com'
+let desktop = !mobile
+/** @type {import("./types").Version} */
+let version = mobile ? 'mobile' : 'desktop'
+/** @type {string} */
+let lang = document.documentElement.lang || ''
+let loggedIn = /(^|; )SID=/.test(document.cookie)
+
+const langCodes = lang.split('-')
+  .map((_, index, parts) => parts.slice(0, parts.length - index).join('-'))
+  .filter(langCode => Object.hasOwn(locales, langCode))
+  .concat('en')
+
+/** @type {import("./types").PageSettings} */
+let settings
+
+/** @type {BroadcastChannel} */
+let channel
+
 /** @type {HTMLElement} */
 let $lastClickedElement
 /** @type {number} */
@@ -1102,6 +1089,20 @@ let pageObservers = new Map()
 let playbackController = null
 /** @type {boolean} */
 let realDocumentHidden
+//#endregion
+
+//#region Logging
+function log(...args) {
+  if (debug) {
+    console.log('🙋', ...args)
+  }
+}
+
+function warn(...args) {
+  if (debug) {
+    console.log('❗️', ...args)
+  }
+}
 //#endregion
 
 //#region Utilities
@@ -1281,8 +1282,8 @@ function getElement(selector, {
 
 function getGridPagesNeedingGhostCardFix() {
   return [
-    !config.displayHomeGridAsList && 'home',
-    !config.displaySubscriptionsGridAsList && 'subscriptions',
+    !settings.displayHomeGridAsList && 'home',
+    !settings.displaySubscriptionsGridAsList && 'subscriptions',
   ].filter(Boolean)
 }
 
@@ -1301,17 +1302,17 @@ function channelsMatch(channel, other) {
 
 /** @param {import("./types").Channel} channel */
 function isChannelHidden(channel) {
-  return config.hiddenChannels.some(hiddenChannel => channelsMatch(channel, hiddenChannel))
+  return settings.hiddenChannels.some(hiddenChannel => channelsMatch(channel, hiddenChannel))
 }
 
 /** @param {import("./types").Channel} channel */
 function toggleHiddenChannel(channel) {
   if (isChannelHidden(channel)) {
     log('unhiding channel', channel)
-    config.hiddenChannels = config.hiddenChannels.filter(hiddenChannel => !channelsMatch(channel, hiddenChannel))
+    settings.hiddenChannels = settings.hiddenChannels.filter(hiddenChannel => !channelsMatch(channel, hiddenChannel))
   } else {
     log('hiding channel', channel)
-    config.hiddenChannels.unshift(channel)
+    settings.hiddenChannels.unshift(channel)
   }
 }
 
@@ -1457,7 +1458,7 @@ const configureCss = (() => {
 
   return function configureCss() {
     configureTranslationCss()
-    if (!config.enabled) {
+    if (!enabled) {
       log('removing main stylesheet')
       $style?.remove()
       $style = null
@@ -1491,7 +1492,7 @@ const configureCss = (() => {
     let hideCssSelectors = []
     let manualHideRules = []
 
-    if (config.disableAmbientMode) {
+    if (settings.disableAmbientMode) {
       if (desktop) {
         hideCssSelectors.push('#cinematics, #cinematic-container.ytd-reel-video-renderer')
       }
@@ -1500,7 +1501,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.disableAutoplay) {
+    if (settings.disableAutoplay) {
       if (desktop) {
         hideCssSelectors.push('button[data-tooltip-target-id="ytp-autonav-toggle-button"]')
       }
@@ -1509,7 +1510,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.disableHomeFeed && loggedIn) {
+    if (settings.disableHomeFeed && loggedIn) {
       if (desktop) {
         hideCssSelectors.push(
           // Prevent flash of content while redirecting
@@ -1529,7 +1530,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideAI) {
+    if (settings.hideAI) {
       if (desktop) {
         hideCssSelectors.push(
           // Summary in Search and under video
@@ -1545,7 +1546,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideAskButton) {
+    if (settings.hideAskButton) {
       // Requires certain regions, e.g. en-US
       if (desktop) {
         hideCssSelectors.push(`yt-button-view-model:has(path[d="${Svgs.GEMINI_PATH_DESKTOP}"])`)
@@ -1555,7 +1556,7 @@ const configureCss = (() => {
       }
     }
 
-    if (desktop && config.hideAskYouTubeSearch) {
+    if (desktop && settings.hideAskYouTubeSearch) {
       cssRules.push(`
         /* Hide Ask YouTube and its suggested prompts */
         yt-searchbox [client-ve-type="307188"],
@@ -1600,7 +1601,7 @@ const configureCss = (() => {
       `)
     }
 
-    if (config.hideAutoDubbed) {
+    if (settings.hideAutoDubbed) {
       const autoDubbedSvgPath = 'path[d="M19.4.2a1 1 0 00-.2 1.4 9 9 0 01-.022 10.83 1 1 0 001.595 1.206A11 11 0 0020.8.4a1 1 0 00-1.4-.2ZM10 2a5 5 0 100 10 5 5 0 000-10Zm6.17.3a1 1 0 00-.028 1.414c.895.932 1.365 2.114 1.358 3.312-.006 1.199-.49 2.378-1.396 3.302a1.001 1.001 0 101.427 1.4c1.257-1.281 1.959-2.953 1.969-4.69.009-1.738-.673-3.416-1.916-4.71A1 1 0 0016.17 2.3ZM10 13a8 8 0 00-8 8 1 1 0 001 1h14l.102-.005A1 1 0 0018 21a8 8 0 00-8-8Z"]'
       if (desktop) {
         hideCssSelectors.push(
@@ -1620,7 +1621,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideChannelBanner) {
+    if (settings.hideChannelBanner) {
       if (desktop) {
         hideCssSelectors.push('ytd-browse[page-subtype="channels"] #page-header-banner')
       }
@@ -1629,7 +1630,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideChannelWatermark) {
+    if (settings.hideChannelWatermark) {
       if (desktop) {
         hideCssSelectors.push(
           '.annotation.iv-branding',
@@ -1642,7 +1643,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideCollaborations) {
+    if (settings.hideCollaborations) {
       if (desktop) {
         hideCssSelectors.push(
           'ytd-browse[page-subtype="subscriptions"] ytd-rich-item-renderer:has(yt-avatar-stack-view-model)'
@@ -1656,7 +1657,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideHomeCategories) {
+    if (settings.hideHomeCategories) {
       if (desktop) {
         hideCssSelectors.push('ytd-browse[page-subtype="home"] #header')
         // Remove the hidden header's height from the frosted glass element
@@ -1672,8 +1673,8 @@ const configureCss = (() => {
     }
 
     // We only hide channels in Home, Search and Related videos
-    if (config.hideChannels) {
-      if (config.hiddenChannels.length > 0) {
+    if (settings.hideChannels) {
+      if (settings.hiddenChannels.length > 0) {
         manualHideRules.push({selector: `.${Classes.HIDE_CHANNEL}`, reason: 'blocked channel'})
       }
       if (desktop) {
@@ -1761,7 +1762,7 @@ const configureCss = (() => {
       hideCssSelectors.push('#cpfyt-hide-channel-menu-item')
     }
 
-    if (config.hideCommentGifs) {
+    if (settings.hideCommentGifs) {
       if (desktop) {
         hideCssSelectors.push('ytd-comment-view-model ytw-comment-image-attachment-view-model')
       }
@@ -1770,7 +1771,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideComments) {
+    if (settings.hideComments) {
       if (desktop) {
         hideCssSelectors.push(
           '#comments',
@@ -1791,7 +1792,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideHiddenVideos) {
+    if (settings.hideHiddenVideos) {
       cssRules.push(`
         .cpfyt-pie {
           --cpfyt-pie-delay: 0ms;
@@ -1864,7 +1865,7 @@ const configureCss = (() => {
       manualHideRules.push({selector: `.${Classes.HIDE_HIDDEN}`, reason: 'dismissed'})
     }
 
-    if (config.hideInfoPanels) {
+    if (settings.hideInfoPanels) {
       if (desktop) {
         hideCssSelectors.push(
           // Search
@@ -1885,7 +1886,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideLive) {
+    if (settings.hideLive) {
       if (desktop) {
         hideCssSelectors.push(
           // Grid item (Home, Subscriptions)
@@ -1914,11 +1915,11 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideLowViews) {
+    if (settings.hideLowViews) {
       manualHideRules.push({selector: `.${Classes.HIDE_LOW_VIEWS}`, reason: 'low views'})
     }
 
-    if (config.hideMembersOnly) {
+    if (settings.hideMembersOnly) {
       if (desktop) {
         hideCssSelectors.push(
           // Grid item (Home, Subscriptions, Channel videos tab)
@@ -1961,7 +1962,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideMetadata) {
+    if (settings.hideMetadata) {
       if (desktop) {
         hideCssSelectors.push(
           // Top-right controls which link to metadata
@@ -1989,7 +1990,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideMixes) {
+    if (settings.hideMixes) {
       if (desktop) {
         hideCssSelectors.push(
           // Chip in Home
@@ -2018,7 +2019,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideMoviesAndTV) {
+    if (settings.hideMoviesAndTV) {
       if (desktop) {
         hideCssSelectors.push(
           // Home
@@ -2042,7 +2043,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideNextButton) {
+    if (settings.hideNextButton) {
       if (desktop) {
         // Hide the Next by default so it doesn't flash in and out of visibility
         // Show Next if Previous is enabled (e.g. when viewing a playlist video)
@@ -2057,7 +2058,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hidePlaylists) {
+    if (settings.hidePlaylists) {
       if (desktop) {
         hideCssSelectors.push(
           // Home
@@ -2080,7 +2081,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hidePremiumUpsells) {
+    if (settings.hidePremiumUpsells) {
       if (desktop && !isDesktopPremium()) {
         hideCssSelectors.push(
           // Sidebar item
@@ -2104,16 +2105,16 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideRelated) {
+    if (settings.hideRelated) {
       if (desktop) {
-        hideCssSelectors.push(config.hideRelatedBelow ? '#below #related' : '#related')
+        hideCssSelectors.push(settings.hideRelatedBelow ? '#below #related' : '#related')
       }
       if (mobile) {
         hideCssSelectors.push('ytm-item-section-renderer[section-identifier="related-items"]')
       }
     }
 
-    if (config.hideShareThanksClip) {
+    if (settings.hideShareThanksClip) {
       if (desktop) {
         hideCssSelectors.push(
           // Video buttons
@@ -2146,7 +2147,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideShorts) {
+    if (settings.hideShorts) {
       hideCssSelectors.push('.HideShorts')
       if (desktop) {
         hideCssSelectors.push(
@@ -2197,19 +2198,19 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideShortsMusicLink) {
+    if (settings.hideShortsMusicLink) {
       hideCssSelectors.push(`.ytReelMetapanelViewModelMetapanelItem:has(path[d="${Svgs.SHORTS_MUSIC_PATH}"])`)
     }
 
-    if (config.hideShortsRelatedLink) {
+    if (settings.hideShortsRelatedLink) {
       hideCssSelectors.push('.ytReelMetapanelViewModelMetapanelItem:has(> :is(yt-reel-carousel-view-model, yt-reel-multi-format-link-view-model))')
     }
 
-    if (config.hideShortsSuggestedActions) {
+    if (settings.hideShortsSuggestedActions) {
       hideCssSelectors.push('yt-shorts-suggested-action-view-model')
     }
 
-    if (config.hideSponsored) {
+    if (settings.hideSponsored) {
       if (desktop) {
         hideCssSelectors.push(
           // Big ads and promos on Home screen
@@ -2267,11 +2268,11 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideStreamed) {
+    if (settings.hideStreamed) {
       manualHideRules.push({selector: `.${Classes.HIDE_STREAMED}`, reason: 'streamed'})
     }
 
-    if (config.hideSuggestedSections) {
+    if (settings.hideSuggestedSections) {
       if (desktop) {
         hideCssSelectors.push(
           // Shelves in Home
@@ -2313,7 +2314,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideThumbnailBadges) {
+    if (settings.hideThumbnailBadges) {
       if (desktop) {
         hideCssSelectors.push(
           // Related
@@ -2335,7 +2336,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideUpcoming) {
+    if (settings.hideUpcoming) {
       if (desktop) {
         hideCssSelectors.push(
           // Grid item
@@ -2354,7 +2355,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideVoiceSearch) {
+    if (settings.hideVoiceSearch) {
       if (desktop) {
         hideCssSelectors.push(
           '#voice-search-button',
@@ -2374,23 +2375,23 @@ const configureCss = (() => {
       }
     }
 
-    if (config.hideWatched) {
+    if (settings.hideWatched) {
       manualHideRules.push({selector: `.${Classes.HIDE_WATCHED}`, reason: 'watched'})
     }
 
-    if (config.playerHideFullScreenMoreActions) {
+    if (settings.playerHideFullScreenMoreActions) {
       if (desktop) {
         hideCssSelectors.push('yt-player-quick-action-buttons button:has([d="M6 10a2 2 0 100 4 2 2 0 000-4Zm6 0a2 2 0 100 4 2 2 0 000-4Zm6 0a2 2 0 100 4 2 2 0 000-4Z"])')
       }
     }
 
-    if (config.playerHideFullScreenMoreVideos) {
+    if (settings.playerHideFullScreenMoreVideos) {
       if (mobile) {
         hideCssSelectors.push('.fullscreen-watch-next-entrypoint-wrapper')
       }
     }
 
-    if (config.playerHideFullScreenControls) {
+    if (settings.playerHideFullScreenControls) {
       if (desktop) {
         hideCssSelectors.push(
           // Top right
@@ -2404,7 +2405,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.playerHideFullScreenControls && config.playerHideFullScreenMoreVideos) {
+    if (settings.playerHideFullScreenControls && settings.playerHideFullScreenMoreVideos) {
       if (mobile) {
         cssRules.push(`
           /* Move full screen progress bar down when hiding all controls under it */
@@ -2418,7 +2419,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.playerHideFullScreenVoting) {
+    if (settings.playerHideFullScreenVoting) {
       if (desktop) {
          hideCssSelectors.push('yt-player-quick-action-buttons :is(like-button-view-model, dislike-button-view-model)')
       }
@@ -2427,7 +2428,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.showFullVideoTitles) {
+    if (settings.showFullVideoTitles) {
       if (desktop) {
         cssRules.push(`
           #video-title,
@@ -2455,7 +2456,7 @@ const configureCss = (() => {
       }
     }
 
-    if (config.useSquareCorners) {
+    if (settings.useSquareCorners) {
       if (desktop) {
         cssRules.push(`
           /* Thumbnails */
@@ -2535,8 +2536,8 @@ const configureCss = (() => {
       // Fix spaces & gaps caused by left gutter margin on first column items
       // when we hide videos in grids.
       let gridPagesToFix = [
-        !config.displayHomeGridAsList && 'home',
-        !config.displaySubscriptionsGridAsList && 'subscriptions',
+        !settings.displayHomeGridAsList && 'home',
+        !settings.displaySubscriptionsGridAsList && 'subscriptions',
       ].filter(Boolean)
       cssRules.push(`
         ${gridPagesToFix.length > 0 ? `ytd-browse:is(${gridPagesToFix.map(page => `[page-subtype="${page}"]`).join(', ')}),` : ''}
@@ -2555,7 +2556,7 @@ const configureCss = (() => {
       `)
 
       let gridPagesNeedingGhostCardFix = getGridPagesNeedingGhostCardFix()
-      if (config.fixGhostCards && gridPagesNeedingGhostCardFix.length > 0) {
+      if (settings.fixGhostCards && gridPagesNeedingGhostCardFix.length > 0) {
         let pageSelector = `ytd-browse:is(${gridPagesNeedingGhostCardFix.map(page => `[page-subtype="${page}"]`).join(', ')})`
         cssRules.push(`
           ${pageSelector} {
@@ -2596,10 +2597,10 @@ const configureCss = (() => {
         `)
       }
 
-      if (!config.addTakeSnapshot) {
+      if (!settings.addTakeSnapshot) {
         hideCssSelectors.push('#cpfyt-snaphot-menu-item')
       }
-      if (config.disableThemedHover) {
+      if (settings.disableThemedHover) {
         cssRules.push(`
           /* Videos */
           .ytLockupViewModelHost {
@@ -2628,8 +2629,8 @@ const configureCss = (() => {
         `)
       }
       let gridsToList = [
-        config.displayHomeGridAsList && 'home',
-        config.displaySubscriptionsGridAsList && 'subscriptions',
+        settings.displayHomeGridAsList && 'home',
+        settings.displaySubscriptionsGridAsList && 'subscriptions',
       ].filter(Boolean)
       if (gridsToList.length > 0) {
         let gridAsListPageSelector = `ytd-browse:is(${gridsToList.map(page => `[page-subtype="${page}"]`).join(', ')})`
@@ -2732,7 +2733,7 @@ const configureCss = (() => {
             }
           }
         `)
-        if (config.displayHomeGridAsList) {
+        if (settings.displayHomeGridAsList) {
           // Align chips with list items
           cssRules.push(`
             ytd-browse:is([page-subtype="home"]) {
@@ -2742,7 +2743,7 @@ const configureCss = (() => {
             }
           `)
         }
-        if (config.showChannelHeadersInListView) {
+        if (settings.showChannelHeadersInListView) {
           // Move channel avatar and name up above the thumbnail
           cssRules.push(`
             ${gridAsListPageSelector} {
@@ -2808,7 +2809,7 @@ const configureCss = (() => {
                 .ytDismissibleItemAspectRatio16By9 {
                   min-height: 178px;
                 }
-                ${config.showViewsOnSeparateLine ? `
+                ${settings.showViewsOnSeparateLine ? `
                 /* Hide verified badge when displaying views on a separate line */
                 .ytContentMetadataViewModelMetadataRow:first-child:has(> .ytContentMetadataViewModelLeadingIcon) > .ytContentMetadataViewModelIcon {
                   display: none;
@@ -2833,9 +2834,9 @@ const configureCss = (() => {
           `)
         }
       }
-      if (config.fullSizeTheaterMode) {
+      if (settings.fullSizeTheaterMode) {
         // TODO Observe current theater mode state to get rid of these :has()
-        if (config.fullSizeTheaterModeHideHeader) {
+        if (settings.fullSizeTheaterModeHideHeader) {
           cssRules.push(`
             #content.ytd-app:has(> #page-manager > ytd-watch-flexy[role="main"][theater]:not([fullscreen])) {
               /* Lower the container - allow's Vivaldi's PiP control to be used */
@@ -2883,7 +2884,7 @@ const configureCss = (() => {
           `)
         }
       }
-      if (config.fullWidthChannelPage) {
+      if (settings.fullWidthChannelPage) {
         cssRules.push(`
           ytd-browse[page-subtype="channels"] {
             #page-header.ytd-tabbed-page-header {
@@ -2913,10 +2914,10 @@ const configureCss = (() => {
           }
         `)
       }
-      if (config.hideChat) {
+      if (settings.hideChat) {
         // Full screen button
         hideCssSelectors.push(`yt-player-quick-action-buttons > toggle-button-view-model:has(path[d="${Svgs.CHAT_PATH}"])`)
-        if (config.hideChatFullScreen) {
+        if (settings.hideChatFullScreen) {
           // Only hide full screen side panel when chat is open
           hideCssSelectors.push('ytd-watch-flexy[fullscreen][live-chat-present-and-expanded] #panels-full-bleed-container')
         } else {
@@ -2930,14 +2931,14 @@ const configureCss = (() => {
           )
         }
       }
-      if (config.hideEndCards) {
+      if (settings.hideEndCards) {
         hideCssSelectors.push(
           '#movie_player .ytp-ce-element',
           // Hide YouTube's own new Hide button
           '#movie_player .ytp-ce-hide-button-container',
         )
       }
-      if (config.hideEndVideos) {
+      if (settings.hideEndVideos) {
         hideCssSelectors.push(
           '#movie_player .ytp-endscreen-content',
           '#movie_player .ytp-endscreen-previous',
@@ -2945,7 +2946,7 @@ const configureCss = (() => {
           '#movie_player.ended-mode .ytp-fullscreen-grid-stills-container',
         )
       }
-      if (config.hideExperiencingInterruptions) {
+      if (settings.hideExperiencingInterruptions) {
         hideCssSelectors.push('.ExperiencingInterruptions')
       } else {
         // Hide "Find out why" link
@@ -2954,10 +2955,10 @@ const configureCss = (() => {
           '.ExperiencingInterruptions .snackbarViewModelButtonClassWrapper',
         )
       }
-      if (config.hideJumpAheadButton) {
+      if (settings.hideJumpAheadButton) {
         hideCssSelectors.push('#movie_player .ytp-timely-actions-content')
       }
-      if (config.hideMerchEtc) {
+      if (settings.hideMerchEtc) {
         hideCssSelectors.push(
           // Tickets
           '#ticket-shelf',
@@ -2967,13 +2968,13 @@ const configureCss = (() => {
           '#offer-module',
         )
       }
-      if (config.hideCreateButton) {
+      if (settings.hideCreateButton) {
         hideCssSelectors.push('#buttons.ytd-masthead > ytd-button-renderer:has(+ ytd-notification-topbar-button-renderer)')
       }
-      if (config.hideNotifications) {
+      if (settings.hideNotifications) {
         hideCssSelectors.push('ytd-notification-topbar-button-renderer')
       }
-      if (config.hideSidebarWhenEmpty) {
+      if (settings.hideSidebarWhenEmpty) {
         cssRules.push(`
           #secondary:has(> #secondary-inner.cpfyt-empty) {
             width: 0 !important;
@@ -2983,7 +2984,7 @@ const configureCss = (() => {
           }
         `)
       }
-      if (config.hideShortsMetadataUntilHover) {
+      if (settings.hideShortsMetadataUntilHover) {
         cssRules.push(`
           .reel-video-in-sequence-new:not([extract-overlay]) {
             yt-reel-player-overlay-view-model > .ytReelPlayerOverlayViewModelMetadataContainer {
@@ -2997,20 +2998,20 @@ const configureCss = (() => {
           }
         `)
       }
-      if (config.hideShortsRemixButton) {
+      if (settings.hideShortsRemixButton) {
         hideCssSelectors.push(
           '#remix-button.ytd-reel-player-overlay-renderer',
           // New UI
           'reel-action-bar-view-model > button-view-model:nth-of-type(3)',
         )
       }
-      if (config.hideSubscriptionsLatestBar) {
+      if (settings.hideSubscriptionsLatestBar) {
         hideCssSelectors.push(
           'ytd-browse[page-subtype="subscriptions"] ytd-rich-grid-renderer > #contents > ytd-rich-section-renderer:first-child'
         )
       }
-      if (!config.hideShorts && config.minimumShortsPerRow != 'auto') {
-        let shortsPerRow = Number(config.minimumShortsPerRow)
+      if (!settings.hideShorts && settings.minimumShortsPerRow != 'auto') {
+        let shortsPerRow = Number(settings.minimumShortsPerRow)
         // Don't override the number of items if YouTube wants to show more
         let exclude = []
         for (let i = 6; i > shortsPerRow; i--) {
@@ -3036,10 +3037,10 @@ const configureCss = (() => {
         //   hideCssSelectors.push('ytd-browse[page-subtype="subscriptions"] ytd-rich-shelf-renderer[is-shorts] .expand-collapse-button')
         // }
       }
-      if (config.hideViewsIcon) {
+      if (settings.hideViewsIcon) {
         hideCssSelectors.push(`.ytContentMetadataViewModelLeadingIcon:has(path[d="${Svgs.VIEWS_ICON_PATH}"])`)
       }
-      if (config.revertWatchLayout) {
+      if (settings.revertWatchLayout) {
         cssRules.push(`
           ytd-watch-flexy {
             --ytd-watch-flexy-fixed-side-menu-width: 0 !important;
@@ -3047,7 +3048,7 @@ const configureCss = (() => {
         `)
         hideCssSelectors.push('#fixed-side-menu')
       }
-      if (config.playerControlsBg == 'transparent') {
+      if (settings.playerControlsBg == 'transparent') {
         cssRules.push(`
           .ytp-delhi-modern {
             .ytp-left-controls > :is(button, a, .ytp-volume-area),
@@ -3065,7 +3066,7 @@ const configureCss = (() => {
           }
         `)
       }
-      if (config.playerControlsBg == 'blur') {
+      if (settings.playerControlsBg == 'blur') {
         cssRules.push(`
           #movie_player {
             --yt-frosted-glass-backdrop-filter-override: unset !important;
@@ -3075,7 +3076,7 @@ const configureCss = (() => {
           }
         `)
       }
-      if (config.playerFixFullScreenButton) {
+      if (settings.playerFixFullScreenButton) {
         cssRules.push(`
           .ytp-delhi-modern {
             /* Make overflow area clickable */
@@ -3092,10 +3093,10 @@ const configureCss = (() => {
           }
         `)
       }
-      if (config.playerHideFullScreenTitle) {
+      if (settings.playerHideFullScreenTitle) {
         hideCssSelectors.push('.ytp-fullscreen-metadata')
       }
-      if (config.removePink) {
+      if (settings.removePink) {
         cssRules.push(`
           .ytp-play-progress,
           #progress.ytd-thumbnail-overlay-resume-playback-renderer,
@@ -3111,7 +3112,7 @@ const configureCss = (() => {
           }
         `)
       }
-      if (config.restoreMiniplayerButton) {
+      if (settings.restoreMiniplayerButton) {
         hideCssSelectors.push('ytd-watch-flexy[fullscreen] #cpfyt-miniplayer-button')
         cssRules.push(`
           #cpfyt-miniplayer-button {
@@ -3141,7 +3142,7 @@ const configureCss = (() => {
       } else {
         hideCssSelectors.push('#cpfyt-miniplayer-button')
       }
-      if (config.revertGiantRelated) {
+      if (settings.revertGiantRelated) {
         cssRules.push(`
           /* Reduce width of secondary sidebar (from 550px when 2 column grid is being used) */
           ytd-watch-flexy #secondary {
@@ -3208,7 +3209,7 @@ const configureCss = (() => {
           }
         `)
       }
-      if (config.revertSidebarOrder) {
+      if (settings.revertSidebarOrder) {
         cssRules.push(`
           #sections.ytd-guide-renderer[cpfyt-subscriptions-first] {
             display: flex;
@@ -3228,7 +3229,7 @@ const configureCss = (() => {
           }
         `)
       }
-      if (config.searchThumbnailSize != 'large') {
+      if (settings.searchThumbnailSize != 'large') {
         cssRules.push(`
           ytd-search ytd-video-renderer ytd-thumbnail.ytd-video-renderer,
           ytd-search ytd-movie-renderer .thumbnail-container.ytd-movie-renderer,
@@ -3238,11 +3239,11 @@ const configureCss = (() => {
               medium: 420,
               small: 360,
               xsmall: 280,
-            }[config.searchThumbnailSize]}px !important;
+            }[settings.searchThumbnailSize]}px !important;
           }
         `)
       }
-      if (config.showViewsOnSeparateLine) {
+      if (settings.showViewsOnSeparateLine) {
         cssRules.push(`
           ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"], [page-subtype="channels"]) ytd-rich-item-renderer:not([is-slim-media]) {
             /* Show views on a separate line */
@@ -3280,15 +3281,15 @@ const configureCss = (() => {
           }
         `)
       }
-      if (loggedIn && config.tidyGuideSidebar) {
+      if (loggedIn && settings.tidyGuideSidebar) {
         hideCssSelectors.push(
           // Explore / More from YouTube / Report History
           '#sections.ytd-guide-renderer :is([cpfyt-section="explore"], [cpfyt-section="more-from-youtube"], [cpfyt-section="report-history"])',
           // Footer
           '#footer.ytd-guide-renderer',
         )
-        if (config.hideSidebarSubscriptions) {
-          if (config.restoreSidebarSubscriptionsLink) {
+        if (settings.hideSidebarSubscriptions) {
+          if (settings.restoreSidebarSubscriptionsLink) {
             // Hide the entire section if we moved the Subscriptions header up
             hideCssSelectors.push('#sections.ytd-guide-renderer [cpfyt-section="subscriptions"]')
           } else {
@@ -3299,7 +3300,7 @@ const configureCss = (() => {
           }
         }
         // Remove the bottom botder on the last visible section
-        let lastVisibleSection = (!config.revertSidebarOrder || config.hideSidebarSubscriptions && config.restoreSidebarSubscriptionsLink) ? 'you' : 'subscriptions'
+        let lastVisibleSection = (!settings.revertSidebarOrder || settings.hideSidebarSubscriptions && settings.restoreSidebarSubscriptionsLink) ? 'you' : 'subscriptions'
         cssRules.push(`#sections.ytd-guide-renderer > .ytd-guide-renderer[cpfyt-section="${lastVisibleSection}"] { border-bottom: none; }`)
       }
     }
@@ -3307,14 +3308,14 @@ const configureCss = (() => {
 
     //#region Mobile-only
     if (mobile) {
-      if (config.hideExploreButton) {
+      if (settings.hideExploreButton) {
         // Explore button on Home screen
         hideCssSelectors.push('ytm-chip-cloud-chip-renderer[chip-style="STYLE_EXPLORE_LAUNCHER_CHIP"]')
       }
-      if (config.hideHomePosts) {
+      if (settings.hideHomePosts) {
         hideCssSelectors.push('.tab-content[tab-identifier="FEwhat_to_watch"] ytm-rich-section-renderer:has(> div > ytm-backstage-post-thread-renderer)')
       }
-      if (config.hideOpenApp) {
+      if (settings.hideOpenApp) {
         hideCssSelectors.push(
           // The user menu is replaced with "Open App" on videos when logged out
           'html.watch-scroll .mobile-topbar-header-sign-in-button',
@@ -3323,18 +3324,18 @@ const configureCss = (() => {
           // The last item in the full screen menu is Open App
           '#menu .multi-page-menu-system-link-list:has(+ ytm-privacy-tos-footer-renderer)',
         )
-        if (!config.redirectShorts) {
+        if (!settings.redirectShorts) {
           hideCssSelectors.push(
             // Open in App menu item in Shorts
             'ytm-menu-navigation-item-renderer:has(path[d="M21 21H3V3h9v1H4v16h16v-8h1v9zM15 3v1h4.32l-8.03 8.03.71.71 8-8V9h1V3h-6z"])',
           )
         }
       }
-      if (config.hideSubscriptionsChannelList) {
+      if (settings.hideSubscriptionsChannelList) {
         // Channel list at top of Subscriptions
         hideCssSelectors.push('.tab-content[tab-identifier="FEsubscriptions"] ytm-channel-list-sub-menu-renderer')
       }
-      if (config.mobileGridView) {
+      if (settings.mobileGridView) {
         // Based on the Home grid layout
         // Subscriptions
         cssRules.push(`
@@ -3420,7 +3421,7 @@ const configureCss = (() => {
           }
         `)
       }
-      if (config.removePink) {
+      if (settings.removePink) {
         cssRules.push(`
           .ytp-play-progress,
           .thumbnail-overlay-resume-playback-progress,
@@ -3515,7 +3516,7 @@ const configureGridCss = (() => {
   /** @type {boolean} */
   let fixingGhostCards
   return function configureGridCss() {
-    if (!config.enabled) {
+    if (!enabled) {
       log('removing grid stylesheet')
       $style?.remove()
       $style = null
@@ -3529,21 +3530,21 @@ const configureGridCss = (() => {
     /** @type {typeof effectiveGridMode} */
     let gridMode
 
-    if (config.minimumGridItemsPerRow == 'auto') {
+    if (settings.minimumGridItemsPerRow == 'auto') {
       gridMode = 'auto'
       if (lastElementsPerRow) {
         gridItemsPerRow = lastElementsPerRow
       }
     }
-    else if (!config.minimumGridItemsPerRow.startsWith('+')) {
+    else if (!settings.minimumGridItemsPerRow.startsWith('+')) {
       gridMode = 'minimum'
-      gridItemsPerRow = Number(config.minimumGridItemsPerRow)
+      gridItemsPerRow = Number(settings.minimumGridItemsPerRow)
     }
     else {
       gridMode = 'relative'
       if (lastElementsPerRow) {
         if (lastElementsPerRow > 2) {
-          gridItemsPerRow = lastElementsPerRow + Number(config.minimumGridItemsPerRow)
+          gridItemsPerRow = lastElementsPerRow + Number(settings.minimumGridItemsPerRow)
         } else {
           gridItemsPerRow = lastElementsPerRow + 1
         }
@@ -3552,20 +3553,20 @@ const configureGridCss = (() => {
 
     if (gridItemsPerRow == effectiveGridItemsPerRow &&
         gridMode == effectiveGridMode &&
-        config.fixGhostCards == fixingGhostCards) {
+        settings.fixGhostCards == fixingGhostCards) {
       return
     }
 
     effectiveGridItemsPerRow = gridItemsPerRow
     effectiveGridMode = gridMode
-    fixingGhostCards = config.fixGhostCards
+    fixingGhostCards = settings.fixGhostCards
 
     if (gridMode == 'auto')
       log(`gridItemsPerRow: auto`)
     else if (gridMode == 'minimum')
       log(`gridItemsPerRow: minimum of ${gridItemsPerRow}`)
     else if (gridMode == 'relative' && lastElementsPerRow)
-      log(`gridItemsPerRow: ${config.minimumGridItemsPerRow} (${lastElementsPerRow} → ${gridItemsPerRow})`)
+      log(`gridItemsPerRow: ${settings.minimumGridItemsPerRow} (${lastElementsPerRow} → ${gridItemsPerRow})`)
 
     let cssRules = []
 
@@ -3578,7 +3579,7 @@ const configureGridCss = (() => {
           }
         `)
       }
-      if (!config.hideSuggestedSections) {
+      if (!settings.hideSuggestedSections) {
         if (!ytOverMinimum) {
           cssRules.push(`
             ytd-browse[page-subtype="subscriptions"] ytd-rich-shelf-renderer:not([is-shorts]) {
@@ -3597,7 +3598,7 @@ const configureGridCss = (() => {
 
     if (gridItemsPerRow) {
       let gridPagesNeedingGhostCardFix = getGridPagesNeedingGhostCardFix()
-      if (config.fixGhostCards && gridPagesNeedingGhostCardFix.length > 0) {
+      if (settings.fixGhostCards && gridPagesNeedingGhostCardFix.length > 0) {
         cssRules.push(`
           ytd-browse:is(${gridPagesNeedingGhostCardFix.map(page => `[page-subtype="${page}"]`).join(', ')}) {
             /* Only show one row's worth of ghost cards */
@@ -3628,18 +3629,18 @@ const configureTranslationCss = (() => {
     let hideCssSelectors = []
 
     // @ts-expect-error
-    if (config.enabled && window.ytcfg?.msgs) {
-      if (desktop && config.hideComments) {
+    if (enabled && window.ytcfg?.msgs) {
+      if (desktop && settings.hideComments) {
         hideCssSelectors.push(
           `yt-player-quick-action-buttons > toggle-button-view-model:has(button[aria-label="${getYtString('COMMENTS')}"])`,
         )
       }
-      if (mobile && config.hideMembersOnly) {
+      if (mobile && settings.hideMembersOnly) {
         hideCssSelectors.push(
           `ytm-browse .tab-content[tab-title="${getYtString('HOME')}"] ytm-shelf-renderer:has(ytm-badge[data-type="BADGE_STYLE_TYPE_MEMBERS_ONLY"])`,
         )
       }
-      if (mobile && config.hideNextButton) {
+      if (mobile && settings.hideNextButton) {
         hideCssSelectors.push(
           // Hide disabled Previous and always hide Next, which plays a random video
           `.player-controls-middle-core-buttons button[aria-label="${getYtString('PREVIOUS_VIDEO')}"][aria-disabled="true"]`,
@@ -3946,7 +3947,7 @@ async function configureSearchPlaceholder() {
     name: 'hideAskYouTubeSearch: search placeholder',
     stopIf: currentUrlChanges(),
   }))
-  if (!$input || !config.enabled || !config.hideAskYouTubeSearch) return
+  if (!$input || !enabled || !settings.hideAskYouTubeSearch) return
 
   let original = $input.placeholder
   let replacement = getString('SEARCH')
@@ -4129,12 +4130,12 @@ function downloadTranscript() {
 
 async function enforceTheme() {
   let ytdApp = await getElement('ytd-app', {name: 'ytd-app', observers: globalObservers})
-  log('enforceTheme: enforcing', config.enforceTheme)
+  log('enforceTheme: enforcing', settings.enforceTheme)
   ytdApp?.[`handleSignalActionToggleDark${{
     device: 'ThemeDevice',
     dark: 'ThemeOn',
     light: 'ThemeOff',
-  }[config.enforceTheme]}`]?.()
+  }[settings.enforceTheme]}`]?.()
 }
 
 function handleCurrentUrl() {
@@ -4142,7 +4143,7 @@ function handleCurrentUrl() {
   disconnectObservers(pageObservers, 'page')
   configurePlaybackController()
 
-  if (desktop && config.enabled && config.hideAskYouTubeSearch) {
+  if (desktop && enabled && settings.hideAskYouTubeSearch) {
     configureSearchPlaceholder()
   }
 
@@ -4182,7 +4183,7 @@ function handleCurrentUrl() {
   }
 
   if (location.pathname.startsWith('/shorts/')) {
-    if (config.redirectShorts) {
+    if (settings.redirectShorts) {
       redirectShort()
     }
   }
@@ -4265,7 +4266,7 @@ function handleDesktopWatchChannelMenu($menu) {
     function toggleHideChannel() {
       toggleHiddenChannel(lastClickedChannel)
       configureMenuItem(lastClickedChannel)
-      storeConfigChanges({hiddenChannels: config.hiddenChannels})
+      storeConfigChanges({settings: {hiddenChannels: settings.hiddenChannels}})
       configureCss()
       handleCurrentUrl()
       // Dismiss the menu
@@ -4350,7 +4351,7 @@ function addHideChannelToDesktopVideoMenu($menu) {
   let $item = $menuItems.querySelector('#cpfyt-hide-channel-menu-item')
   function toggleHideChannel() {
     toggleHiddenChannel(lastClickedChannel)
-    storeConfigChanges({hiddenChannels: config.hiddenChannels})
+    storeConfigChanges({settings: {hiddenChannels: settings.hiddenChannels}})
     configureCss()
     handleCurrentUrl()
     // Dismiss the menu
@@ -4440,7 +4441,7 @@ async function addHideChannelToMobileVideoMenu($menu) {
   let $item = $menuItems.querySelector('#cpfyt-hide-channel-menu-item')
   $item.addEventListener('click', () => {
     toggleHiddenChannel(lastClickedChannel)
-    storeConfigChanges({hiddenChannels: config.hiddenChannels})
+    storeConfigChanges({settings: {hiddenChannels: settings.hiddenChannels}})
     configureCss()
     handleCurrentUrl()
   })
@@ -4814,9 +4815,9 @@ async function observeDesktopRichGridItems(options) {
     }
   }
 
-  let fixGhostCards = config.fixGhostCards && {
-    home: !config.displayHomeGridAsList,
-    subscriptions: !config.displaySubscriptionsGridAsList,
+  let fixGhostCards = settings.fixGhostCards && {
+    home: !settings.displayHomeGridAsList,
+    subscriptions: !settings.displaySubscriptionsGridAsList,
   }[page]
   /** @type {HTMLElement} */
   let $lastGhostGridClone = null
@@ -4954,7 +4955,7 @@ async function onDesktopMenuAppeared($dropdown) {
 
   let menuConfig = MenuConfigs[$menu.tagName]
 
-  if (config.hideShareThanksClip) {
+  if (settings.hideShareThanksClip) {
     let $menuItems = /** @type {NodeListOf<HTMLElement>} */ ($dropdown.querySelectorAll(menuConfig.itemSelector))
     let testLabels = new Set([getString('SHARE'), getString('THANKS'), getString('CLIP')])
     for (let $menuItem of $menuItems) {
@@ -4965,7 +4966,7 @@ async function onDesktopMenuAppeared($dropdown) {
         // Separator on the Download item is <tp-yt-paper-listbox> menu-specific
         if ($menuItem.hasAttribute('has-separator')) {
           let $newSeparatorItem = $menuItem.previousElementSibling
-          if (config.hidePremiumUpsells && !isDesktopPremium() && $newSeparatorItem.tagName == 'YTD-MENU-SERVICE-ITEM-DOWNLOAD-RENDERER') {
+          if (settings.hidePremiumUpsells && !isDesktopPremium() && $newSeparatorItem.tagName == 'YTD-MENU-SERVICE-ITEM-DOWNLOAD-RENDERER') {
             $newSeparatorItem = $newSeparatorItem.previousElementSibling
           }
           log('hideShareThanksClip: moving has-separator to', $newSeparatorItem)
@@ -4978,15 +4979,15 @@ async function onDesktopMenuAppeared($dropdown) {
       }
     }
   }
-  if (config.downloadTranscript) {
+  if (settings.downloadTranscript) {
     addDownloadTranscriptToDesktopMenu($dropdown)
   }
-  if (config.hideChannels) {
+  if (settings.hideChannels) {
     addHideChannelToDesktopVideoMenu($dropdown)
     // XXX This menu re-renders async if another menu was previously displayed
     handleDesktopWatchChannelMenu($dropdown)
   }
-  if (config.hideHiddenVideos) {
+  if (settings.hideHiddenVideos) {
     observeVideoHiddenState()
   }
 }
@@ -5023,7 +5024,7 @@ function observeDesktopContextMenu($popupContainer) {
   }
 
   function processContextMenu() {
-    if (config.addTakeSnapshot) addTakeShapshotMenuItem()
+    if (settings.addTakeSnapshot) addTakeShapshotMenuItem()
   }
 
   if ($contextMenu) {
@@ -5106,7 +5107,7 @@ async function observePopups() {
           // YouTube reuses the same elements for unrelated notifications
           $toast.classList.toggle('ExperiencingInterruptions', isInterruption)
           if (!isInterruption) continue
-          if (config.hideExperiencingInterruptions) {
+          if (settings.hideExperiencingInterruptions) {
             if (!wasInterruption) {
               log('hideExperiencingInterruptions: hiding toast')
               playbackController?.interruption(messageSelector)
@@ -5146,7 +5147,7 @@ async function observePopups() {
         name: 'snackbar container',
         observers: globalObservers,
       })
-      if (!$container || !config.enabled) return
+      if (!$container || !enabled) return
       observeInterruptionMessages($container, {
         // Keep the outer container's enter/exit animations running: YouTube
         // relies on animationend to remove the message and advance its queue.
@@ -5353,7 +5354,7 @@ async function observeSearchResultSections(options) {
             waitForMobileVideoToRender($item, ++itemCount)
           }
         }
-        if (!config.hideSuggestedSections && suggestedSectionNodeName != null && $item.nodeName == suggestedSectionNodeName) {
+        if (!settings.hideSuggestedSections && suggestedSectionNodeName != null && $item.nodeName == suggestedSectionNodeName) {
           processSuggestedSection($item)
         }
       }
@@ -5426,7 +5427,7 @@ async function observeSearchResultSections(options) {
               waitForMobileVideoToRender($addedNode, ++itemCount)
             }
           }
-          if (!config.hideSuggestedSections && suggestedSectionNodeName != null && $addedNode.nodeName == suggestedSectionNodeName) {
+          if (!settings.hideSuggestedSections && suggestedSectionNodeName != null && $addedNode.nodeName == suggestedSectionNodeName) {
             processSuggestedSection($addedNode)
           }
         }
@@ -5571,7 +5572,7 @@ function observeVideoHiddenState() {
   }
 
   function setup() {
-    animateHiding = desktop && config.animateHiding && hideAnimationController != null
+    animateHiding = desktop && settings.animateHiding && hideAnimationController != null
     $undoButton?.addEventListener('click', cleanup)
     $tellUsWhyButton?.addEventListener('click', onTellUsWhyClick)
     startTimer()
@@ -5727,7 +5728,7 @@ async function observeMobileVideoList(options) {
 /** @param {MouseEvent} e */
 function onDocumentClick(e) {
   $lastClickedElement = /** @type {HTMLElement} */ (e.target)
-  if (desktop && loggedIn && (config.disableHomeFeed || config.redirectLogoToSubscriptions)) {
+  if (desktop && loggedIn && (settings.disableHomeFeed || settings.redirectLogoToSubscriptions)) {
     let $logoLink = $lastClickedElement?.closest('a#logo')
     if ($logoLink) {
       // @ts-expect-error
@@ -5742,7 +5743,7 @@ function onDocumentClick(e) {
       }
     }
   }
-  if (desktop && config.redirectChannelToVideos) {
+  if (desktop && settings.redirectChannelToVideos) {
     let $link = /** @type {HTMLAnchorElement} */ ($lastClickedElement?.closest('a'))
     if ($link) {
       // @ts-expect-error
@@ -5762,7 +5763,7 @@ function onDocumentClick(e) {
       }
     }
   }
-  if (desktop && config.redirectShorts) {
+  if (desktop && settings.redirectShorts) {
     let $shortsLink = /** @type {HTMLAnchorElement} */ ($lastClickedElement?.closest('a[href^="/shorts/"]'))
     if ($shortsLink) {
       let videoId = $shortsLink.pathname.split('/')[2]
@@ -5793,13 +5794,13 @@ function onDocumentClick(e) {
 function onMobileMenuAppeared($menu) {
   log('menu appeared')
 
-  if (config.hideOpenApp || config.hideShareThanksClip) {
+  if (settings.hideOpenApp || settings.hideShareThanksClip) {
     requestAnimationFrame(() => {
       // YouTube currently has 2 menu item variants
       let menuItems = $menu.querySelectorAll('ytm-menu-item, yt-list-item-view-model')
       for (let $menuItem of menuItems) {
         let itemText = $menuItem.textContent
-        if (config.hideOpenApp) {
+        if (settings.hideOpenApp) {
           if (itemText == getYtString('OPEN_APP')) {
             log('tagging Open App menu item by text')
             $menuItem.classList.add(Classes.HIDE_OPEN_APP)
@@ -5811,13 +5812,13 @@ function onMobileMenuAppeared($menu) {
             continue
           }
         }
-        if (config.hideShareThanksClip) {
+        if (settings.hideShareThanksClip) {
           if (itemText == getString('SHARE')) {
             log('tagging Share menu item by text')
             $menuItem.classList.add(Classes.HIDE_SHARE_THANKS_CLIP)
             continue
           }
-          else if (config.hideShareThanksClip && $menuItem.querySelector(`path[d="${Svgs.SHARE_PATH_MOBILE}"]`)) {
+          else if (settings.hideShareThanksClip && $menuItem.querySelector(`path[d="${Svgs.SHARE_PATH_MOBILE}"]`)) {
             log('tagging Share menu item by icon')
             $menuItem.classList.add(Classes.HIDE_SHARE_THANKS_CLIP)
             continue
@@ -5827,17 +5828,17 @@ function onMobileMenuAppeared($menu) {
     })
   }
 
-  if (config.hideChannels) {
+  if (settings.hideChannels) {
     addHideChannelToMobileVideoMenu($menu)
   }
-  if (config.hideHiddenVideos) {
+  if (settings.hideHiddenVideos) {
     observeVideoHiddenState()
   }
 }
 
 /** @param {Element} $video */
 function hideWatched($video) {
-  if (!config.hideWatched || isSearchPage()) return
+  if (!settings.hideWatched || isSearchPage()) return
   // Watch % is obtained from progress bar width when a video has one
   let $progressBar
   if (desktop) {
@@ -5854,7 +5855,7 @@ function hideWatched($video) {
   if ($progressBar) {
     let progress = parseInt(/** @type {HTMLElement} */ ($progressBar).style.width)
     if (!Number.isNaN(progress)) {
-      hide = progress >= Number(config.hideWatchedThreshold)
+      hide = progress >= Number(settings.hideWatchedThreshold)
     }
   }
   $video.classList.toggle(Classes.HIDE_WATCHED, hide)
@@ -5884,7 +5885,7 @@ function manuallyTagVideo($video, {hideDismissed = false} = {}) {
   hideWatched($video)
 
   // Streamed videos are identified using the video title's aria-label
-  if (config.hideStreamed) {
+  if (settings.hideStreamed) {
     let hide = false
     if (desktop) {
       let $metadata = /** @type {HTMLElement} */ ($video.querySelector(
@@ -5907,7 +5908,7 @@ function manuallyTagVideo($video, {hideDismissed = false} = {}) {
     $video.classList.toggle(Classes.HIDE_STREAMED, hide)
   }
 
-  if (config.hideChannels && config.hiddenChannels.length > 0 && !isSubscriptionsPage()) {
+  if (settings.hideChannels && settings.hiddenChannels.length > 0 && !isSubscriptionsPage()) {
     let channel = getChannelDetailsFromVideo($video)
     let hide = false
     if (channel) {
@@ -5928,7 +5929,7 @@ function manuallyTagVideo($video, {hideDismissed = false} = {}) {
     $video.classList.toggle(Classes.COLLABORATION, collaboration)
   }
 
-  if (config.hideLowViews && isVideoPage()) {
+  if (settings.hideLowViews && isVideoPage()) {
     let hide = false
     let $views
     if (desktop) {
@@ -6045,7 +6046,7 @@ async function handleDesktopGuideBar() {
     $section.setAttribute('cpfyt-section', sectionName)
     if (sectionName == 'subscriptions' && $section.parentElement.children[1] === $section) {
       $sidebarSectionsContainer.setAttribute('cpfyt-subscriptions-first', '')
-      if (config.restoreSidebarSubscriptionsLink) {
+      if (settings.restoreSidebarSubscriptionsLink) {
         run(() => {
           let $firstSection = $section.parentElement.children[0]
           if ($firstSection.querySelector('a[href="/feed/subscriptions"]')) return
@@ -6114,10 +6115,10 @@ function takeSnapshot() {
     let context = $canvas.getContext('2d')
     context.drawImage($video, 0, 0, $canvas.width, $canvas.height)
     let $a = document.createElement('a')
-    $a.href = $canvas.toDataURL(`image/${config.snapshotFormat}`, Number(config.snapshotQuality))
+    $a.href = $canvas.toDataURL(`image/${settings.snapshotFormat}`, Number(settings.snapshotQuality))
     $a.download = [channel, title, $video.currentTime]
       .filter(Boolean)
-      .join(' - ') + {jpeg: '.jpg', png: '.png'}[config.snapshotFormat]
+      .join(' - ') + {jpeg: '.jpg', png: '.png'}[settings.snapshotFormat]
     log('takeSnapshot:', $a.download)
     document.body.appendChild($a)
     $a.click()
@@ -6137,7 +6138,7 @@ function triggerVideoPageResize() {
 }
 
 async function tweakHomePage() {
-  if (config.disableHomeFeed && loggedIn) {
+  if (settings.disableHomeFeed && loggedIn) {
     redirectFromHome()
     return
   }
@@ -6178,7 +6179,7 @@ async function tweakChannelPage() {
   function getChannelTab() {
     return location.pathname.match(URL_CHANNEL_TAB_RE)?.[1] ?? 'featured'
   }
-  if (desktop && config.pauseChannelTrailers && getChannelTab() == 'featured') {
+  if (desktop && settings.pauseChannelTrailers && getChannelTab() == 'featured') {
     let $channelTrailer = /** @type {HTMLVideoElement} */ (
       await getElement('ytd-channel-video-player-renderer video', {
         name: `channel trailer`,
@@ -6212,7 +6213,7 @@ async function tweakChannelPage() {
 
 // TODO Hide ytd-channel-renderer if a channel is hidden
 function tweakSearchPage() {
-  if (desktop && config.hideShorts) {
+  if (desktop && settings.hideShorts) {
     run(async function() {
       let stopIf = currentUrlChanges()
       let $search = await getElement('ytd-search', {
@@ -6236,7 +6237,7 @@ function tweakSearchPage() {
     })
   }
 
-  if (!config.hideStreamed && !config.hideChannels) return
+  if (!settings.hideStreamed && !settings.hideChannels) return
 
   if (desktop) {
     observeSearchResultSections({
@@ -6261,11 +6262,11 @@ function tweakSearchPage() {
 }
 
 async function tweakShortsPage() {
-  if (desktop && config.alwaysUseOriginalAudio) {
+  if (desktop && settings.alwaysUseOriginalAudio) {
     alwaysUseOriginalAudio('#shorts-player')
   }
 
-  if (config.stopShortsLooping) {
+  if (settings.stopShortsLooping) {
     let $player = await getElement(desktop ? '#shorts-player' : '#movie_player', {
       name: 'shorts player',
       stopIf: currentUrlChanges(),
@@ -6311,7 +6312,7 @@ async function tweakSubscriptionsPage() {
 }
 
 async function tweakVideoPage() {
-  if (config.disableAutoplay) {
+  if (settings.disableAutoplay) {
     disableAutoplay()
   }
   if (desktop) {
@@ -6321,23 +6322,23 @@ async function tweakVideoPage() {
         stopIf: currentUrlChanges(),
       })
       if (!$player) return
-      if (config.alwaysUseTheaterMode) {
+      if (settings.alwaysUseTheaterMode) {
         alwaysUseTheaterMode($player)
       }
-      if (config.alwaysUseOriginalAudio) {
+      if (settings.alwaysUseOriginalAudio) {
         alwaysUseOriginalAudio('#movie_player', $player)
       }
-      if (config.disableContinueWatching) {
+      if (settings.disableContinueWatching) {
         disableContinueWatching()
       }
-      if (config.playerHideFullScreenMoreVideos) {
+      if (settings.playerHideFullScreenMoreVideos) {
         hideFullScreenMoreVideos($player)
       }
     })
-    if (config.hideChannels && !config.hideEndVideos && config.hiddenChannels.length > 0) {
+    if (settings.hideChannels && !settings.hideEndVideos && settings.hiddenChannels.length > 0) {
       observeDesktopEndscreenVideos()
     }
-    if (config.disableNumberKeySeeking) {
+    if (settings.disableNumberKeySeeking) {
       log('disableNumberKeySeeking: listening for number key events')
       /** @param {KeyboardEvent} e */
       function disableNumberKeySeeking(e) {
@@ -6360,7 +6361,7 @@ async function tweakVideoPage() {
         }
       })
     }
-    if (config.disableThemedHover) {
+    if (settings.disableThemedHover) {
       // The theme is applied to snippet text on hover using style="color: …",
       // we need to grab that before unsetting theme variables.
       run(async() => {
@@ -6421,10 +6422,10 @@ async function tweakVideoPage() {
         })
       })
     }
-    if (config.restoreMiniplayerButton) {
+    if (settings.restoreMiniplayerButton) {
       restoreMiniplayerButton()
     }
-    if (config.hideSidebarWhenEmpty) {
+    if (settings.hideSidebarWhenEmpty) {
       run(async() => {
         let $secondaryInner = await getElement('#secondary-inner', {
           name: '#secondary-inner (hideSidebarWhenEmpty)',
@@ -6443,7 +6444,7 @@ async function tweakVideoPage() {
       })
     }
   }
-  if (config.hideWatched || config.hideStreamed || config.hideChannels || config.hideLowViews) {
+  if (settings.hideWatched || settings.hideStreamed || settings.hideChannels || settings.hideLowViews) {
     if (desktop) {
       observeDesktopRelatedVideos()
     }
@@ -6466,7 +6467,7 @@ async function tweakVideoPage() {
  * @param {string} uniqueId
  */
 function waitForDesktopVideoOverlay($video, uniqueId) {
-  if (!config.hideWatched) return
+  if (!settings.hideWatched) return
 
   // The overlay element is initially empty
   let $overlays = $video.querySelector('#overlays')
@@ -6558,9 +6559,9 @@ function patchInitialResponse(data, endpoint, name) {
 }
 
 function getResponsePatcher(endpoint) {
-  if (!config.enabled) return
-  let ads = config.blockAds
-  let chapters = config.disableAIGeneratedChapters
+  if (!enabled) return
+  let ads = settings.blockAds
+  let chapters = settings.disableAIGeneratedChapters
   if (endpoint == 'get_watch' && (ads || chapters)) {
     return (data, source) => {
       if (ads) removePlayerAds(data, source)
@@ -6758,7 +6759,7 @@ function removeShortsAds(data, source) {
 
 //#region Playback interruptions
 async function configurePlaybackController() {
-  if (!desktop || !config.enabled || !config.hideExperiencingInterruptions || !isVideoPage()) {
+  if (!desktop || !enabled || !settings.hideExperiencingInterruptions || !isVideoPage()) {
     playbackController?.disconnect('playback option inactive or not a watch page')
     return
   }
@@ -6850,7 +6851,7 @@ function createPlaybackController() {
 
   function recoveryAllowed(state, duringRetry = false) {
     const ownError = duringRetry && (state.playability == 'UNPLAYABLE' || state.playability == 'ERROR')
-    return active && config.enabled && config.hideExperiencingInterruptions && getCurrentUrl() === url &&
+    return active && enabled && settings.hideExperiencingInterruptions && getCurrentUrl() === url &&
       document.querySelector('#movie_player') === $player && (state.matchingVideo || duringRetry && state.playerVideoId == null) && !playbackProgress &&
       !state.adShowing && !state.live && !state.captcha && (!state.paused || ownError) && !state.uiSeeking && !params.has('list')
   }
@@ -7040,7 +7041,7 @@ function createPlaybackController() {
 //#region Global patching
 function suppressPlaybackInterruptions() {
   const name = 'playback interruptions'
-  if (!config.enabled || !config.hideExperiencingInterruptions) {
+  if (!enabled || !settings.hideExperiencingInterruptions) {
     globalObservers.get(name)?.disconnect()
     return
   }
@@ -7215,7 +7216,7 @@ function watchPaths(paths, watcher, {name}) {
 
 async function disableVideoPreviews() {
   const name = 'video previews'
-  if (!config.enabled || !config.disableVideoPreviews) {
+  if (!enabled || !settings.disableVideoPreviews) {
     globalObservers.get(name)?.disconnect()
     return
   }
@@ -7285,7 +7286,7 @@ async function disableVideoPreviews() {
 
 function removeDelhiExperimentFlags() {
   const name = 'player experiment flags'
-  if (!config.enabled || !config.playerRemoveDelhiExperimentFlags) {
+  if (!enabled || !settings.playerRemoveDelhiExperimentFlags) {
     globalObservers.get(name)?.disconnect()
     return
   }
@@ -7303,7 +7304,7 @@ function removeDelhiExperimentFlags() {
 
 function revertWatchLayout() {
   const name = 'watch layout flags'
-  if (!config.enabled || !config.revertWatchLayout) {
+  if (!enabled || !settings.revertWatchLayout) {
     globalObservers.get(name)?.disconnect()
     return
   }
@@ -7360,14 +7361,113 @@ function tweakFlags(paths, overrides, options) {
 }
 //#endregion
 
-//#region Main
-/** @type {BroadcastChannel} */
-let channel
+//#region Setup
+/** @returns {Record<string, boolean>} */
+function getCachedConfig() {
+  try {
+    let cached = JSON.parse(localStorage.getItem('cpfyt:startup-config') || 'null')
+    if (cached == null || typeof cached != 'object' || Array.isArray(cached)) return {}
+    const config = Object.fromEntries(
+      cachedSettingsKeys
+        .filter(key => typeof cached[key] == 'boolean')
+        .map(key => [key, cached[key]])
+    )
+    if (typeof cached.enabled == 'boolean') config.enabled = cached.enabled
+    if (typeof cached.debug == 'boolean') config.debug = cached.debug
+    return config
+  } catch (error) {
+    warn('could not read cached config', error)
+    return {}
+  }
+}
 
+/**
+ * @param {MessageEvent<import("./types").StoredConfigMessage>} message
+ */
+function receiveConfigFromContentScript({data: {type, config}}) {
+  const initial = type == 'initial'
+  const debugChanged = (initial || Object.hasOwn(config, 'debug')) && (config.debug ?? false) != debug
+  if (debugChanged) log('disabling debug mode')
+  if (initial || Object.hasOwn(config, 'debug')) debug = config.debug ?? false
+  if (debugChanged) log('enabled debug mode')
+  if (Object.hasOwn(config, 'debugLogGetElementStats')) {
+    debugLogGetElementStats = config.debugLogGetElementStats ?? false
+    log(`${debugLogGetElementStats ? 'en' : 'dis'}abled logging of getElement() stats`)
+  }
+  if (Object.hasOwn(config, 'debugLogGridObservers')) {
+    debugLogGridObservers = config.debugLogGridObservers ?? false
+    log(`${debugLogGridObservers ? 'en' : 'dis'}abled logging of grid observers`)
+  }
+  if (Object.hasOwn(config, 'debugManualHiding')) {
+    debugManualHiding = config.debugManualHiding ?? false
+    log(`${debugManualHiding ? 'en' : 'dis'}abled debugging manual hiding`)
+  }
+  if (initial) {
+    settings = {...DEFAULT_SETTINGS, ...config.settings}
+    enabled = config.enabled ?? true
+    debugLogGetElementStats = config.debugLogGetElementStats ?? false
+    debugLogGridObservers = config.debugLogGridObservers ?? false
+    debugManualHiding = config.debugManualHiding ?? false
+    configurePlaybackController()
+    log('initial config', {enabled, debug, settings}, {version, lang, loggedIn})
+    storeCachedConfig()
+    // Configure initial-response hooks and patch existing data
+    configureInitialResponses()
+    // Let the options page know which version is being used
+    storeConfigChanges({lastLayout: version})
+    configurePage()
+    return
+  }
+
+  const previousSettings = settings
+  if (Object.hasOwn(config, 'settings')) settings = {...DEFAULT_SETTINGS, ...config.settings}
+  const changedSettings = Object.fromEntries(
+    Object.entries(settings).filter(([key, value]) =>
+      JSON.stringify(value) !== JSON.stringify(previousSettings[key])
+    )
+  )
+  const enabledChanged = Object.hasOwn(config, 'enabled') && (config.enabled ?? true) != enabled
+  if (Object.hasOwn(config, 'enabled')) enabled = config.enabled ?? true
+  if (Object.hasOwn(config, 'debug') || Object.hasOwn(config, 'debugManualHiding')) {
+    configurePlaybackController()
+  }
+  if (enabledChanged || debugChanged ||
+      cachedSettingsKeys.some(key => Object.hasOwn(changedSettings, key))) {
+    storeCachedConfig()
+  }
+  if (enabledChanged || Object.keys(changedSettings).length) {
+    configChanged(changedSettings, enabledChanged)
+  } else if (Object.hasOwn(config, 'debugManualHiding')) {
+    configureCss()
+  }
+}
+
+function storeCachedConfig() {
+  try {
+    let cached = JSON.stringify({enabled, debug, ...Object.fromEntries(cachedSettingsKeys.map(key => [key, settings[key]]))})
+    if (localStorage.getItem('cpfyt:startup-config') != cached) {
+      localStorage.setItem('cpfyt:startup-config', cached)
+    }
+  } catch (error) {
+    warn('could not store cached config', error)
+  }
+}
+
+/** @param {Partial<import("./types").StoredConfig>} configChanges */
+function storeConfigChanges(configChanges) {
+  channel.postMessage(configChanges)
+}
+//#endregion
+
+//#region Main
 function main() {
   let cachedConfig = getCachedConfig()
-  config = {...defaultConfig, ...cachedConfig}
-  debug = config.debug
+  enabled = cachedConfig.enabled ?? true
+  debug = cachedConfig.debug ?? false
+  settings = {...DEFAULT_SETTINGS}
+  for (const [key, value] of Object.entries(cachedConfig)) {
+    if (Object.hasOwn(DEFAULT_SETTINGS, key)) settings[key] = value
+  }
 
   configurePlaybackController()
   patchRequests()
@@ -7387,10 +7487,19 @@ function main() {
 
   channel = new BroadcastChannel(crypto.randomUUID())
   channel.addEventListener('message', receiveConfigFromContentScript)
+  /** @type {import('./types').StoredConfigKey[]} */
+  const configKeys = [
+    'enabled',
+    'debug',
+    'debugLogGetElementStats',
+    'debugLogGridObservers',
+    'debugManualHiding',
+    'settings',
+  ]
   window.postMessage({
     type: 'init',
     channelName: channel.name,
-    configKeys: Object.keys(defaultConfig),
+    configKeys,
   }, location.origin)
 }
 
@@ -7402,8 +7511,8 @@ function configurePage() {
     revertWatchLayout()
   }
 
-  if (config.enabled) {
-    if (config.disableStableVolume) {
+  if (enabled) {
+    if (settings.disableStableVolume) {
       let pref = JSON.parse(localStorage['yt-player-drc-pref'] || 'null')
       if (pref?.data !== '0' || (pref?.expiration ?? 0) < Date.now()) {
         log('Disabling Stable Volume')
@@ -7416,10 +7525,10 @@ function configurePage() {
         log('Stable Volume already disabled')
       }
     }
-    if (desktop && config.enforceTheme != 'default') {
+    if (desktop && settings.enforceTheme != 'default') {
       enforceTheme()
     }
-    if (mobile && config.allowBackgroundPlay) {
+    if (mobile && settings.allowBackgroundPlay) {
       allowBackgroundPlay()
     }
     configureCss()
@@ -7432,9 +7541,9 @@ function configurePage() {
       // @ts-expect-error
       waitFor(() => window.ytcfg?.msgs, 'ytcfg.msgs', {
         observers: globalObservers,
-        stopIf: () => !config.enabled,
+        stopIf: () => !enabled,
       }).then(ready => {
-        if (!ready || !config.enabled) return
+        if (!ready || !enabled) return
         configureTranslationCss()
       })
     }
@@ -7450,20 +7559,23 @@ function configurePage() {
   }
 }
 
-/** @param {Partial<import("./types").SiteConfig>} changes */
-function configChanged(changes) {
-  if (['enabled', 'blockAds', 'disableAIGeneratedChapters'].some(key => Object.hasOwn(changes, key))) {
+/**
+ * @param {Partial<import("./types").UserSettings>} changes
+ * @param {boolean} enabledChanged
+ */
+function configChanged(changes, enabledChanged) {
+  if (enabledChanged || ['blockAds', 'disableAIGeneratedChapters'].some(key => Object.hasOwn(changes, key))) {
     configureInitialResponses()
   }
-  if (desktop && ['enabled', 'hideExperiencingInterruptions'].some(key => Object.hasOwn(changes, key))) {
+  if (desktop && (enabledChanged || Object.hasOwn(changes, 'hideExperiencingInterruptions'))) {
     suppressPlaybackInterruptions()
   }
-  if (!Object.hasOwn(changes, 'enabled')) {
+  if (!enabledChanged) {
     log('config changed', changes)
     if (desktop && Object.hasOwn(changes, 'disableVideoPreviews')) {
       disableVideoPreviews()
     }
-    if (desktop && changes.enforceTheme && config.enforceTheme != 'default') {
+    if (desktop && changes.enforceTheme && settings.enforceTheme != 'default') {
       enforceTheme()
     }
     if (desktop && (
@@ -7486,8 +7598,8 @@ function configChanged(changes) {
     return
   }
 
-  log(`${changes.enabled ? 'en' : 'dis'}abling extension functionality`)
-  if (changes.enabled) {
+  log(`${enabled ? 'en' : 'dis'}abling extension functionality`)
+  if (enabled) {
     configurePage()
   } else {
     configureCss()
@@ -7496,93 +7608,6 @@ function configChanged(changes) {
     disconnectObservers(pageObservers, 'page')
     disconnectObservers(globalObservers,' global')
   }
-}
-
-/** @returns {Partial<import("./types").SiteConfig>} */
-function getCachedConfig() {
-  try {
-    let cached = JSON.parse(localStorage.getItem('cpfyt:startup-config') || 'null')
-    if (cached == null || typeof cached != 'object' || Array.isArray(cached)) return {}
-    return Object.fromEntries(
-      cachedConfigKeys
-        .filter(key => typeof cached[key] == 'boolean')
-        .map(key => [key, cached[key]])
-    )
-  } catch (error) {
-    warn('could not read cached config', error)
-    return {}
-  }
-}
-
-/**
- * @param {MessageEvent<import("./types").SiteConfigMessage>} message
- */
-function receiveConfigFromContentScript({data: {type, siteConfig}}) {
-  if (type == 'initial') {
-    config = {...defaultConfig, ...siteConfig}
-    debug = config.debug
-    debugLogGetElementStats = config.debugLogGetElementStats
-    debugManualHiding = config.debugManualHiding
-    configurePlaybackController()
-    log('initial config', config, {version, lang, loggedIn})
-    storeCachedConfig()
-    // Configure initial-response hooks and patch existing data
-    configureInitialResponses()
-    // Let the options page know which version is being used
-    storeConfigChanges({version})
-    configurePage()
-    return
-  }
-
-  if (Object.hasOwn(siteConfig, 'debug')) {
-    log('disabling debug mode')
-    debug = config.debug = siteConfig.debug
-    storeCachedConfig()
-    log('enabled debug mode')
-    configurePlaybackController()
-    return
-  }
-
-  if (Object.hasOwn(siteConfig, 'debugLogGetElementStats')) {
-    debugLogGetElementStats = siteConfig.debugLogGetElementStats
-    log(`${debugLogGetElementStats ? 'en' : 'dis'}abled logging of getElement() stats`)
-    return
-  }
-
-  if (Object.hasOwn(siteConfig, 'debugLogGridObservers')) {
-    debugLogGridObservers = siteConfig.debugLogGridObservers
-    log(`${debugLogGridObservers ? 'en' : 'dis'}abled logging of grid observers`)
-    return
-  }
-
-  if (Object.hasOwn(siteConfig, 'debugManualHiding')) {
-    debugManualHiding = siteConfig.debugManualHiding
-    log(`${debugManualHiding ? 'en' : 'dis'}abled debugging manual hiding`)
-    configureCss()
-    return
-  }
-
-  Object.assign(config, siteConfig)
-  if (cachedConfigKeys.some(key => Object.hasOwn(siteConfig, key))) {
-    storeCachedConfig()
-  }
-  configChanged(siteConfig)
-}
-
-function storeCachedConfig() {
-  try {
-    let cached = JSON.stringify(Object.fromEntries(cachedConfigKeys.map(key => [key, config[key]])))
-    if (localStorage.getItem('cpfyt:startup-config') != cached) {
-      localStorage.setItem('cpfyt:startup-config', cached)
-    }
-  } catch (error) {
-    warn('could not store cached config', error)
-  }
-}
-
-/** @param {Partial<import("./types").OptionsConfig>} configChanges */
-function storeConfigChanges(configChanges) {
-  channel.postMessage(configChanges)
 }
 
 main()

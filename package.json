@@ -1,6 +1,8 @@
 {
   "scripts": {
     "dev:options": "soext preview options",
+    "dev:safari": "soext safari",
+    "dev:safari:ios": "soext safari ios",
     "create-browser-action": "soext popup",
     "watch-options-html": "soext popup --watch",
     "create-store-description": "node ./scripts/create-store-description.mjs",
@@ -14,10 +16,15 @@
     "clean": "soext clean",
     "locales:update": "soext locales update",
     "locales:remove": "soext locales remove",
-    "translations:merge": "soext translations merge"
+    "translations:merge": "soext translations merge",
+    "shared:init": "git submodule update --init --recursive",
+    "shared:update": "git submodule update --remote shared",
+    "check": "biome check && npm run typecheck",
+    "check:fix": "biome check --write"
   },
   "devDependencies": {
-    "@soitis/soext": "0.0.1",
+    "@biomejs/biome": "2.6.10",
+    "@soitis/soext": "0.0.2",
     "@types/chrome": "0.1.x",
     "@types/node": "25.x",
     "@types/trusted-types": "2.x",

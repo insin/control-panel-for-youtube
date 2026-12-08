@@ -17,6 +17,9 @@
   "animateHiding": {
     "message": "Animate hiding"
   },
+  "animateHidingInfo": {
+    "message": "In Home and Subscriptions"
+  },
   "annoyances": {
     "message": "Annoyances"
   },
@@ -44,10 +47,13 @@
       }
     }
   },
+  "backupAndRestoreOptions": {
+    "message": "Backup & restore"
+  },
   "blockAds": {
     "message": "Block ads"
   },
-  "blockAdsNote": {
+  "blockAdsInfo": {
     "message": "Disable to avoid conflicts with other adblockers"
   },
   "blur": {
@@ -56,11 +62,17 @@
   "channelPages": {
     "message": "Channel pages"
   },
+  "clearFeatureSearch": {
+    "message": "Clear search"
+  },
   "dark": {
     "message": "Dark"
   },
   "debug": {
     "message": "Debug mode"
+  },
+  "debugInfo": {
+    "message": "Enables debug logging"
   },
   "debugLogGetElementStats": {
     "message": "Log getElement() stats"
@@ -71,11 +83,8 @@
   "debugManualHiding": {
     "message": "Debug manual hiding"
   },
-  "debugManualHidingNote": {
+  "debugManualHidingInfo": {
     "message": "Highlights elements instead of hiding them"
-  },
-  "debugNote": {
-    "message": "Enables debug logging"
   },
   "debugOptions": {
     "message": "Debug options"
@@ -104,7 +113,7 @@
   "disableHomeFeed": {
     "message": "Disable Home feed"
   },
-  "disableHomeFeedNote": {
+  "disableHomeFeedInfo": {
     "message": "Only when logged in - redirects to Subscriptions"
   },
   "disableNumberKeySeeking": {
@@ -113,11 +122,17 @@
   "disableStableVolume": {
     "message": "Disable Stable Volume"
   },
+  "disableStableVolumeInfo": {
+    "message": "Requires page refresh to apply"
+  },
   "disableThemedHover": {
     "message": "Disable themed hover effects"
   },
   "disableVideoPreviews": {
     "message": "Disable video previews"
+  },
+  "disabled": {
+    "message": "Disabled"
   },
   "displayHomeGridAsList": {
     "message": "Display Home grid as a list"
@@ -140,6 +155,12 @@
   "experimentalFeatures": {
     "message": "Experimental features"
   },
+  "exportSettings": {
+    "message": "Export"
+  },
+  "exportSettingsLabel": {
+    "message": "Export settings"
+  },
   "extensionDescription": {
     "message": "Gives you more control over YouTube by adding missing options and UI improvements",
     "description": "<= 112 characters"
@@ -152,6 +173,9 @@
   },
   "features": {
     "message": "Features"
+  },
+  "featuresDisabledInfo": {
+    "message": "Your changes will apply when the extension is enabled"
   },
   "fixGhostCards": {
     "message": "Fix grid loading placeholders"
@@ -189,7 +213,7 @@
   "hideAutoDubbed": {
     "message": "Hide Auto-dubbed videos"
   },
-  "hideAutoDubbedNote": {
+  "hideAutoDubbedInfo": {
     "message": "Where explicitly labeled"
   },
   "hideChannelBanner": {
@@ -201,7 +225,7 @@
   "hideChannels": {
     "message": "Hide channels"
   },
-  "hideChannelsNote": {
+  "hideChannelsInfo": {
     "message": "Adds \"Hide channel\" to video menus"
   },
   "hideChat": {
@@ -243,7 +267,7 @@
   "hideHiddenVideos": {
     "message": "Hide hidden videos"
   },
-  "hideHiddenVideosNote": {
+  "hideHiddenVideosInfo": {
     "message": "Hides the \"Undo\" button after 5 seconds"
   },
   "hideHomeCategories": {
@@ -282,7 +306,7 @@
   "hideNextButton": {
     "message": "Hide the Next button"
   },
-  "hideNextButtonNote": {
+  "hideNextButtonInfo": {
     "message": "When not watching a video in a playlist"
   },
   "hideNotifications": {
@@ -363,11 +387,33 @@
   "hideWatchedThreshold": {
     "message": "Watched %"
   },
-  "inGridItemsNote": {
-    "message": "In grid items"
+  "importSettings": {
+    "message": "Import"
   },
-  "inHomeAndSubscriptionsNote": {
-    "message": "In Home and Subscriptions"
+  "importSettingsInfo": {
+    "message": "Replaces this browser's settings"
+  },
+  "importSettingsLabel": {
+    "message": "Import settings"
+  },
+  "invalidJsonFile": {
+    "message": "Invalid JSON file: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidSettings": {
+    "message": "Invalid settings: $KEYS$",
+    "placeholders": {
+      "KEYS": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidSettingsSchemaVersion": {
+    "message": "Missing or invalid settings format version. Select a settings export created using Export settings"
   },
   "large": {
     "message": "Large"
@@ -389,6 +435,30 @@
   },
   "newVideoPlayerUI": {
     "message": "New video player UI"
+  },
+  "noFileSelected": {
+    "message": "No file selected"
+  },
+  "noMatchingFeatures": {
+    "message": "No matching features"
+  },
+  "noSettingsObject": {
+    "message": "No settings object found in JSON file"
+  },
+  "openOptionsPage": {
+    "message": "Open the options page"
+  },
+  "option_automatic": {
+    "message": "Automatic"
+  },
+  "optionsPageExportSettingsNote": {
+    "message": "Use the options page to export settings"
+  },
+  "optionsPageImportSettingsNote": {
+    "message": "Use the options page to import settings"
+  },
+  "optionsStyle": {
+    "message": "Options style"
   },
   "pauseChannelTrailers": {
     "message": "Automatically pause channel trailers"
@@ -417,7 +487,7 @@
   "playerRemoveDelhiExperimentFlags": {
     "message": "Disable new progress bar and controls"
   },
-  "playerRemoveDelhiExperimentFlagsNote": {
+  "playerRemoveDelhiExperimentFlagsInfo": {
     "message": "Note: this will stop working when YouTube removes the old player UI"
   },
   "qualityFull": {
@@ -447,9 +517,6 @@
   "removePink": {
     "message": "Remove pink gradient from progress bars"
   },
-  "requiresPageRefresh": {
-    "message": "Requires page refresh to apply"
-  },
   "restoreMiniplayerButton": {
     "message": "Restore Miniplayer button"
   },
@@ -465,11 +532,35 @@
   "revertWatchLayout": {
     "message": "Disable new video page layout"
   },
-  "revertWatchLayoutNote": {
+  "revertWatchLayoutInfo": {
     "message": "Experimental: reload to apply"
+  },
+  "searchFeatures": {
+    "message": "Search features…"
   },
   "searchThumbnailSize": {
     "message": "Search thumbnail size"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "settingsExportFailed": {
+    "message": "Settings could not be exported. Please try again."
+  },
+  "settingsExtensionMismatch": {
+    "message": "This settings file is not for this extension. Select a settings export created by this extension."
+  },
+  "settingsImportFailed": {
+    "message": "Import failed. Your settings in this browser have not been changed. Please try again"
+  },
+  "settingsImported": {
+    "message": "Settings imported"
+  },
+  "settingsMigrationFailed": {
+    "message": "This settings file could not be converted to the current format. No settings were changed."
+  },
+  "settingsNotImported": {
+    "message": "Settings not imported"
   },
   "shorts": {
     "message": "Shorts"
@@ -482,6 +573,9 @@
   },
   "showViewsOnSeparateLine": {
     "message": "Show views on a separate line"
+  },
+  "showViewsOnSeparateLineInfo": {
+    "message": "In grid items"
   },
   "small": {
     "message": "Small"
@@ -503,6 +597,17 @@
   },
   "uiTweaks": {
     "message": "UI tweaks"
+  },
+  "unknownSettings": {
+    "message": "This file contains settings this version does not recognise: $KEYS$. Update the extension before importing it.",
+    "placeholders": {
+      "KEYS": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsupportedSettingsSchemaVersion": {
+    "message": "This settings file uses an unsupported format. Update the extension and try again."
   },
   "useSquareCorners": {
     "message": "Use square corners for thumbnails and videos"

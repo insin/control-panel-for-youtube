@@ -17,6 +17,9 @@
   "animateHiding": {
     "message": "アニメーション付きで非表示"
   },
+  "animateHidingInfo": {
+    "message": "ホームと登録チャンネルで適用"
+  },
   "annoyances": {
     "message": "煩わしい項目"
   },
@@ -44,10 +47,13 @@
       }
     }
   },
+  "backupAndRestoreOptions": {
+    "message": "バックアップと復元"
+  },
   "blockAds": {
     "message": "広告をブロックする"
   },
-  "blockAdsNote": {
+  "blockAdsInfo": {
     "message": "他の広告ブロッカーとの競合を避けるため、無効にしてください"
   },
   "blur": {
@@ -56,11 +62,17 @@
   "channelPages": {
     "message": "チャンネルページ"
   },
+  "clearFeatureSearch": {
+    "message": "検索をクリア"
+  },
   "dark": {
     "message": "ダーク"
   },
   "debug": {
     "message": "デバッグモード"
+  },
+  "debugInfo": {
+    "message": "デバッグログを有効にする"
   },
   "debugLogGetElementStats": {
     "message": "getElement() の統計をログに出力"
@@ -71,11 +83,8 @@
   "debugManualHiding": {
     "message": "手動非表示のデバッグ"
   },
-  "debugManualHidingNote": {
+  "debugManualHidingInfo": {
     "message": "非表示にせず、要素をハイライト表示する"
-  },
-  "debugNote": {
-    "message": "デバッグログを有効にする"
   },
   "debugOptions": {
     "message": "デバッグオプション"
@@ -104,7 +113,7 @@
   "disableHomeFeed": {
     "message": "ホームフィードを無効にする"
   },
-  "disableHomeFeedNote": {
+  "disableHomeFeedInfo": {
     "message": "ログイン時に登録チャンネルへリダイレクト"
   },
   "disableNumberKeySeeking": {
@@ -113,11 +122,17 @@
   "disableStableVolume": {
     "message": "「一定音量」を無効にする"
   },
+  "disableStableVolumeInfo": {
+    "message": "適用にはページの再読み込みが必要です"
+  },
   "disableThemedHover": {
     "message": "テーマホバー効果を無効にする"
   },
   "disableVideoPreviews": {
     "message": "動画のプレビューを無効にする"
+  },
+  "disabled": {
+    "message": "無効"
   },
   "displayHomeGridAsList": {
     "message": "ホームのグリッドをリスト形式で表示"
@@ -140,6 +155,12 @@
   "experimentalFeatures": {
     "message": "実験的な機能"
   },
+  "exportSettings": {
+    "message": "エクスポート"
+  },
+  "exportSettingsLabel": {
+    "message": "設定をエクスポート"
+  },
   "extensionDescription": {
     "message": "YouTubeに不足しているオプションやUIの改善を追加し、より自由にカスタマイズできるようにします"
   },
@@ -151,6 +172,9 @@
   },
   "features": {
     "message": "機能"
+  },
+  "featuresDisabledInfo": {
+    "message": "拡張機能を有効にすると変更が適用されます"
   },
   "fixGhostCards": {
     "message": "グリッドの読み込みプレースホルダーを修正"
@@ -188,7 +212,7 @@
   "hideAutoDubbed": {
     "message": "オートダビング版を非表示にする"
   },
-  "hideAutoDubbedNote": {
+  "hideAutoDubbedInfo": {
     "message": "明示的にラベルが表示されている場合のみ"
   },
   "hideChannelBanner": {
@@ -200,7 +224,7 @@
   "hideChannels": {
     "message": "チャンネルを非表示"
   },
-  "hideChannelsNote": {
+  "hideChannelsInfo": {
     "message": "動画メニューに「チャンネルを非表示」オプションを追加"
   },
   "hideChat": {
@@ -242,7 +266,7 @@
   "hideHiddenVideos": {
     "message": "非表示にされた動画を非表示"
   },
-  "hideHiddenVideosNote": {
+  "hideHiddenVideosInfo": {
     "message": "「元に戻す」ボタンを5秒後に非表示"
   },
   "hideHomeCategories": {
@@ -281,7 +305,7 @@
   "hideNextButton": {
     "message": "次へボタンを非表示"
   },
-  "hideNextButtonNote": {
+  "hideNextButtonInfo": {
     "message": "プレイリスト内の動画を視聴していない場合"
   },
   "hideNotifications": {
@@ -362,11 +386,33 @@
   "hideWatchedThreshold": {
     "message": "視聴済みの割合"
   },
-  "inGridItemsNote": {
-    "message": "グリッドアイテム内"
+  "importSettings": {
+    "message": "インポート"
   },
-  "inHomeAndSubscriptionsNote": {
-    "message": "ホームと登録チャンネルで適用"
+  "importSettingsInfo": {
+    "message": "このブラウザーの設定を置き換えます"
+  },
+  "importSettingsLabel": {
+    "message": "設定をインポート"
+  },
+  "invalidJsonFile": {
+    "message": "無効なJSONファイル: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidSettings": {
+    "message": "無効な設定: $KEYS$",
+    "placeholders": {
+      "KEYS": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidSettingsSchemaVersion": {
+    "message": "Missing or invalid settings format version. Select a settings export created using Export settings"
   },
   "large": {
     "message": "大"
@@ -388,6 +434,30 @@
   },
   "newVideoPlayerUI": {
     "message": "新しい動画プレーヤーUI"
+  },
+  "noFileSelected": {
+    "message": "ファイルが選択されていません"
+  },
+  "noMatchingFeatures": {
+    "message": "一致する機能がありません"
+  },
+  "noSettingsObject": {
+    "message": "JSONファイルに設定オブジェクトが見つかりません"
+  },
+  "openOptionsPage": {
+    "message": "設定ページを開く"
+  },
+  "option_automatic": {
+    "message": "自動"
+  },
+  "optionsPageExportSettingsNote": {
+    "message": "設定ページを使用して設定をエクスポートします"
+  },
+  "optionsPageImportSettingsNote": {
+    "message": "設定ページを使用して設定をインポートします"
+  },
+  "optionsStyle": {
+    "message": "設定画面のスタイル"
   },
   "pauseChannelTrailers": {
     "message": "チャンネルのトレーラーを自動的に一時停止"
@@ -416,7 +486,7 @@
   "playerRemoveDelhiExperimentFlags": {
     "message": "新しいプログレスバーとコントロールを無効にする"
   },
-  "playerRemoveDelhiExperimentFlagsNote": {
+  "playerRemoveDelhiExperimentFlagsInfo": {
     "message": "注：YouTubeが古いプレーヤーUIを削除すると、この機能は動作しなくなります。"
   },
   "qualityFull": {
@@ -446,9 +516,6 @@
   "removePink": {
     "message": "進捗バーからピンクのグラデーションを削除"
   },
-  "requiresPageRefresh": {
-    "message": "適用にはページの再読み込みが必要です"
-  },
   "restoreMiniplayerButton": {
     "message": "ミニプレーヤーボタンを復元する"
   },
@@ -464,11 +531,35 @@
   "revertWatchLayout": {
     "message": "新しい動画ページのレイアウトを無効にする"
   },
-  "revertWatchLayoutNote": {
+  "revertWatchLayoutInfo": {
     "message": "実験的機能：再読み込みで適用"
+  },
+  "searchFeatures": {
+    "message": "機能を検索…"
   },
   "searchThumbnailSize": {
     "message": "検索サムネイルのサイズ"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "settingsExportFailed": {
+    "message": "Settings could not be exported. Please try again."
+  },
+  "settingsExtensionMismatch": {
+    "message": "This settings file is not for this extension. Select a settings export created by this extension."
+  },
+  "settingsImportFailed": {
+    "message": "インポートに失敗しました。このブラウザーの設定は変更されていません。もう一度お試しください"
+  },
+  "settingsImported": {
+    "message": "設定がインポートされました"
+  },
+  "settingsMigrationFailed": {
+    "message": "This settings file could not be converted to the current format. No settings were changed."
+  },
+  "settingsNotImported": {
+    "message": "設定はインポートされませんでした"
   },
   "shorts": {
     "message": "ショート"
@@ -481,6 +572,9 @@
   },
   "showViewsOnSeparateLine": {
     "message": "視聴回数を別の行に表示"
+  },
+  "showViewsOnSeparateLineInfo": {
+    "message": "グリッドアイテム内"
   },
   "small": {
     "message": "小"
@@ -502,6 +596,17 @@
   },
   "uiTweaks": {
     "message": "UIの微調整"
+  },
+  "unknownSettings": {
+    "message": "不明な設定: $KEYS$",
+    "placeholders": {
+      "KEYS": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsupportedSettingsSchemaVersion": {
+    "message": "This settings file uses an unsupported format. Update the extension and try again."
   },
   "useSquareCorners": {
     "message": "サムネイルと動画の角を四角にする"

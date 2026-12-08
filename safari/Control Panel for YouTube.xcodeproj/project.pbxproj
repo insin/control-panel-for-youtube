@@ -51,30 +51,58 @@
 		FBE861062B438C950053AD2F /* _locales in Resources */ = {isa = PBXBuildFile; fileRef = FBE861042B438C950053AD2F /* _locales */; };
 		FBE8610A2B439B0D0053AD2F /* Ad.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861072B439AF10053AD2F /* Ad.png */; };
 		FBE8610B2B439B0E0053AD2F /* Ad.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861072B439AF10053AD2F /* Ad.png */; };
-		FBE861CE2B43A6F80053AD2F /* toolbar-icon48.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861C32B43A6F80053AD2F /* toolbar-icon48.png */; };
-		FBE861CF2B43A6F80053AD2F /* toolbar-icon48.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861C32B43A6F80053AD2F /* toolbar-icon48.png */; };
-		FBE861D02B43A6F80053AD2F /* icon512.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861C42B43A6F80053AD2F /* icon512.png */; };
-		FBE861D12B43A6F80053AD2F /* icon512.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861C42B43A6F80053AD2F /* icon512.png */; };
-		FBE861D22B43A6F80053AD2F /* toolbar-icon19.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861C52B43A6F80053AD2F /* toolbar-icon19.png */; };
-		FBE861D32B43A6F80053AD2F /* toolbar-icon19.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861C52B43A6F80053AD2F /* toolbar-icon19.png */; };
-		FBE861D42B43A6F80053AD2F /* toolbar-icon38.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861C62B43A6F80053AD2F /* toolbar-icon38.png */; };
-		FBE861D52B43A6F80053AD2F /* toolbar-icon38.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861C62B43A6F80053AD2F /* toolbar-icon38.png */; };
-		FBE861D62B43A6F80053AD2F /* icon128.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861C72B43A6F80053AD2F /* icon128.png */; };
-		FBE861D72B43A6F80053AD2F /* icon128.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861C72B43A6F80053AD2F /* icon128.png */; };
-		FBE861D82B43A6F80053AD2F /* icon96.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861C82B43A6F80053AD2F /* icon96.png */; };
-		FBE861D92B43A6F80053AD2F /* icon96.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861C82B43A6F80053AD2F /* icon96.png */; };
-		FBE861DA2B43A6F80053AD2F /* icon256.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861C92B43A6F80053AD2F /* icon256.png */; };
-		FBE861DB2B43A6F80053AD2F /* icon256.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861C92B43A6F80053AD2F /* icon256.png */; };
-		FBE861DC2B43A6F80053AD2F /* toolbar-icon32.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861CA2B43A6F80053AD2F /* toolbar-icon32.png */; };
-		FBE861DD2B43A6F80053AD2F /* toolbar-icon32.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861CA2B43A6F80053AD2F /* toolbar-icon32.png */; };
-		FBE861DE2B43A6F80053AD2F /* icon48.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861CB2B43A6F80053AD2F /* icon48.png */; };
-		FBE861DF2B43A6F80053AD2F /* icon48.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861CB2B43A6F80053AD2F /* icon48.png */; };
-		FBE861E02B43A6F80053AD2F /* toolbar-icon16.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861CC2B43A6F80053AD2F /* toolbar-icon16.png */; };
-		FBE861E12B43A6F80053AD2F /* toolbar-icon16.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861CC2B43A6F80053AD2F /* toolbar-icon16.png */; };
-		FBE861E22B43A6F80053AD2F /* toolbar-icon72.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861CD2B43A6F80053AD2F /* toolbar-icon72.png */; };
-		FBE861E32B43A6F80053AD2F /* toolbar-icon72.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861CD2B43A6F80053AD2F /* toolbar-icon72.png */; };
-		FBE861E52B43A7610053AD2F /* options-icon.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861E42B43A7610053AD2F /* options-icon.png */; };
-		FBE861E62B43A7610053AD2F /* options-icon.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE861E42B43A7610053AD2F /* options-icon.png */; };
+		FBE861CE2B43A6F80053AD2F /* toolbar-icon48.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861C32B43A6F80053AD2F /* toolbar-icon48.png */; };
+		FBE861CF2B43A6F80053AD2F /* toolbar-icon48.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861C32B43A6F80053AD2F /* toolbar-icon48.png */; };
+		FBE861D02B43A6F80053AD2F /* icon512.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861C42B43A6F80053AD2F /* icon512.png */; };
+		FBE861D12B43A6F80053AD2F /* icon512.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861C42B43A6F80053AD2F /* icon512.png */; };
+		FBE861D22B43A6F80053AD2F /* toolbar-icon19.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861C52B43A6F80053AD2F /* toolbar-icon19.png */; };
+		FBE861D32B43A6F80053AD2F /* toolbar-icon19.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861C52B43A6F80053AD2F /* toolbar-icon19.png */; };
+		FBE861D42B43A6F80053AD2F /* toolbar-icon38.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861C62B43A6F80053AD2F /* toolbar-icon38.png */; };
+		FBE861D52B43A6F80053AD2F /* toolbar-icon38.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861C62B43A6F80053AD2F /* toolbar-icon38.png */; };
+		FBE861D62B43A6F80053AD2F /* icon128.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861C72B43A6F80053AD2F /* icon128.png */; };
+		FBE861D72B43A6F80053AD2F /* icon128.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861C72B43A6F80053AD2F /* icon128.png */; };
+		FBE861D82B43A6F80053AD2F /* icon96.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861C82B43A6F80053AD2F /* icon96.png */; };
+		FBE861D92B43A6F80053AD2F /* icon96.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861C82B43A6F80053AD2F /* icon96.png */; };
+		FBE861DA2B43A6F80053AD2F /* icon256.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861C92B43A6F80053AD2F /* icon256.png */; };
+		FBE861DB2B43A6F80053AD2F /* icon256.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861C92B43A6F80053AD2F /* icon256.png */; };
+		FBE861DC2B43A6F80053AD2F /* toolbar-icon32.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861CA2B43A6F80053AD2F /* toolbar-icon32.png */; };
+		FBE861DD2B43A6F80053AD2F /* toolbar-icon32.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861CA2B43A6F80053AD2F /* toolbar-icon32.png */; };
+		FBE861DE2B43A6F80053AD2F /* icon48.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861CB2B43A6F80053AD2F /* icon48.png */; };
+		FBE861DF2B43A6F80053AD2F /* icon48.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861CB2B43A6F80053AD2F /* icon48.png */; };
+		FBE861E02B43A6F80053AD2F /* toolbar-icon16.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861CC2B43A6F80053AD2F /* toolbar-icon16.png */; };
+		FBE861E12B43A6F80053AD2F /* toolbar-icon16.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861CC2B43A6F80053AD2F /* toolbar-icon16.png */; };
+		FBE861E22B43A6F80053AD2F /* toolbar-icon72.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861CD2B43A6F80053AD2F /* toolbar-icon72.png */; };
+		FBE861E32B43A6F80053AD2F /* toolbar-icon72.png in Copy Icons */ = {isa = PBXBuildFile; fileRef = FBE861CD2B43A6F80053AD2F /* toolbar-icon72.png */; };
+		7BDB6F4D8E53EF70D032F02B /* default-settings.js in Resources */ = {isa = PBXBuildFile; fileRef = 2453BE91AC252325DA189E46 /* default-settings.js */; };
+		D449C073CFD0364F6E3F02A3 /* migrations.js in Resources */ = {isa = PBXBuildFile; fileRef = C9DAB305273D1F69A19A2AF9 /* migrations.js */; };
+		1CA80671A4923F0A1B57AFA0 /* schemas.js in Resources */ = {isa = PBXBuildFile; fileRef = B3132C1BAD5876D04458E978 /* schemas.js */; };
+		32125200E2DE780AB1F499E6 /* default-settings.js in Resources */ = {isa = PBXBuildFile; fileRef = 2453BE91AC252325DA189E46 /* default-settings.js */; };
+		FCD6789F59E8A4FB2B95FE12 /* migrations.js in Resources */ = {isa = PBXBuildFile; fileRef = C9DAB305273D1F69A19A2AF9 /* migrations.js */; };
+		E725E4E7632682DF9FBCD337 /* schemas.js in Resources */ = {isa = PBXBuildFile; fileRef = B3132C1BAD5876D04458E978 /* schemas.js */; };
+		7C1C9A3D247B88F2809BF617 /* background.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = D0B24B6D121BF304F8F9F287 /* background.js */; };
+		47E19952D07B69207C4A3C84 /* settings.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 8A9241417A12A818985614BC /* settings.js */; };
+		C09C6F13063C310D36B206FB /* settings-background.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 83602C83E72B29AF32550444 /* settings-background.js */; };
+		1AF75E9E5713881FCBBA27BE /* settings-migrations.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 5540D0052A2AE365C5A8CF0A /* settings-migrations.js */; };
+		963E1A4B8034BC23F8E98877 /* settings-schema.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = BE91493B32CB5B086ED5E6C8 /* settings-schema.js */; };
+		7A49776BB4C4081799E1515F /* trace-background.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 3740B05FFE0D7E40B0E3A952 /* trace-background.js */; };
+		844931CEBCEDA05582DB0FA9 /* version.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 29ACA30B91370091B9A945AB /* version.js */; };
+		893B555DB07B2557CF1C5417 /* options-base.css in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = C763EC1938D10CF778183772 /* options-base.css */; };
+		338516C99326AC4329C488A5 /* options-components.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = FAF5BCA22B819ECB26E7E6EC /* options-components.js */; };
+		57D794823DFA323D414472BD /* feature-search-controller.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 312AE78381EC0EA2E7C6D5EC /* feature-search-controller.js */; };
+		C34DFDDFF30F9F4F3BA72803 /* settings-transfer-controller.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 65985A79F27C0DA1DC6CB8DB /* settings-transfer-controller.js */; };
+		FC4105572B6968D9928E3E33 /* settings-transfer.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 95CA8868720F7A9BB3F81594 /* settings-transfer.js */; };
+		469F0CD78478338EE9EEC739 /* background.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = D0B24B6D121BF304F8F9F287 /* background.js */; };
+		C7451DBFBB3C1C376F677A95 /* settings.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 8A9241417A12A818985614BC /* settings.js */; };
+		E19313E7B761DAB3A5E5B848 /* settings-background.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 83602C83E72B29AF32550444 /* settings-background.js */; };
+		8A97FCCDFFB78F546C2E0025 /* settings-migrations.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 5540D0052A2AE365C5A8CF0A /* settings-migrations.js */; };
+		883293184E209002818C6443 /* settings-schema.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = BE91493B32CB5B086ED5E6C8 /* settings-schema.js */; };
+		30D91A86B537CB8879F74CE6 /* trace-background.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 3740B05FFE0D7E40B0E3A952 /* trace-background.js */; };
+		5FD3990DDA70AE6A56206966 /* version.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 29ACA30B91370091B9A945AB /* version.js */; };
+		98899B9F44006E1F1C5327CF /* options-base.css in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = C763EC1938D10CF778183772 /* options-base.css */; };
+		32A000E7C73D4042B83D7721 /* options-components.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = FAF5BCA22B819ECB26E7E6EC /* options-components.js */; };
+		E4775F13F4AD72E2EBA383AB /* feature-search-controller.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 312AE78381EC0EA2E7C6D5EC /* feature-search-controller.js */; };
+		1AC0C4FDA66F352B2AFBD932 /* settings-transfer-controller.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 65985A79F27C0DA1DC6CB8DB /* settings-transfer-controller.js */; };
+		A8CB63396D7F2B9CA73BD983 /* settings-transfer.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 95CA8868720F7A9BB3F81594 /* settings-transfer.js */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -95,6 +123,48 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		0DD0D09D9009446AAFA19AD7 /* Copy Icons */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = icons;
+			dstSubfolderSpec = 7;
+			files = (
+				FBE861DE2B43A6F80053AD2F /* icon48.png in Copy Icons */,
+				FBE861D62B43A6F80053AD2F /* icon128.png in Copy Icons */,
+				FBE861D22B43A6F80053AD2F /* toolbar-icon19.png in Copy Icons */,
+				FBE861CE2B43A6F80053AD2F /* toolbar-icon48.png in Copy Icons */,
+				FBE861E22B43A6F80053AD2F /* toolbar-icon72.png in Copy Icons */,
+				FBE861D02B43A6F80053AD2F /* icon512.png in Copy Icons */,
+				FBE861DA2B43A6F80053AD2F /* icon256.png in Copy Icons */,
+				FBE861E02B43A6F80053AD2F /* toolbar-icon16.png in Copy Icons */,
+				FBE861D82B43A6F80053AD2F /* icon96.png in Copy Icons */,
+				FBE861D42B43A6F80053AD2F /* toolbar-icon38.png in Copy Icons */,
+				FBE861DC2B43A6F80053AD2F /* toolbar-icon32.png in Copy Icons */,
+			);
+			name = "Copy Icons";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		350FBF862A13497EA0661C61 /* Copy Icons */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = icons;
+			dstSubfolderSpec = 7;
+			files = (
+				FBE861DF2B43A6F80053AD2F /* icon48.png in Copy Icons */,
+				FBE861D72B43A6F80053AD2F /* icon128.png in Copy Icons */,
+				FBE861D32B43A6F80053AD2F /* toolbar-icon19.png in Copy Icons */,
+				FBE861CF2B43A6F80053AD2F /* toolbar-icon48.png in Copy Icons */,
+				FBE861E32B43A6F80053AD2F /* toolbar-icon72.png in Copy Icons */,
+				FBE861D12B43A6F80053AD2F /* icon512.png in Copy Icons */,
+				FBE861DB2B43A6F80053AD2F /* icon256.png in Copy Icons */,
+				FBE861E12B43A6F80053AD2F /* toolbar-icon16.png in Copy Icons */,
+				FBE861D92B43A6F80053AD2F /* icon96.png in Copy Icons */,
+				FBE861D52B43A6F80053AD2F /* toolbar-icon38.png in Copy Icons */,
+				FBE861DD2B43A6F80053AD2F /* toolbar-icon32.png in Copy Icons */,
+			);
+			name = "Copy Icons";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		FBE860C92B42F1E40053AD2F /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -115,6 +185,53 @@
 				FBE860A02B42F1E40053AD2F /* Control Panel for YouTube Extension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7805149CF490E41E8E9F10DE /* Copy Shared Runtime */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = shared;
+			dstSubfolderSpec = 7;
+			files = (
+				7C1C9A3D247B88F2809BF617 /* background.js in Copy Shared Runtime */,
+				47E19952D07B69207C4A3C84 /* settings.js in Copy Shared Runtime */,
+				C09C6F13063C310D36B206FB /* settings-background.js in Copy Shared Runtime */,
+				1AF75E9E5713881FCBBA27BE /* settings-migrations.js in Copy Shared Runtime */,
+				963E1A4B8034BC23F8E98877 /* settings-schema.js in Copy Shared Runtime */,
+				7A49776BB4C4081799E1515F /* trace-background.js in Copy Shared Runtime */,
+				844931CEBCEDA05582DB0FA9 /* version.js in Copy Shared Runtime */,
+				893B555DB07B2557CF1C5417 /* options-base.css in Copy Shared Runtime */,
+				338516C99326AC4329C488A5 /* options-components.js in Copy Shared Runtime */,
+				57D794823DFA323D414472BD /* feature-search-controller.js in Copy Shared Runtime */,
+				C34DFDDFF30F9F4F3BA72803 /* settings-transfer-controller.js in Copy Shared Runtime */,
+				FC4105572B6968D9928E3E33 /* settings-transfer.js in Copy Shared Runtime */,
+			);
+			name = "Copy Shared Runtime";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F9D43E9895FAE4D4AE5ACC6B /* Copy Shared Runtime */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = shared;
+			dstSubfolderSpec = 7;
+			files = (
+				469F0CD78478338EE9EEC739 /* background.js in Copy Shared Runtime */,
+				C7451DBFBB3C1C376F677A95 /* settings.js in Copy Shared Runtime */,
+				E19313E7B761DAB3A5E5B848 /* settings-background.js in Copy Shared Runtime */,
+				8A97FCCDFFB78F546C2E0025 /* settings-migrations.js in Copy Shared Runtime */,
+				883293184E209002818C6443 /* settings-schema.js in Copy Shared Runtime */,
+				30D91A86B537CB8879F74CE6 /* trace-background.js in Copy Shared Runtime */,
+				5FD3990DDA70AE6A56206966 /* version.js in Copy Shared Runtime */,
+				98899B9F44006E1F1C5327CF /* options-base.css in Copy Shared Runtime */,
+				32A000E7C73D4042B83D7721 /* options-components.js in Copy Shared Runtime */,
+				E4775F13F4AD72E2EBA383AB /* feature-search-controller.js in Copy Shared Runtime */,
+				1AC0C4FDA66F352B2AFBD932 /* settings-transfer-controller.js in Copy Shared Runtime */,
+				A8CB63396D7F2B9CA73BD983 /* settings-transfer.js in Copy Shared Runtime */,
+			);
+			name = "Copy Shared Runtime";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -164,7 +281,21 @@
 		FBE861CB2B43A6F80053AD2F /* icon48.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = icon48.png; path = ../../../icons/icon48.png; sourceTree = "<group>"; };
 		FBE861CC2B43A6F80053AD2F /* toolbar-icon16.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "toolbar-icon16.png"; path = "../../../icons/toolbar-icon16.png"; sourceTree = "<group>"; };
 		FBE861CD2B43A6F80053AD2F /* toolbar-icon72.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "toolbar-icon72.png"; path = "../../../icons/toolbar-icon72.png"; sourceTree = "<group>"; };
-		FBE861E42B43A7610053AD2F /* options-icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "options-icon.png"; path = "../../../options-icon.png"; sourceTree = "<group>"; };
+		2453BE91AC252325DA189E46 /* default-settings.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = default-settings.js; path = ../../../default-settings.js; sourceTree = "<group>"; };
+		C9DAB305273D1F69A19A2AF9 /* migrations.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = migrations.js; path = ../../../migrations.js; sourceTree = "<group>"; };
+		B3132C1BAD5876D04458E978 /* schemas.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = schemas.js; path = ../../../schemas.js; sourceTree = "<group>"; };
+		D0B24B6D121BF304F8F9F287 /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "background.js"; sourceTree = "<group>"; };
+		8A9241417A12A818985614BC /* settings.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "settings.js"; sourceTree = "<group>"; };
+		83602C83E72B29AF32550444 /* settings-background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "settings-background.js"; sourceTree = "<group>"; };
+		5540D0052A2AE365C5A8CF0A /* settings-migrations.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "settings-migrations.js"; sourceTree = "<group>"; };
+		BE91493B32CB5B086ED5E6C8 /* settings-schema.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "settings-schema.js"; sourceTree = "<group>"; };
+		3740B05FFE0D7E40B0E3A952 /* trace-background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "trace-background.js"; sourceTree = "<group>"; };
+		29ACA30B91370091B9A945AB /* version.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "version.js"; sourceTree = "<group>"; };
+		C763EC1938D10CF778183772 /* options-base.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "options-base.css"; sourceTree = "<group>"; };
+		FAF5BCA22B819ECB26E7E6EC /* options-components.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "options-components.js"; sourceTree = "<group>"; };
+		312AE78381EC0EA2E7C6D5EC /* feature-search-controller.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "feature-search-controller.js"; sourceTree = "<group>"; };
+		65985A79F27C0DA1DC6CB8DB /* settings-transfer-controller.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "settings-transfer-controller.js"; sourceTree = "<group>"; };
+		95CA8868720F7A9BB3F81594 /* settings-transfer.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "settings-transfer.js"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -247,6 +378,10 @@
 			isa = PBXGroup;
 			children = (
 				FBAAF4362E49730700064115 /* background.js */,
+				2453BE91AC252325DA189E46 /* default-settings.js */,
+				C9DAB305273D1F69A19A2AF9 /* migrations.js */,
+				B3132C1BAD5876D04458E978 /* schemas.js */,
+				54F233AE822BC4DA06AF451E /* shared */,
 				FBE861042B438C950053AD2F /* _locales */,
 				FBE860D52B438ACE0053AD2F /* browser_action.html */,
 				FBE860D42B438ACE0053AD2F /* content.js */,
@@ -260,7 +395,6 @@
 				FBE860D82B438ACE0053AD2F /* options.css */,
 				FBE860D62B438ACE0053AD2F /* options.html */,
 				FBE860D72B438ACE0053AD2F /* options.js */,
-				FBE861E42B43A7610053AD2F /* options-icon.png */,
 				FBB23FDF2DE55CAE007886FC /* page.js */,
 				FBE861CC2B43A6F80053AD2F /* toolbar-icon16.png */,
 				FBE861C52B43A6F80053AD2F /* toolbar-icon19.png */,
@@ -322,6 +456,26 @@
 			path = "macOS (Extension)";
 			sourceTree = "<group>";
 		};
+		54F233AE822BC4DA06AF451E /* shared */ = {
+			isa = PBXGroup;
+			children = (
+				D0B24B6D121BF304F8F9F287 /* background.js */,
+				8A9241417A12A818985614BC /* settings.js */,
+				83602C83E72B29AF32550444 /* settings-background.js */,
+				5540D0052A2AE365C5A8CF0A /* settings-migrations.js */,
+				BE91493B32CB5B086ED5E6C8 /* settings-schema.js */,
+				3740B05FFE0D7E40B0E3A952 /* trace-background.js */,
+				29ACA30B91370091B9A945AB /* version.js */,
+				C763EC1938D10CF778183772 /* options-base.css */,
+				FAF5BCA22B819ECB26E7E6EC /* options-components.js */,
+				312AE78381EC0EA2E7C6D5EC /* feature-search-controller.js */,
+				65985A79F27C0DA1DC6CB8DB /* settings-transfer-controller.js */,
+				95CA8868720F7A9BB3F81594 /* settings-transfer.js */,
+			);
+			name = shared;
+			path = ../../../shared;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -367,6 +521,8 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = FBE860C62B42F1E40053AD2F /* Build configuration list for PBXNativeTarget "Control Panel for YouTube Extension (iOS)" */;
 			buildPhases = (
+				0DD0D09D9009446AAFA19AD7 /* Copy Icons */,
+				7805149CF490E41E8E9F10DE /* Copy Shared Runtime */,
 				FBE860912B42F1E40053AD2F /* Sources */,
 				FBE860922B42F1E40053AD2F /* Frameworks */,
 				FBE860932B42F1E40053AD2F /* Resources */,
@@ -384,6 +540,8 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = FBE860CD2B42F1E40053AD2F /* Build configuration list for PBXNativeTarget "Control Panel for YouTube Extension (macOS)" */;
 			buildPhases = (
+				350FBF862A13497EA0661C61 /* Copy Icons */,
+				F9D43E9895FAE4D4AE5ACC6B /* Copy Shared Runtime */,
 				FBE8609B2B42F1E40053AD2F /* Sources */,
 				FBE8609C2B42F1E40053AD2F /* Frameworks */,
 				FBE8609D2B42F1E40053AD2F /* Resources */,
@@ -476,26 +634,17 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				32125200E2DE780AB1F499E6 /* default-settings.js in Resources */,
+				FCD6789F59E8A4FB2B95FE12 /* migrations.js in Resources */,
+				E725E4E7632682DF9FBCD337 /* schemas.js in Resources */,
 				FBB23FE02DE55CAE007886FC /* page.js in Resources */,
 				FBE734F72B64C91D0084B277 /* embed.js in Resources */,
 				FBE861052B438C950053AD2F /* _locales in Resources */,
 				FBE860D92B438ACE0053AD2F /* content.js in Resources */,
-				FBE861DE2B43A6F80053AD2F /* icon48.png in Resources */,
-				FBE861D62B43A6F80053AD2F /* icon128.png in Resources */,
 				FBAAF4382E49730700064115 /* background.js in Resources */,
-				FBE861E52B43A7610053AD2F /* options-icon.png in Resources */,
-				FBE861D22B43A6F80053AD2F /* toolbar-icon19.png in Resources */,
-				FBE861CE2B43A6F80053AD2F /* toolbar-icon48.png in Resources */,
 				FBE860B82B42F1E40053AD2F /* manifest.json in Resources */,
-				FBE861E22B43A6F80053AD2F /* toolbar-icon72.png in Resources */,
 				FBE860E12B438ACE0053AD2F /* options.css in Resources */,
-				FBE861D02B43A6F80053AD2F /* icon512.png in Resources */,
-				FBE861DA2B43A6F80053AD2F /* icon256.png in Resources */,
-				FBE861E02B43A6F80053AD2F /* toolbar-icon16.png in Resources */,
-				FBE861D82B43A6F80053AD2F /* icon96.png in Resources */,
-				FBE861D42B43A6F80053AD2F /* toolbar-icon38.png in Resources */,
 				FBE860DB2B438ACE0053AD2F /* browser_action.html in Resources */,
-				FBE861DC2B43A6F80053AD2F /* toolbar-icon32.png in Resources */,
 				FBE860DD2B438ACE0053AD2F /* options.html in Resources */,
 				FBE860DF2B438ACE0053AD2F /* options.js in Resources */,
 			);
@@ -505,26 +654,17 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7BDB6F4D8E53EF70D032F02B /* default-settings.js in Resources */,
+				D449C073CFD0364F6E3F02A3 /* migrations.js in Resources */,
+				1CA80671A4923F0A1B57AFA0 /* schemas.js in Resources */,
 				FBB23FE12DE55CAE007886FC /* page.js in Resources */,
 				FBE734F82B64C91D0084B277 /* embed.js in Resources */,
 				FBE861062B438C950053AD2F /* _locales in Resources */,
 				FBE860DA2B438ACE0053AD2F /* content.js in Resources */,
-				FBE861DF2B43A6F80053AD2F /* icon48.png in Resources */,
-				FBE861D72B43A6F80053AD2F /* icon128.png in Resources */,
 				FBAAF4372E49730700064115 /* background.js in Resources */,
-				FBE861E62B43A7610053AD2F /* options-icon.png in Resources */,
-				FBE861D32B43A6F80053AD2F /* toolbar-icon19.png in Resources */,
-				FBE861CF2B43A6F80053AD2F /* toolbar-icon48.png in Resources */,
 				FBE860B92B42F1E40053AD2F /* manifest.json in Resources */,
-				FBE861E32B43A6F80053AD2F /* toolbar-icon72.png in Resources */,
 				FBE860E22B438ACE0053AD2F /* options.css in Resources */,
-				FBE861D12B43A6F80053AD2F /* icon512.png in Resources */,
-				FBE861DB2B43A6F80053AD2F /* icon256.png in Resources */,
-				FBE861E12B43A6F80053AD2F /* toolbar-icon16.png in Resources */,
-				FBE861D92B43A6F80053AD2F /* icon96.png in Resources */,
-				FBE861D52B43A6F80053AD2F /* toolbar-icon38.png in Resources */,
 				FBE860DC2B438ACE0053AD2F /* browser_action.html in Resources */,
-				FBE861DD2B43A6F80053AD2F /* toolbar-icon32.png in Resources */,
 				FBE860DE2B438ACE0053AD2F /* options.html in Resources */,
 				FBE860E02B438ACE0053AD2F /* options.js in Resources */,
 			);
@@ -653,7 +793,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 99;
+				CURRENT_PROJECT_VERSION = 100;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 2RDKJDLNY8;
@@ -675,7 +815,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.38.1;
+				MARKETING_VERSION = 1.39.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -718,7 +858,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 99;
+				CURRENT_PROJECT_VERSION = 100;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 2RDKJDLNY8;
@@ -734,7 +874,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.38.1;
+				MARKETING_VERSION = 1.39.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
@@ -804,7 +944,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 99;
+				CURRENT_PROJECT_VERSION = 100;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "iOS (App)/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Control Panel for YouTube Dev";
@@ -819,7 +959,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.38.1;
+				MARKETING_VERSION = 1.39.0;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
@@ -841,7 +981,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 99;
+				CURRENT_PROJECT_VERSION = 100;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "iOS (App)/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Control Panel for YouTube";
@@ -856,7 +996,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.38.1;
+				MARKETING_VERSION = 1.39.0;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,

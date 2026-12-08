@@ -17,6 +17,9 @@
   "animateHiding": {
     "message": "隐藏时显示动画"
   },
+  "animateHidingInfo": {
+    "message": "在主页和订阅中"
+  },
   "annoyances": {
     "message": "干扰项"
   },
@@ -44,10 +47,13 @@
       }
     }
   },
+  "backupAndRestoreOptions": {
+    "message": "备份与恢复"
+  },
   "blockAds": {
     "message": "拦截广告"
   },
-  "blockAdsNote": {
+  "blockAdsInfo": {
     "message": "为避免与其他广告拦截工具冲突，请停用此项"
   },
   "blur": {
@@ -56,11 +62,17 @@
   "channelPages": {
     "message": "频道页"
   },
+  "clearFeatureSearch": {
+    "message": "清除搜索"
+  },
   "dark": {
     "message": "深色"
   },
   "debug": {
     "message": "调试模式"
+  },
+  "debugInfo": {
+    "message": "启用调试日志"
   },
   "debugLogGetElementStats": {
     "message": "记录 getElement() 的统计信息"
@@ -71,11 +83,8 @@
   "debugManualHiding": {
     "message": "调试手动隐藏"
   },
-  "debugManualHidingNote": {
+  "debugManualHidingInfo": {
     "message": "高亮显示元素而非隐藏"
-  },
-  "debugNote": {
-    "message": "启用调试日志"
   },
   "debugOptions": {
     "message": "调试选项"
@@ -104,7 +113,7 @@
   "disableHomeFeed": {
     "message": "关闭首页动态"
   },
-  "disableHomeFeedNote": {
+  "disableHomeFeedInfo": {
     "message": "仅当登录时——重定向到订阅页面"
   },
   "disableNumberKeySeeking": {
@@ -113,11 +122,17 @@
   "disableStableVolume": {
     "message": "禁用“稳定音量”"
   },
+  "disableStableVolumeInfo": {
+    "message": "刷新页面后生效"
+  },
   "disableThemedHover": {
     "message": "停用主题悬停效果"
   },
   "disableVideoPreviews": {
     "message": "停用视频预览"
+  },
+  "disabled": {
+    "message": "已禁用"
   },
   "displayHomeGridAsList": {
     "message": "将主页网格显示为列表"
@@ -140,6 +155,12 @@
   "experimentalFeatures": {
     "message": "实验性功能"
   },
+  "exportSettings": {
+    "message": "导出"
+  },
+  "exportSettingsLabel": {
+    "message": "导出设置"
+  },
   "extensionDescription": {
     "message": "通过添加缺失的选项和界面改进，让您更好地控制 YouTube",
     "description": "<= 112 characters"
@@ -152,6 +173,9 @@
   },
   "features": {
     "message": "特点"
+  },
+  "featuresDisabledInfo": {
+    "message": "启用扩展程序后，您的更改将会生效"
   },
   "fixGhostCards": {
     "message": "修复网格加载占位符"
@@ -189,7 +213,7 @@
   "hideAutoDubbed": {
     "message": "隐藏自动配音视频"
   },
-  "hideAutoDubbedNote": {
+  "hideAutoDubbedInfo": {
     "message": "仅在有明确标记时"
   },
   "hideChannelBanner": {
@@ -201,7 +225,7 @@
   "hideChannels": {
     "message": "隐藏频道"
   },
-  "hideChannelsNote": {
+  "hideChannelsInfo": {
     "message": "添加 \"隐藏频道\" 前往视频菜单"
   },
   "hideChat": {
@@ -243,7 +267,7 @@
   "hideHiddenVideos": {
     "message": "隐藏已隐藏的视频"
   },
-  "hideHiddenVideosNote": {
+  "hideHiddenVideosInfo": {
     "message": "隐藏 \"撤消\" 5 秒后按"
   },
   "hideHomeCategories": {
@@ -282,7 +306,7 @@
   "hideNextButton": {
     "message": "隐藏“下一步”按钮"
   },
-  "hideNextButtonNote": {
+  "hideNextButtonInfo": {
     "message": "当不在播放列表中观看视频时"
   },
   "hideNotifications": {
@@ -363,11 +387,33 @@
   "hideWatchedThreshold": {
     "message": "观看 %"
   },
-  "inGridItemsNote": {
-    "message": "在网格项目中"
+  "importSettings": {
+    "message": "导入"
   },
-  "inHomeAndSubscriptionsNote": {
-    "message": "在主页和订阅中"
+  "importSettingsInfo": {
+    "message": "替换此浏览器的设置"
+  },
+  "importSettingsLabel": {
+    "message": "导入设置"
+  },
+  "invalidJsonFile": {
+    "message": "无效的JSON文件: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidSettings": {
+    "message": "无效的设置: $KEYS$",
+    "placeholders": {
+      "KEYS": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidSettingsSchemaVersion": {
+    "message": "Missing or invalid settings format version. Select a settings export created using Export settings"
   },
   "large": {
     "message": "大号"
@@ -389,6 +435,30 @@
   },
   "newVideoPlayerUI": {
     "message": "新版视频播放器界面"
+  },
+  "noFileSelected": {
+    "message": "未选择任何文件"
+  },
+  "noMatchingFeatures": {
+    "message": "没有匹配的功能"
+  },
+  "noSettingsObject": {
+    "message": "在JSON文件中找不到设置对象"
+  },
+  "openOptionsPage": {
+    "message": "打开选项页面"
+  },
+  "option_automatic": {
+    "message": "自动"
+  },
+  "optionsPageExportSettingsNote": {
+    "message": "使用选项页面导出设置"
+  },
+  "optionsPageImportSettingsNote": {
+    "message": "使用选项页面导入设置"
+  },
+  "optionsStyle": {
+    "message": "选项页面样式"
   },
   "pauseChannelTrailers": {
     "message": "自动暂停频道预告片"
@@ -417,7 +487,7 @@
   "playerRemoveDelhiExperimentFlags": {
     "message": "停用新的进度条和控件"
   },
-  "playerRemoveDelhiExperimentFlagsNote": {
+  "playerRemoveDelhiExperimentFlagsInfo": {
     "message": "注意：当 YouTube 移除旧版播放器界面后，此选项将失效。"
   },
   "qualityFull": {
@@ -447,9 +517,6 @@
   "removePink": {
     "message": "从进度条中移除粉色渐变"
   },
-  "requiresPageRefresh": {
-    "message": "刷新页面后生效"
-  },
   "restoreMiniplayerButton": {
     "message": "恢复迷你播放器按钮"
   },
@@ -465,11 +532,35 @@
   "revertWatchLayout": {
     "message": "禁用新版视频页面布局"
   },
-  "revertWatchLayoutNote": {
+  "revertWatchLayoutInfo": {
     "message": "实验性功能：重新加载以应用"
+  },
+  "searchFeatures": {
+    "message": "搜索功能…"
   },
   "searchThumbnailSize": {
     "message": "搜索缩略图大小"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "settingsExportFailed": {
+    "message": "Settings could not be exported. Please try again."
+  },
+  "settingsExtensionMismatch": {
+    "message": "This settings file is not for this extension. Select a settings export created by this extension."
+  },
+  "settingsImportFailed": {
+    "message": "导入失败。此浏览器的设置未被更改。请重试"
+  },
+  "settingsImported": {
+    "message": "设置已导入"
+  },
+  "settingsMigrationFailed": {
+    "message": "This settings file could not be converted to the current format. No settings were changed."
+  },
+  "settingsNotImported": {
+    "message": "设置未导入"
   },
   "showChannelHeadersInListView": {
     "message": "在列表视图中显示频道标题"
@@ -479,6 +570,9 @@
   },
   "showViewsOnSeparateLine": {
     "message": "在单独一行显示观看次数"
+  },
+  "showViewsOnSeparateLineInfo": {
+    "message": "在网格项目中"
   },
   "small": {
     "message": "小号"
@@ -500,6 +594,17 @@
   },
   "uiTweaks": {
     "message": "界面调整"
+  },
+  "unknownSettings": {
+    "message": "未知的设置: $KEYS$",
+    "placeholders": {
+      "KEYS": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsupportedSettingsSchemaVersion": {
+    "message": "This settings file uses an unsupported format. Update the extension and try again."
   },
   "useSquareCorners": {
     "message": "为缩略图和视频使用直角边框"

@@ -7,12 +7,12 @@
 ```sh
 (cd desktop && ./download.sh)
 (cd mobile && ./download.sh)
-node create-player-js-curl-config.js
+node create-player-js-download-script.mjs
 ./player-js/download.sh
 ```
 
 ### Create locale object for page.js
 
-Run `node create-locales.js` to create `locales.js`.
+Run `node create-locales.mjs` to create `locales.js`.
 
-Format `locales.js, then use its contents to update `page.js`.
+Format `locales.js`, then use its contents to update `page.js`.

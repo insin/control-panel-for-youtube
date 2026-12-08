@@ -16,6 +16,7 @@ body {
   flex-direction: column;
   align-items: center;
   height: 100%;
+  /* biome-ignore lint/a11y/useGenericFontNames: -apple-system-short-body is a system font shorthand */
   font: -apple-system-short-body;
 }
 body.platform-ios .platform-mac,
@@ -51,12 +52,12 @@ strong {
   display: flex;
   flex-direction: row;
   align-items: stretch;
-  gap: .5rem;
+  gap: 0.5rem;
   border: 1px solid;
   border-radius: 1.5rem;
-  font-size: .875rem;
+  font-size: 0.875rem;
   margin: 0 1rem 1rem 1rem;
-  padding: .75rem 1rem 1rem .5rem;
+  padding: 0.75rem 1rem 1rem 0.5rem;
   max-width: 26rem;
 }
 
@@ -73,7 +74,7 @@ strong {
   justify-content: space-between;
 }
 .-mb-2 {
-  margin-bottom: -.5rem;
+  margin-bottom: -0.5rem;
 }
 .mb-4 {
   margin-bottom: 1rem;

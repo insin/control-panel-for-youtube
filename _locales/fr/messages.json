@@ -17,6 +17,9 @@
   "animateHiding": {
     "message": "Masquer avec une animation"
   },
+  "animateHidingInfo": {
+    "message": "Dans Accueil et Abonnements"
+  },
   "annoyances": {
     "message": "Nuisances"
   },
@@ -44,10 +47,13 @@
       }
     }
   },
+  "backupAndRestoreOptions": {
+    "message": "Sauvegarde et restauration"
+  },
   "blockAds": {
     "message": "Bloquer les publicités"
   },
-  "blockAdsNote": {
+  "blockAdsInfo": {
     "message": "Désactiver pour éviter les conflits avec d'autres bloqueurs de publicités"
   },
   "blur": {
@@ -56,11 +62,17 @@
   "channelPages": {
     "message": "Pages de chaîne"
   },
+  "clearFeatureSearch": {
+    "message": "Effacer la recherche"
+  },
   "dark": {
     "message": "Sombre"
   },
   "debug": {
     "message": "Mode débogage"
+  },
+  "debugInfo": {
+    "message": "Active les logs de débogage"
   },
   "debugLogGetElementStats": {
     "message": "Journaliser les statistiques de getElement()"
@@ -71,11 +83,8 @@
   "debugManualHiding": {
     "message": "Déboguer le masquage manuel"
   },
-  "debugManualHidingNote": {
+  "debugManualHidingInfo": {
     "message": "Met en évidence les éléments au lieu de les masquer"
-  },
-  "debugNote": {
-    "message": "Active les logs de débogage"
   },
   "debugOptions": {
     "message": "Options de débogage"
@@ -104,7 +113,7 @@
   "disableHomeFeed": {
     "message": "Désactiver la page d'accueil"
   },
-  "disableHomeFeedNote": {
+  "disableHomeFeedInfo": {
     "message": "Seulement si connecté(e) - redirige vers les Abonnements"
   },
   "disableNumberKeySeeking": {
@@ -113,11 +122,17 @@
   "disableStableVolume": {
     "message": "Désactiver le volume stable"
   },
+  "disableStableVolumeInfo": {
+    "message": "Nécessite d'actualiser la page"
+  },
   "disableThemedHover": {
     "message": "Désactiver les effets de survol thématiques"
   },
   "disableVideoPreviews": {
     "message": "Désactiver les aperçus vidéo"
+  },
+  "disabled": {
+    "message": "Désactivé"
   },
   "displayHomeGridAsList": {
     "message": "Afficher la grille de l'accueil en liste"
@@ -140,6 +155,12 @@
   "experimentalFeatures": {
     "message": "Fonctionnalités expérimentales"
   },
+  "exportSettings": {
+    "message": "Exporter"
+  },
+  "exportSettingsLabel": {
+    "message": "Exporter les paramètres"
+  },
   "extensionDescription": {
     "message": "Améliore l'interface et rend le contrôle à l'utilisateur sur YouTube en ajoutant des fonctionnalités manquantes",
     "description": "<= 112 characters"
@@ -152,6 +173,9 @@
   },
   "features": {
     "message": "Fonctionnalités"
+  },
+  "featuresDisabledInfo": {
+    "message": "Vos modifications seront appliquées lorsque l'extension sera activée"
   },
   "fixGhostCards": {
     "message": "Corriger les espaces réservés de chargement"
@@ -189,7 +213,7 @@
   "hideAutoDubbed": {
     "message": "Masquer les vidéos doublées automatiquement"
   },
-  "hideAutoDubbedNote": {
+  "hideAutoDubbedInfo": {
     "message": "Uniquement lorsqu'elles sont explicitement étiquetées"
   },
   "hideChannelBanner": {
@@ -201,7 +225,7 @@
   "hideChannels": {
     "message": "Masquer les chaînes"
   },
-  "hideChannelsNote": {
+  "hideChannelsInfo": {
     "message": "Ajoute « Masquer la chaîne » au menu de la vidéo"
   },
   "hideChat": {
@@ -243,7 +267,7 @@
   "hideHiddenVideos": {
     "message": "Masquer les vidéos cachées"
   },
-  "hideHiddenVideosNote": {
+  "hideHiddenVideosInfo": {
     "message": "Masque he le bouton « Annuler » après 5 secondes"
   },
   "hideHomeCategories": {
@@ -282,7 +306,7 @@
   "hideNextButton": {
     "message": "Masquer le bouton suivant"
   },
-  "hideNextButtonNote": {
+  "hideNextButtonInfo": {
     "message": "Quand une vidéo n'est pas dans une playlist"
   },
   "hideNotifications": {
@@ -363,11 +387,33 @@
   "hideWatchedThreshold": {
     "message": "Pourcentage visionné"
   },
-  "inGridItemsNote": {
-    "message": "Dans les éléments de la grille"
+  "importSettings": {
+    "message": "Importer"
   },
-  "inHomeAndSubscriptionsNote": {
-    "message": "Dans Accueil et Abonnements"
+  "importSettingsInfo": {
+    "message": "Remplace les paramètres de ce navigateur"
+  },
+  "importSettingsLabel": {
+    "message": "Importer les paramètres"
+  },
+  "invalidJsonFile": {
+    "message": "Fichier JSON non valide : $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidSettings": {
+    "message": "Paramètres non valides : $KEYS$",
+    "placeholders": {
+      "KEYS": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidSettingsSchemaVersion": {
+    "message": "Missing or invalid settings format version. Select a settings export created using Export settings"
   },
   "large": {
     "message": "Grand"
@@ -389,6 +435,30 @@
   },
   "newVideoPlayerUI": {
     "message": "Nouvelle interface du lecteur vidéo"
+  },
+  "noFileSelected": {
+    "message": "Aucun fichier sélectionné"
+  },
+  "noMatchingFeatures": {
+    "message": "Aucune fonctionnalité correspondante"
+  },
+  "noSettingsObject": {
+    "message": "Aucun objet de paramètres trouvé dans le fichier JSON"
+  },
+  "openOptionsPage": {
+    "message": "Ouvrir la page des options"
+  },
+  "option_automatic": {
+    "message": "Automatique"
+  },
+  "optionsPageExportSettingsNote": {
+    "message": "Utilisez la page des options pour exporter les paramètres"
+  },
+  "optionsPageImportSettingsNote": {
+    "message": "Utilisez la page des options pour importer les paramètres"
+  },
+  "optionsStyle": {
+    "message": "Style des options"
   },
   "pauseChannelTrailers": {
     "message": "Mettre en pause automatiquement les bandes-annonces de chaîne"
@@ -417,7 +487,7 @@
   "playerRemoveDelhiExperimentFlags": {
     "message": "Désactiver les nouveaux contrôles et barre de progression"
   },
-  "playerRemoveDelhiExperimentFlagsNote": {
+  "playerRemoveDelhiExperimentFlagsInfo": {
     "message": "Remarque : cette option ne fonctionnera plus lorsque YouTube supprimera l'ancienne interface du lecteur."
   },
   "qualityFull": {
@@ -447,9 +517,6 @@
   "removePink": {
     "message": "Supprimer le dégradé rose des barres de progression"
   },
-  "requiresPageRefresh": {
-    "message": "Nécessite d'actualiser la page"
-  },
   "restoreMiniplayerButton": {
     "message": "Restaurer le bouton du mini-lecteur"
   },
@@ -465,11 +532,35 @@
   "revertWatchLayout": {
     "message": "Désactiver la nouvelle disposition de la page vidéo"
   },
-  "revertWatchLayoutNote": {
+  "revertWatchLayoutInfo": {
     "message": "Expérimental : recharger pour appliquer"
+  },
+  "searchFeatures": {
+    "message": "Rechercher des fonctionnalités…"
   },
   "searchThumbnailSize": {
     "message": "Taille des miniatures dans les résultats de recherche"
+  },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "settingsExportFailed": {
+    "message": "Settings could not be exported. Please try again."
+  },
+  "settingsExtensionMismatch": {
+    "message": "This settings file is not for this extension. Select a settings export created by this extension."
+  },
+  "settingsImportFailed": {
+    "message": "L'importation a échoué. Les paramètres de ce navigateur n'ont pas été modifiés. Veuillez réessayer"
+  },
+  "settingsImported": {
+    "message": "Paramètres importés"
+  },
+  "settingsMigrationFailed": {
+    "message": "This settings file could not be converted to the current format. No settings were changed."
+  },
+  "settingsNotImported": {
+    "message": "Paramètres non importés"
   },
   "shorts": {
     "message": "Shorts"
@@ -482,6 +573,9 @@
   },
   "showViewsOnSeparateLine": {
     "message": "Afficher les vues sur une ligne séparée"
+  },
+  "showViewsOnSeparateLineInfo": {
+    "message": "Dans les éléments de la grille"
   },
   "small": {
     "message": "Petit"
@@ -503,6 +597,17 @@
   },
   "uiTweaks": {
     "message": "Amélioration de l'interface utilisateur"
+  },
+  "unknownSettings": {
+    "message": "Paramètres inconnus : $KEYS$",
+    "placeholders": {
+      "KEYS": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsupportedSettingsSchemaVersion": {
+    "message": "This settings file uses an unsupported format. Update the extension and try again."
   },
   "useSquareCorners": {
     "message": "Utiliser des coins carrés pour les miniatures et les vidéos"

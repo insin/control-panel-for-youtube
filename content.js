@@ -1,42 +1,53 @@
 /** @type {BroadcastChannel} */
 let channel
+let initialConfigSent = false
 /** @type {Set<string>} */
 let configKeys
+let pendingConfig = {}
 
 window.addEventListener('message', (event) => {
-  if (event.source !== window) return
-  if (event.data.type != 'init' || !event.data.channelName || !event.data.configKeys) return
+  if (event.source !== window || !event.data || channel) return
+  if (event.data.type != 'init' || !event.data.channelName || !Array.isArray(event.data.configKeys))
+    return
   channel = new BroadcastChannel(event.data.channelName)
   configKeys = new Set(event.data.configKeys)
   channel.addEventListener('message', storeConfigChangesFromPageScript)
+  chrome.storage.local.onChanged.addListener(onStorageChanged)
   chrome.storage.local.get((storedConfig) => {
-    let siteConfig = Object.fromEntries(
-      Object.entries(storedConfig).filter(([key]) => configKeys.has(key))
-    )
-    chrome.storage.local.onChanged.addListener(onStorageChanged)
-    channel.postMessage({type: 'initial', siteConfig})
+    if (chrome.runtime.lastError) {
+      console.error('[content] could not read settings', chrome.runtime.lastError)
+      return
+    }
+    const config = {
+      ...Object.fromEntries(Object.entries(storedConfig).filter(([key]) => configKeys.has(key))),
+      ...pendingConfig,
+    }
+    pendingConfig = {}
+    initialConfigSent = true
+    channel.postMessage({ type: 'initial', config })
   })
 })
 
 /** @param {{[key: string]: chrome.storage.StorageChange}} storageChanges */
 function onStorageChanged(storageChanges) {
-  /** @type {Partial<import("./types").SiteConfig>} */
-  let siteConfig = Object.fromEntries(
+  const config = Object.fromEntries(
     Object.entries(storageChanges)
       .filter(([key]) => configKeys.has(key))
-      .map(([key, {newValue}]) => [key, newValue])
+      .map(([key, { newValue }]) => [key, newValue]),
   )
-
-  // Ignore storage changes which aren't relevant to the page script
-  if (Object.keys(siteConfig).length == 0) return
-
-  channel.postMessage({type: 'change', siteConfig})
+  if (!Object.keys(config).length) return
+  if (!initialConfigSent) Object.assign(pendingConfig, config)
+  else channel.postMessage({ type: 'change', config })
 }
 
-/** @param {MessageEvent<Partial<import("./types").OptionsConfig>>} message */
-function storeConfigChangesFromPageScript({data: changes}) {
-  chrome.storage.local.onChanged.removeListener(onStorageChanged)
-  chrome.storage.local.set(changes, () => {
-    chrome.storage.local.onChanged.addListener(onStorageChanged)
-  })
+/** @param {MessageEvent<Partial<import('./types').StoredConfig>>} message */
+async function storeConfigChangesFromPageScript({ data: changes }) {
+  const { settings, lastLayout } = changes
+  try {
+    const { set, setSettings } = await import(chrome.runtime.getURL('shared/settings.js'))
+    if (settings && Object.keys(settings).length) await setSettings(settings)
+    if (lastLayout == 'desktop' || lastLayout == 'mobile') await set({ lastLayout })
+  } catch (error) {
+    console.error('[content] could not save settings', error)
+  }
 }

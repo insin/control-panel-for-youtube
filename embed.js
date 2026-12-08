@@ -1,22 +1,32 @@
-let debug = false
-
-function log(...args) {
-  if (debug) {
-    console.log('🛏️', ...args)
-  }
-}
-
-//#region Default config
-/** @type {import("./types").EmbedConfig} */
-let config = {
-  debug: false,
-  enabled: true,
+//#region Default settings
+/** @type {import("./types").EmbedSettings} */
+const DEFAULT_SETTINGS = {
   hideEmbedPauseOverlay: true,
   hideEmbedShareButton: true,
   hideEndCards: true,
   hideEndVideos: true,
   hideInfoPanels: true,
   removePink: false,
+}
+//#endregion
+
+//#region State
+let enabled = true
+let debug = false
+
+/** @type {import('./types').EmbedSettings} */
+let settings
+
+let initialConfigRead = false
+/** @type {Partial<import('./types').StoredConfig>} */
+let pendingEmbedConfig = {}
+//#endregion
+
+//#region Logging
+function log(...args) {
+  if (debug) {
+    console.log('🛏️', ...args)
+  }
 }
 //#endregion
 
@@ -48,7 +58,7 @@ const configureCss = (() => {
   let $style
 
   return function configureCss() {
-    if (!config.enabled) {
+    if (!enabled) {
       log('removing stylesheet')
       $style?.remove()
       $style = null
@@ -58,27 +68,27 @@ const configureCss = (() => {
     let cssRules = []
     let hideCssSelectors = []
 
-    if (config.hideEmbedPauseOverlay) {
+    if (settings.hideEmbedPauseOverlay) {
       hideCssSelectors.push('.ytp-pause-overlay-container')
     }
 
-    if (config.hideEmbedShareButton) {
+    if (settings.hideEmbedShareButton) {
       hideCssSelectors.push('.ytp-share-button')
     }
 
-    if (config.hideEndCards) {
+    if (settings.hideEndCards) {
       hideCssSelectors.push('.ytp-ce-element')
     }
 
-    if (config.hideEndVideos) {
+    if (settings.hideEndVideos) {
       hideCssSelectors.push('.videowall-endscreen')
     }
 
-    if (config.hideInfoPanels) {
+    if (settings.hideInfoPanels) {
       hideCssSelectors.push('.ytp-info-panel-preview')
     }
 
-    if (config.removePink) {
+    if (settings.removePink) {
       cssRules.push(`
         .ytp-play-progress {
           background: #f03 !important;
@@ -106,59 +116,50 @@ const configureCss = (() => {
 
 //#region Main
 function main() {
-  if (config.enabled) {
+  if (enabled) {
     configureCss()
   }
 }
 
-/** @param {Partial<import("./types").EmbedConfig>} changes */
-function configChanged(changes) {
-  if (!changes.hasOwnProperty('enabled')) {
-    log('config changed', changes)
-    configureCss()
-    return
+/** @param {{[key: string]: chrome.storage.StorageChange}} changes */
+function onConfigChanged(changes) {
+  if (!['settings', 'enabled', 'debug'].some((key) => Object.hasOwn(changes, key))) return
+  if (changes.settings)
+    settings = {
+      ...DEFAULT_SETTINGS,
+      .../** @type {Partial<import('./types').EmbedSettings>} */ (changes.settings.newValue),
+    }
+  if (changes.debug) {
+    const nextDebug = /** @type {boolean} */ (changes.debug.newValue ?? false)
+    const debugChanged = nextDebug != debug
+    if (debugChanged) log('disabling debug mode')
+    debug = nextDebug
+    if (debugChanged) log('enabled debug mode')
   }
-
-  log(`${changes.enabled ? 'en' : 'dis'}abling extension functionality`)
+  if (changes.enabled) {
+    const nextEnabled = /** @type {boolean} */ (changes.enabled.newValue ?? true)
+    if (nextEnabled != enabled) log(`${nextEnabled ? 'en' : 'dis'}abling extension functionality`)
+    enabled = nextEnabled
+  }
   configureCss()
 }
 
-/** @param {{[key: string]: chrome.storage.StorageChange}} storageChanges */
-function onConfigChange(storageChanges) {
-  /** @type {Partial<import("./types").SiteConfig>} */
-  let configChanges = Object.fromEntries(
-    Object.entries(storageChanges)
-      .filter(([key]) => config.hasOwnProperty(key))
-      .map(([key, {newValue}]) => [key, newValue])
-  )
-  if (Object.keys(configChanges).length == 0) return
-
-  if ('debug' in configChanges) {
-    log('disabling debug mode')
-    debug = configChanges.debug
-    log('enabled debug mode')
+chrome.storage.local.onChanged.addListener((changes) => {
+  if (initialConfigRead) onConfigChanged(changes)
+  else for (const [key, { newValue }] of Object.entries(changes)) pendingEmbedConfig[key] = newValue
+})
+chrome.storage.local.get((stored) => {
+  if (chrome.runtime.lastError) {
+    console.error('[embed] could not read settings', chrome.runtime.lastError)
     return
   }
-
-  Object.assign(config, configChanges)
-  configChanged(configChanges)
-}
-
-chrome.storage.local.get((storedConfig) => {
-  Object.assign(
-    config,
-    Object.fromEntries(
-      Object.entries(storedConfig).filter(([key]) => config.hasOwnProperty(key))
-    )
-  )
-  debug = config.debug
-  log('initial config', config)
-  chrome.storage.local.onChanged.addListener(onConfigChange)
+  const { settings: storedSettings = {}, ...localConfig } = { ...stored, ...pendingEmbedConfig }
+  settings = { ...DEFAULT_SETTINGS, ...storedSettings }
+  enabled = localConfig.enabled ?? true
+  debug = localConfig.debug ?? false
+  log('initial config', { enabled, debug, settings })
+  pendingEmbedConfig = {}
+  initialConfigRead = true
   main()
 })
-
-// XXX chrome.storage.local.get() callback isn't getting called in Safari - run with default settings
-if (navigator.userAgent.includes('Safari/') && !/Chrom(e|ium)\//.test(navigator.userAgent)) {
-  main()
-}
 //#endregion

@@ -17,6 +17,9 @@
   "animateHiding": {
     "message": "Das Verstecken animieren"
   },
+  "animateHidingInfo": {
+    "message": "Auf Startseite und unter Abonnements"
+  },
   "annoyances": {
     "message": "Ärgernisse"
   },
@@ -44,10 +47,13 @@
       }
     }
   },
+  "backupAndRestoreOptions": {
+    "message": "Backup & restore"
+  },
   "blockAds": {
     "message": "Werbung blockieren"
   },
-  "blockAdsNote": {
+  "blockAdsInfo": {
     "message": "Deaktivieren, um Konflikte mit anderen Werbeblockern zu vermeiden"
   },
   "blur": {
@@ -56,11 +62,17 @@
   "channelPages": {
     "message": "Kanalseiten"
   },
+  "clearFeatureSearch": {
+    "message": "Clear search"
+  },
   "dark": {
     "message": "Dunkel"
   },
   "debug": {
     "message": "Debug-Modus"
+  },
+  "debugInfo": {
+    "message": "Debug-Protokollierung aktivieren"
   },
   "debugLogGetElementStats": {
     "message": "getElement()-Statistiken protokollieren"
@@ -71,11 +83,8 @@
   "debugManualHiding": {
     "message": "Fehlersuche bei manuellem Ausblenden"
   },
-  "debugManualHidingNote": {
+  "debugManualHidingInfo": {
     "message": "Elemente hervorheben, anstatt sie auszublenden"
-  },
-  "debugNote": {
-    "message": "Debug-Protokollierung aktivieren"
   },
   "debugOptions": {
     "message": "Debug-Optionen"
@@ -104,7 +113,7 @@
   "disableHomeFeed": {
     "message": "Startseiten-Feed deaktivieren"
   },
-  "disableHomeFeedNote": {
+  "disableHomeFeedInfo": {
     "message": "Nur wenn eingeloggt - Weiterleitung zu Abonnements"
   },
   "disableNumberKeySeeking": {
@@ -113,11 +122,17 @@
   "disableStableVolume": {
     "message": "„Gleichbleibende Lautstärke“ deaktivieren"
   },
+  "disableStableVolumeInfo": {
+    "message": "Zum Anwenden Seite neu laden"
+  },
   "disableThemedHover": {
     "message": "Thematische Hover-Effekte deaktivieren"
   },
   "disableVideoPreviews": {
     "message": "Videovorschau deaktivieren"
+  },
+  "disabled": {
+    "message": "Disabled"
   },
   "displayHomeGridAsList": {
     "message": "Startseiten-Raster als Liste anzeigen"
@@ -140,6 +155,12 @@
   "experimentalFeatures": {
     "message": "Experimentelle Funktionen"
   },
+  "exportSettings": {
+    "message": "Export"
+  },
+  "exportSettingsLabel": {
+    "message": "Export settings"
+  },
   "extensionDescription": {
     "message": "Mehr Kontrolle über YouTube durch Hinzufügen fehlender Optionen und Verbesserungen der Benutzeroberfläche",
     "description": "<= 112 Zeichen"
@@ -152,6 +173,9 @@
   },
   "features": {
     "message": "Funktionen"
+  },
+  "featuresDisabledInfo": {
+    "message": "Your changes will apply when the extension is enabled"
   },
   "fixGhostCards": {
     "message": "Platzhalter für das Laden von Rastern korrigieren"
@@ -189,7 +213,7 @@
   "hideAutoDubbed": {
     "message": "Automatisch synchronisierte Videos ausblenden"
   },
-  "hideAutoDubbedNote": {
+  "hideAutoDubbedInfo": {
     "message": "Wenn ausdrücklich gekennzeichnet"
   },
   "hideChannelBanner": {
@@ -201,7 +225,7 @@
   "hideChannels": {
     "message": "Kanäle ausblenden"
   },
-  "hideChannelsNote": {
+  "hideChannelsInfo": {
     "message": "\"Kanal ausblenden\" zum Videomenü hinzufügen"
   },
   "hideChat": {
@@ -243,7 +267,7 @@
   "hideHiddenVideos": {
     "message": "Versteckte Videos ausblenden"
   },
-  "hideHiddenVideosNote": {
+  "hideHiddenVideosInfo": {
     "message": "\"Rückgängig\"-Schaltfläche nach 5 Sekunden ausblenden"
   },
   "hideHomeCategories": {
@@ -282,7 +306,7 @@
   "hideNextButton": {
     "message": "\"Nächstes\"-Schaltfläche ausblenden"
   },
-  "hideNextButtonNote": {
+  "hideNextButtonInfo": {
     "message": "Wenn Sie kein Video aus einer Wiedergabelisten ansehen"
   },
   "hideNotifications": {
@@ -363,11 +387,33 @@
   "hideWatchedThreshold": {
     "message": "% Gesehen"
   },
-  "inGridItemsNote": {
-    "message": "In Rasterelementen"
+  "importSettings": {
+    "message": "Import"
   },
-  "inHomeAndSubscriptionsNote": {
-    "message": "Auf Startseite und unter Abonnements"
+  "importSettingsInfo": {
+    "message": "Replaces this browser's settings"
+  },
+  "importSettingsLabel": {
+    "message": "Import settings"
+  },
+  "invalidJsonFile": {
+    "message": "Invalid JSON file: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidSettings": {
+    "message": "Invalid settings: $KEYS$",
+    "placeholders": {
+      "KEYS": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidSettingsSchemaVersion": {
+    "message": "Missing or invalid settings format version. Select a settings export created using Export settings"
   },
   "large": {
     "message": "Groß"
@@ -389,6 +435,30 @@
   },
   "newVideoPlayerUI": {
     "message": "Neue Benutzeroberfläche des Videoplayers"
+  },
+  "noFileSelected": {
+    "message": "No file selected"
+  },
+  "noMatchingFeatures": {
+    "message": "No matching features"
+  },
+  "noSettingsObject": {
+    "message": "No settings object found in JSON file"
+  },
+  "openOptionsPage": {
+    "message": "Open the options page"
+  },
+  "option_automatic": {
+    "message": "Automatic"
+  },
+  "optionsPageExportSettingsNote": {
+    "message": "Use the options page to export settings"
+  },
+  "optionsPageImportSettingsNote": {
+    "message": "Use the options page to import settings"
+  },
+  "optionsStyle": {
+    "message": "Options style"
   },
   "pauseChannelTrailers": {
     "message": "Kanaltrailer automatisch pausieren"
@@ -417,7 +487,7 @@
   "playerRemoveDelhiExperimentFlags": {
     "message": "Neuen Fortschrittsbalken und neue Bedienelemente deaktivieren"
   },
-  "playerRemoveDelhiExperimentFlagsNote": {
+  "playerRemoveDelhiExperimentFlagsInfo": {
     "message": "Hinweis: das wird nicht mehr funktionieren, wenn YouTube die alte Player-Benutzeroberfläche entfernt"
   },
   "qualityFull": {
@@ -447,9 +517,6 @@
   "removePink": {
     "message": "Rosa Farbverlauf aus Fortschrittsbalken entfernen"
   },
-  "requiresPageRefresh": {
-    "message": "Zum Anwenden Seite neu laden"
-  },
   "restoreMiniplayerButton": {
     "message": "\"Miniplayer\"-Schaltfläche wiederherstellen"
   },
@@ -465,11 +532,35 @@
   "revertWatchLayout": {
     "message": "Neues Layout der Videoseite deaktivieren"
   },
-  "revertWatchLayoutNote": {
+  "revertWatchLayoutInfo": {
     "message": "Experimentell: zum Anwenden neu laden"
+  },
+  "searchFeatures": {
+    "message": "Search features…"
   },
   "searchThumbnailSize": {
     "message": "Miniaturbildgröße suchen"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "settingsExportFailed": {
+    "message": "Settings could not be exported. Please try again."
+  },
+  "settingsExtensionMismatch": {
+    "message": "This settings file is not for this extension. Select a settings export created by this extension."
+  },
+  "settingsImportFailed": {
+    "message": "Import failed. Your settings in this browser have not been changed. Please try again"
+  },
+  "settingsImported": {
+    "message": "Settings imported"
+  },
+  "settingsMigrationFailed": {
+    "message": "This settings file could not be converted to the current format. No settings were changed."
+  },
+  "settingsNotImported": {
+    "message": "Settings not imported"
   },
   "shorts": {
     "message": "Kurzfilme"
@@ -482,6 +573,9 @@
   },
   "showViewsOnSeparateLine": {
     "message": "Aufrufe in separater Zeile anzeigen"
+  },
+  "showViewsOnSeparateLineInfo": {
+    "message": "In Rasterelementen"
   },
   "small": {
     "message": "Klein"
@@ -503,6 +597,17 @@
   },
   "uiTweaks": {
     "message": "UI-Optimierungen"
+  },
+  "unknownSettings": {
+    "message": "This file contains settings this version does not recognise: $KEYS$. Update the extension before importing it.",
+    "placeholders": {
+      "KEYS": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsupportedSettingsSchemaVersion": {
+    "message": "This settings file uses an unsupported format. Update the extension and try again."
   },
   "useSquareCorners": {
     "message": "Eckige Ecken für Miniaturbilder und Videos verwenden"

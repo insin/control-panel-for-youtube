@@ -28,16 +28,14 @@ export type PlaybackControllerPlayer = HTMLElement & {
   }
 }
 
-export type EmbedConfig = {
-  enabled: boolean
-  debug?: boolean;
-  hideEmbedPauseOverlay: boolean
-  hideEmbedShareButton: boolean
-  hideEndCards: boolean
-  hideEndVideos: boolean
-  hideInfoPanels: boolean
-  removePink: boolean
-}
+export type EmbedSettings = Pick<UserSettings,
+  | 'hideEmbedPauseOverlay'
+  | 'hideEmbedShareButton'
+  | 'hideEndCards'
+  | 'hideEndVideos'
+  | 'hideInfoPanels'
+  | 'removePink'
+>
 
 export type PropertyHook = {
   get: () => any
@@ -73,17 +71,34 @@ export type LocaleKey =
   | 'THANKS'
   | 'UNHIDE_CHANNEL'
 
-export type OptionsConfig = EmbedConfig & SiteConfig & {
-  version?: Version
+export type StoredConfig = {
+  /** Collapsed option groups in options */
+  collapsedGroups?: string[]
+  /** Log and display debug info */
+  debug?: boolean
+  /** Log stats for getElement() calls */
+  debugLogGetElementStats?: boolean
+  /** Log grid observer activity */
+  debugLogGridObservers?: boolean
+  /** Highlight elements instead of hiding them */
+  debugManualHiding?: boolean
+  /** Disable extension functionality without disabling the extension itself */
+  enabled?: boolean
+  /** The last app layout which was active when the page script ran */
+  lastLayout?: Version
+  /** Options appearance override - automatic follows the detected browser */
+  optionsStyle?: 'automatic' | 'firefox' | 'chrome' | 'edge' | 'mac' | 'ios' | 'legacy'
+  /** Next release threshold whose storage migration must complete */
+  pendingStorageMigration?: string
+  /** We only store settings the user has actually interacted with */
+  settings?: Partial<UserSettings>
+  /** Selected tab in options */
+  tab?: 'features' | 'settings'
 }
 
-export type SiteConfig = {
-  enabled: boolean
-  collapsedOptions?: string[]
-  debug?: boolean
-  debugLogGetElementStats?: boolean
-  debugLogGridObservers?: boolean
-  debugManualHiding?: boolean
+export type StoredConfigKey = keyof StoredConfig
+
+export type UserSettings = {
   blockAds: boolean
   disableAIGeneratedChapters: boolean
   disableAmbientMode: boolean
@@ -197,13 +212,17 @@ export type SiteConfig = {
   hideOpenApp: boolean
   hideSubscriptionsChannelList: boolean
   mobileGridView: boolean
+  hideEmbedPauseOverlay: boolean
+  hideEmbedShareButton: boolean
 }
 
-export type SiteConfigKey = keyof SiteConfig
+export type PageSettings = Omit<UserSettings, 'hideEmbedPauseOverlay' | 'hideEmbedShareButton'>
 
-export type SiteConfigMessage = {
+export type UserSettingsKey = keyof UserSettings
+
+export type StoredConfigMessage = {
   type: 'initial' | 'change'
-  siteConfig: Partial<SiteConfig>
+  config: Partial<StoredConfig>
 }
 
 export type Version = 'mobile' | 'desktop'
