@@ -53,6 +53,7 @@ export type Locale = {
 
 export type LocaleKey =
   | 'ADS_BLOCKED'
+  | 'AUTO_GENERATED'
   | 'CLIP'
   | 'COLLABORATORS'
   | 'EXPERIENCING_INTERRUPTIONS'

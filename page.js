@@ -126,6 +126,7 @@ const DEFAULT_SETTINGS = {
 const locales = {
   'af-ZA': {
     ADS_BLOCKED: 'Pre-roll advertensies suksesvol geblokkeer!',
+    AUTO_GENERATED: 'outogegenereerde',
     EXPERIENCING_INTERRUPTIONS: 'Ervaar jy onderbrekings?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+kyke$',
     MINIPLAYER: 'Minispeler',
@@ -136,6 +137,7 @@ const locales = {
   },
   'am-ET': {
     ADS_BLOCKED: 'ከቪዲዮ በፊት ያሉ ማስታወቂያዎች በተሳካ ሁኔታ ታግደዋል!',
+    AUTO_GENERATED: 'በራስሰር የወጡ',
     EXPERIENCING_INTERRUPTIONS: 'መቆራረጦች እያጋጠሙዎት ነው?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+ዕይታዎች$',
     MINIPLAYER: 'ትንሽ አጫዋች',
@@ -146,6 +148,7 @@ const locales = {
   },
   ar: {
     ADS_BLOCKED: 'تم حظر إعلانات ما قبل الفيديو بنجاح!',
+    AUTO_GENERATED: 'تم إنشاؤه تلقائيًا',
     EXPERIENCING_INTERRUPTIONS: 'هل ينقطع التشغيل؟',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+مشاهدات$',
     MINIPLAYER: 'المشغّل المصغّر',
@@ -156,6 +159,7 @@ const locales = {
   },
   'as-IN': {
     ADS_BLOCKED: "ভিডিঅ'ৰ আগৰ বিজ্ঞাপনসমূহ সফলতাৰে অৱৰোধ কৰা হৈছে!",
+    AUTO_GENERATED: 'স্বয়ংক্ৰিয়ভাৱে সৃষ্টি হোৱা',
     EXPERIENCING_INTERRUPTIONS: 'বাধা পাইছে নেকি?',
     LOW_VIEWS_RE: '^(\\d{1,3})টা\\s+ভিউ$',
     MINIPLAYER: 'মিনিপ্লে’য়াৰ',
@@ -166,6 +170,7 @@ const locales = {
   },
   'az-Latn-AZ': {
     ADS_BLOCKED: 'Video öncəsi reklamlar uğurla bloklandı!',
+    AUTO_GENERATED: 'avtomatik yaradılmış',
     EXPERIENCING_INTERRUPTIONS: 'Fasilələr yaşanılır?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+baxış$',
     MINIPLAYER: 'Minipleyer',
@@ -176,6 +181,7 @@ const locales = {
   },
   'be-BY': {
     ADS_BLOCKED: 'Рэклама перад відэа паспяхова заблакіравана!',
+    AUTO_GENERATED: 'Аўтаматычна створаныя',
     EXPERIENCING_INTERRUPTIONS: 'Прайграванне перарываецца?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+праглядаў$',
     MINIPLAYER: 'Міні-прайгравальнік',
@@ -186,6 +192,7 @@ const locales = {
   },
   'bg-BG': {
     ADS_BLOCKED: 'Рекламите преди видеото са блокирани успешно!',
+    AUTO_GENERATED: 'автоматично генерирани',
     EXPERIENCING_INTERRUPTIONS: 'Изпитвате прекъсвания?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+показвания$',
     MINIPLAYER: 'Миниплейър',
@@ -196,6 +203,7 @@ const locales = {
   },
   'bn-BD': {
     ADS_BLOCKED: 'ভিডিওর শুরুর বিজ্ঞাপন সফলভাবে ব্লক করা হয়েছে!',
+    AUTO_GENERATED: 'অটোমেটিক জেনারেট হওয়া',
     EXPERIENCING_INTERRUPTIONS: 'ভিডিও দেখতে বিঘ্ন ঘটছে?',
     LOW_VIEWS_RE: '^(\\d{1,3})টি\\s+ভিউ$',
     MINIPLAYER: 'মিনিপ্লেয়ার',
@@ -206,6 +214,7 @@ const locales = {
   },
   'bs-Latn-BA': {
     ADS_BLOCKED: 'Reklame prije videa su uspješno blokirane!',
+    AUTO_GENERATED: 'Automatski generirana',
     EXPERIENCING_INTERRUPTIONS: 'Imate li prekide?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+pregleda$',
     MINIPLAYER: 'Miniplejer',
@@ -216,6 +225,7 @@ const locales = {
   },
   'ca-ES': {
     ADS_BLOCKED: 'Anuncis pre-roll bloquejats amb èxit!',
+    AUTO_GENERATED: 'generats automàticament',
     EXPERIENCING_INTERRUPTIONS: 'Estàs patint interrupcions?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+visualitzacions$',
     MINIPLAYER: 'Minireproductor',
@@ -226,6 +236,7 @@ const locales = {
   },
   'cs-CZ': {
     ADS_BLOCKED: 'Reklamy před videem byly úspěšně zablokovány!',
+    AUTO_GENERATED: 'automaticky vytvořených',
     EXPERIENCING_INTERRUPTIONS: 'Přehrává se video přerušovaně?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+zhlédnutí$',
     MINIPLAYER: 'Minipřehrávač',
@@ -236,6 +247,7 @@ const locales = {
   },
   'da-DK': {
     ADS_BLOCKED: 'Pre-roll reklamer blokeret!',
+    AUTO_GENERATED: 'automatisk genererede',
     EXPERIENCING_INTERRUPTIONS: 'Oplever du afbrydelser?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+visninger$',
     MINIPLAYER: 'Miniafspiller',
@@ -246,6 +258,7 @@ const locales = {
   },
   'de-DE': {
     ADS_BLOCKED: 'Pre-Roll-Anzeigen erfolgreich blockiert!',
+    AUTO_GENERATED: 'automatisch',
     COLLABORATORS: 'Collab-Partner',
     EXPERIENCING_INTERRUPTIONS: 'Kommt es zu Unterbrechungen?',
     HIDE_CHANNEL: 'Kanal ausblenden',
@@ -263,6 +276,7 @@ const locales = {
   },
   'el-GR': {
     ADS_BLOCKED: 'Οι διαφημίσεις στην αρχή του βίντεο αποκλείστηκαν!',
+    AUTO_GENERATED: 'δημιουργήθηκαν αυτόματα',
     EXPERIENCING_INTERRUPTIONS: 'Αντιμετωπίζετε διακοπές κατά την αναπαραγωγή;',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+προβολές$',
     MINIPLAYER: 'Ελαχιστοποιημένο player',
@@ -273,6 +287,7 @@ const locales = {
   },
   en: {
     ADS_BLOCKED: 'Pre-roll ads successfully blocked!',
+    AUTO_GENERATED: 'auto-generated',
     CLIP: 'Clip',
     COLLABORATORS: 'Collaborators',
     EXPERIENCING_INTERRUPTIONS: 'Experiencing interruptions?',
@@ -292,6 +307,7 @@ const locales = {
   },
   'es-419': {
     ADS_BLOCKED: '¡Anuncios pre-roll bloqueados con éxito!',
+    AUTO_GENERATED: 'generados automáticamente',
     EXPERIENCING_INTERRUPTIONS: '¿El video se interrumpe?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+vistas$',
     MINIPLAYER: 'Reproductor en miniatura',
@@ -302,6 +318,7 @@ const locales = {
   },
   'es-ES': {
     ADS_BLOCKED: '¡Anuncios pre-roll bloqueados con éxito!',
+    AUTO_GENERATED: 'generados automáticamente',
     EXPERIENCING_INTERRUPTIONS: '¿El vídeo se interrumpe?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+visualizaciones$',
     MINIPLAYER: 'Minirreproductor',
@@ -312,6 +329,7 @@ const locales = {
   },
   'es-US': {
     ADS_BLOCKED: '¡Anuncios pre-roll bloqueados con éxito!',
+    AUTO_GENERATED: 'generados automáticamente',
     EXPERIENCING_INTERRUPTIONS: '¿El video se interrumpe?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+vistas$',
     MINIPLAYER: 'Reproductor en miniatura',
@@ -322,6 +340,7 @@ const locales = {
   },
   'et-EE': {
     ADS_BLOCKED: 'Videolaadsed reklaamid edukalt blokeeritud!',
+    AUTO_GENERATED: 'automaatselt koostatud',
     EXPERIENCING_INTERRUPTIONS: 'Video on katkendlik?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+vaatamist$',
     MINIPLAYER: 'Minipleier',
@@ -332,6 +351,7 @@ const locales = {
   },
   'eu-ES': {
     ADS_BLOCKED: 'Bideo aurreko iragarkiak ondo blokeatu dira!',
+    AUTO_GENERATED: 'automatikoki',
     EXPERIENCING_INTERRUPTIONS: 'Bideoa eteten zaizu?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+ikustaldi$',
     MINIPLAYER: 'Erreproduzigailu txikia',
@@ -342,6 +362,7 @@ const locales = {
   },
   'fa-IR': {
     ADS_BLOCKED: 'تبلیغات ابتدای ویدیو با موفقیت مسدود شد!',
+    AUTO_GENERATED: 'به‌طور خودکار',
     EXPERIENCING_INTERRUPTIONS: 'دچار وقفه شده‌اید؟',
     LOW_VIEWS_RE: '^\\u200f(\\d{1,3})\\s+بازدید$',
     MINIPLAYER: 'پخش‌کننده کوچک',
@@ -352,6 +373,7 @@ const locales = {
   },
   'fil-PH': {
     ADS_BLOCKED: 'Matagumpay na na-block ang mga pre-roll ad!',
+    AUTO_GENERATED: 'awtomatikong binuong',
     EXPERIENCING_INTERRUPTIONS: 'Nakakaranas ng mga pagkaantala?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+panonood$',
     MINIPLAYER: 'Miniplayer',
@@ -362,6 +384,7 @@ const locales = {
   },
   'fr-CA': {
     ADS_BLOCKED: 'Publicités avant la vidéo bloquées avec succès !',
+    AUTO_GENERATED: 'générés automatiquement',
     EXPERIENCING_INTERRUPTIONS: "Problème d'interruptions?",
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+visionnements$',
     MINIPLAYER: 'Minilecteur',
@@ -372,6 +395,7 @@ const locales = {
   },
   'fr-FR': {
     ADS_BLOCKED: 'Publicités avant la vidéo bloquées avec succès !',
+    AUTO_GENERATED: 'générés automatiquement',
     COLLABORATORS: 'Collaborateurs',
     EXPERIENCING_INTERRUPTIONS: 'La lecture de votre vidéo se bloque ?',
     HIDE_CHANNEL: 'Masquer la chaîne',
@@ -390,6 +414,7 @@ const locales = {
   },
   'gl-ES': {
     ADS_BLOCKED: 'Anuncios pre-roll bloqueados con éxito!',
+    AUTO_GENERATED: 'xerados automaticamente',
     EXPERIENCING_INTERRUPTIONS: 'Estás a sufrir interrupcións?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+reproducións$',
     MINIPLAYER: 'Reprodutor minimizado',
@@ -400,6 +425,7 @@ const locales = {
   },
   'gu-IN': {
     ADS_BLOCKED: 'વીડિયો પહેલાની જાહેરાતો સફળતાપૂર્વક બ્લોક કરી!',
+    AUTO_GENERATED: 'ઑટોમૅટિક રીતે જનરેટ થયેલા',
     EXPERIENCING_INTERRUPTIONS: 'શું વિક્ષેપો અનુભવી રહ્યાં છો?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+જોવાયાની\\s+સંખ્યા$',
     MINIPLAYER: 'મીનીપ્લેયર',
@@ -410,6 +436,7 @@ const locales = {
   },
   'he-IL': {
     ADS_BLOCKED: 'פרסומות לפני הסרטון נחסמו בהצלחה!',
+    AUTO_GENERATED: 'באופן אוטומטי',
     EXPERIENCING_INTERRUPTIONS: 'שיבושים בצפייה?',
     LOW_VIEWS_RE: '^\\u202b(\\d{1,3})\\u202c\\s+צפיות$',
     MINIPLAYER: 'מיני-נגן',
@@ -420,6 +447,7 @@ const locales = {
   },
   'hi-IN': {
     ADS_BLOCKED: 'वीडियो से पहले आने वाले विज्ञापन सफलतापूर्वक ब्लॉक किए गए!',
+    AUTO_GENERATED: 'अपने-आप जनरेट हुए',
     EXPERIENCING_INTERRUPTIONS: 'क्या आपको वीडियो देखने में रुकावट आ रही है?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+व्यू$',
     MINIPLAYER: 'मिनी प्लेयर',
@@ -430,6 +458,7 @@ const locales = {
   },
   'hr-HR': {
     ADS_BLOCKED: 'Oglasi prije videa uspješno blokirani!',
+    AUTO_GENERATED: 'automatski generiranih',
     EXPERIENCING_INTERRUPTIONS: 'Dolazi do prekida?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+pregleda$',
     MINIPLAYER: 'Miniplayer',
@@ -440,6 +469,7 @@ const locales = {
   },
   'hu-HU': {
     ADS_BLOCKED: 'Videó előtti hirdetések sikeresen blokkolva!',
+    AUTO_GENERATED: 'automatikusan létrehozott',
     EXPERIENCING_INTERRUPTIONS: 'Megszakításokat tapasztalsz?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+megtekintés$',
     MINIPLAYER: 'Minilejátszó',
@@ -450,6 +480,7 @@ const locales = {
   },
   'hy-AM': {
     ADS_BLOCKED: 'Տեսանյութից առաջ գովազդները հաջողությամբ արգելափակվեցին:',
+    AUTO_GENERATED: 'ավտոմատ ստեղծված',
     EXPERIENCING_INTERRUPTIONS: 'Տեսանյութն ընդհատվո՞ւմ է',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+դիտում$',
     MINIPLAYER: 'Մինի նվագարկիչ',
@@ -460,6 +491,7 @@ const locales = {
   },
   'id-ID': {
     ADS_BLOCKED: 'Iklan pre-roll berhasil diblokir!',
+    AUTO_GENERATED: 'dibuat secara otomatis',
     EXPERIENCING_INTERRUPTIONS: 'Mengalami gangguan?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+x\\s+ditonton$',
     MINIPLAYER: 'Miniplayer',
@@ -470,6 +502,7 @@ const locales = {
   },
   'is-IS': {
     ADS_BLOCKED: 'Forauglýsingar lokaðar!',
+    AUTO_GENERATED: 'útbúnir sjálfkrafa',
     EXPERIENCING_INTERRUPTIONS: 'Einhverjar truflanir?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+áhorf$',
     MINIPLAYER: 'Smáspilari',
@@ -480,6 +513,7 @@ const locales = {
   },
   'it-IT': {
     ADS_BLOCKED: 'Annunci pre-roll bloccati con successo!',
+    AUTO_GENERATED: 'generati automaticamente',
     EXPERIENCING_INTERRUPTIONS: 'Hai riscontrato interruzioni?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+visualizzazioni$',
     MINIPLAYER: 'Mini player',
@@ -490,6 +524,7 @@ const locales = {
   },
   'ja-JP': {
     ADS_BLOCKED: '動画再生前の広告をブロックしました！',
+    AUTO_GENERATED: '自動生成',
     CLIP: 'クリップ',
     COLLABORATORS: 'コラボレーター',
     EXPERIENCING_INTERRUPTIONS: '再生が中断されていますか？',
@@ -508,6 +543,7 @@ const locales = {
   },
   'ka-GE': {
     ADS_BLOCKED: 'რეკლამები ვიდეომდე წარმატებით დაიბლოკა!',
+    AUTO_GENERATED: 'ავტომატურად გენერირებული',
     EXPERIENCING_INTERRUPTIONS: 'შეფერხებები ხომ არ წარმოიშვა?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+ნახვა$',
     MINIPLAYER: 'მინიდამკვრელი',
@@ -518,6 +554,7 @@ const locales = {
   },
   'kk-KZ': {
     ADS_BLOCKED: 'Бейне алдындағы жарнамалар сәтті бұғатталды!',
+    AUTO_GENERATED: 'автоматты түрде жасалған',
     EXPERIENCING_INTERRUPTIONS: 'Үзілістер орын алып жатыр ма?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+рет\\s+көрілді$',
     MINIPLAYER: 'Шағын ойнатқыш',
@@ -528,6 +565,7 @@ const locales = {
   },
   'km-KH': {
     ADS_BLOCKED: 'ការផ្សាយពាណិជ្ជកម្មមុនវីដេអូត្រូវបានទប់ស្កាត់ដោយជោគជ័យ!',
+    AUTO_GENERATED: 'បង្កើតដោយស្វ័យប្រវត្តិ',
     EXPERIENCING_INTERRUPTIONS: 'ធ្លាប់​ជួប​ប្រទះ​បញ្ហា​​កាត់​ផ្ដាច់​មែនទេ?',
     LOW_VIEWS_RE: '^ចំនួនមើល\\s+(\\d{1,3})$',
     MINIPLAYER: 'កម្មវិធី​ចាក់ខ្នាត​តូច',
@@ -538,6 +576,7 @@ const locales = {
   },
   'kn-IN': {
     ADS_BLOCKED: 'ವೀಡಿಯೊಗೆ ಮುಂಚಿನ ಜಾಹೀರಾತುಗಳನ್ನು ಯಶಸ್ವಿಯಾಗಿ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ!',
+    AUTO_GENERATED: 'ಸ್ವಯಂಚಾಲಿತವಾಗಿ ರಚಿಸಲಾದ',
     EXPERIENCING_INTERRUPTIONS: 'ಅಡಚಣೆಗಳನ್ನು ಅನುಭವಿಸುತ್ತಿದ್ದೀರಾ?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+ವೀಕ್ಷಣೆಗಳು$',
     MINIPLAYER: 'ಮಿನಿಪ್ಲೇಯರ್',
@@ -548,6 +587,7 @@ const locales = {
   },
   'ko-KR': {
     ADS_BLOCKED: '동영상 시작 전 광고가 차단되었습니다!',
+    AUTO_GENERATED: '자동 생성',
     EXPERIENCING_INTERRUPTIONS: '동영상 끊김 현상이 발생하나요?',
     LOW_VIEWS_RE: '^조회수\\s+(\\d{1,3})회$',
     MINIPLAYER: '소형 플레이어',
@@ -558,6 +598,7 @@ const locales = {
   },
   'ky-KG': {
     ADS_BLOCKED: 'Видеонун алдындагы жарнамалар ийгиликтүү бөгөттөлдү!',
+    AUTO_GENERATED: 'автоматтык түрдө түзүлдү',
     EXPERIENCING_INTERRUPTIONS: 'Үзүлүп жатабы?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+жолу\\s+көрүлдү$',
     MINIPLAYER: 'Мини ойноткуч',
@@ -568,6 +609,7 @@ const locales = {
   },
   'lo-LA': {
     ADS_BLOCKED: 'ບລັອກໂຄສະນາກ່ອນວິດີໂອສຳເລັດແລ້ວ!',
+    AUTO_GENERATED: 'ສ້າງໂດຍອັດຕະໂນມັດ',
     EXPERIENCING_INTERRUPTIONS: 'ກຳລັງປະສົບບັນຫາການຂັດຈັງຫວະບໍ?',
     LOW_VIEWS_RE: '^ຍອດເບິ່ງ\\s+(\\d{1,3})\\s+ເທື່ອ$',
     MINIPLAYER: 'ຕົວຫຼິ້ນຂະໜາດນ້ອຍ',
@@ -578,6 +620,7 @@ const locales = {
   },
   'lt-LT': {
     ADS_BLOCKED: 'Reklama prieš vaizdo įrašą sėkmingai užblokuota!',
+    AUTO_GENERATED: 'automatiškai suskirstytas',
     EXPERIENCING_INTERRUPTIONS: 'Vaizdo įrašas stabčioja?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+views$',
     MINIPLAYER: 'Sumažinta leistuvė',
@@ -588,6 +631,7 @@ const locales = {
   },
   'lv-LV': {
     ADS_BLOCKED: 'Reklāmas pirms video veiksmīgi bloķētas!',
+    AUTO_GENERATED: 'automātiski izveidotas',
     EXPERIENCING_INTERRUPTIONS: 'Vai rodas atskaņošanas pārtraukumi?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+skatījumi$',
     MINIPLAYER: 'Mini atskaņotājs',
@@ -598,6 +642,7 @@ const locales = {
   },
   'mk-MK': {
     ADS_BLOCKED: 'Рекламите пред видеото се успешно блокирани!',
+    AUTO_GENERATED: 'автоматски генерирани',
     EXPERIENCING_INTERRUPTIONS: 'Се соочувате со прекини?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+прегледи$',
     MINIPLAYER: 'Миниплеер',
@@ -608,6 +653,7 @@ const locales = {
   },
   'ml-IN': {
     ADS_BLOCKED: 'വീഡിയോയ്ക്ക് മുമ്പുള്ള പരസ്യങ്ങൾ വിജയകരമായി തടഞ്ഞു!',
+    AUTO_GENERATED: 'സ്വയമേവ സൃഷ്‌ടിച്ച',
     EXPERIENCING_INTERRUPTIONS: 'തടസ്സങ്ങൾ നേരിടുന്നുണ്ടോ?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+കാഴ്‌ച$',
     MINIPLAYER: 'മിനിപ്ലേയർ',
@@ -618,6 +664,7 @@ const locales = {
   },
   'mn-MN': {
     ADS_BLOCKED: 'Видеоны өмнөх сурталчилгааг амжилттай хаасан!',
+    AUTO_GENERATED: 'автоматаар үүсгэсэн',
     EXPERIENCING_INTERRUPTIONS: 'Тасалдаад байна уу?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+үзэлт$',
     MINIPLAYER: 'Мини тоглуулагч',
@@ -629,6 +676,7 @@ const locales = {
   'mr-IN': {
     ADS_BLOCKED:
       'व्हिडिओ सुरू होण्याआधीच्या जाहिराती यशस्वीरित्या ब्लॉक केल्या!',
+    AUTO_GENERATED: 'ऑटो जनरेट केलेले',
     EXPERIENCING_INTERRUPTIONS: 'व्यत्यय येत आहेत का?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+व्ह्यू$',
     MINIPLAYER: 'मिनीप्लेअर',
@@ -639,6 +687,7 @@ const locales = {
   },
   'ms-MY': {
     ADS_BLOCKED: 'Iklan pra-roll berjaya disekat!',
+    AUTO_GENERATED: 'janaan automatik',
     EXPERIENCING_INTERRUPTIONS: 'Mengalami gangguan?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+tontonan$',
     MINIPLAYER: 'Pemain mini',
@@ -649,6 +698,7 @@ const locales = {
   },
   'my-MM': {
     ADS_BLOCKED: 'ဗီဒီယိုမစမီ ကြော်ငြာများကို အောင်မြင်စွာ ပိတ်လိုက်ပါပြီ!',
+    AUTO_GENERATED: 'အလိုအလျောက်ထုတ်ပေးသော',
     EXPERIENCING_INTERRUPTIONS: 'အနှောင့်အယှက်များ ကြုံတွေ့နေရပါလား။',
     LOW_VIEWS_RE: '^ကြည့်ရှုမှု\\s+(\\d{1,3})$',
     MINIPLAYER: 'မီနီပလေယာ',
@@ -659,6 +709,7 @@ const locales = {
   },
   'nb-NO': {
     ADS_BLOCKED: 'Pre-roll annonser blokkert!',
+    AUTO_GENERATED: 'automatisk genererte',
     EXPERIENCING_INTERRUPTIONS: 'Opplever du avbrudd?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+avspillinger$',
     MINIPLAYER: 'Minispiller',
@@ -669,6 +720,7 @@ const locales = {
   },
   'ne-NP': {
     ADS_BLOCKED: 'भिडियो सुरु हुनु अघिको विज्ञापन सफलतापूर्वक रोकियो!',
+    AUTO_GENERATED: 'स्वतः सिर्जना गरिएका',
     EXPERIENCING_INTERRUPTIONS: 'अवरोधहरू आइरहेका छन्?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+भ्यु$',
     MINIPLAYER: 'मिनिप्लेयर',
@@ -679,6 +731,7 @@ const locales = {
   },
   'nl-NL': {
     ADS_BLOCKED: 'Pre-roll advertenties succesvol geblokkeerd!',
+    AUTO_GENERATED: 'automatisch gegenereerde',
     EXPERIENCING_INTERRUPTIONS: 'Last van onderbrekingen?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+weergaven$',
     MINIPLAYER: 'Minispeler',
@@ -689,6 +742,7 @@ const locales = {
   },
   'or-IN': {
     ADS_BLOCKED: 'ଭିଡିଓ ପୂର୍ବର ବିଜ୍ଞାପନ ସଫଳତାର ସହ ଅବରୋଧ କରାଗଲା!',
+    AUTO_GENERATED: 'ସ୍ୱତଃ-ସୃଷ୍ଟି ହୋଇଥିବା',
     EXPERIENCING_INTERRUPTIONS: 'ବାଧା ଅନୁଭବ କରୁଛନ୍ତି?',
     LOW_VIEWS_RE: '^(\\d{1,3})ଟି\\s+ଭ୍ୟୁ$',
     MINIPLAYER: 'ମିନି ପ୍ଲେୟାର',
@@ -699,6 +753,7 @@ const locales = {
   },
   'pa-Guru-IN': {
     ADS_BLOCKED: 'ਵੀਡੀਓ ਤੋਂ ਪਹਿਲਾਂ ਵਾਲੇ ਇਸ਼ਤਿਹਾਰ ਸਫਲਤਾਪੂਰਵਕ ਬਲੌਕ ਕੀਤੇ ਗਏ!',
+    AUTO_GENERATED: 'ਸਵੈ-ਸਿਰਜੇ',
     EXPERIENCING_INTERRUPTIONS: 'ਕੀ ਰੁਕਾਵਟਾਂ ਦਾ ਸਾਹਮਣਾ ਕਰ ਰਹੇ ਹੋ?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+ਵਾਰ\\s+ਦੇਖਿਆ$',
     MINIPLAYER: 'ਮਿਨੀ ਪਲੇਅਰ',
@@ -709,6 +764,7 @@ const locales = {
   },
   'pl-PL': {
     ADS_BLOCKED: 'Reklamy przed filmem pomyślnie zablokowane!',
+    AUTO_GENERATED: 'automatycznie wygenerowanych',
     EXPERIENCING_INTERRUPTIONS: 'Film nie odtwarza się płynnie?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+wyświetleń$',
     MINIPLAYER: 'Miniodtwarzacz',
@@ -719,6 +775,7 @@ const locales = {
   },
   'pt-BR': {
     ADS_BLOCKED: 'Anúncios pré-roll bloqueados com sucesso!',
+    AUTO_GENERATED: 'gerados automaticamente',
     EXPERIENCING_INTERRUPTIONS: 'Enfrentando interrupções?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+visualizações$',
     MINIPLAYER: 'Miniplayer',
@@ -729,6 +786,7 @@ const locales = {
   },
   'pt-PT': {
     ADS_BLOCKED: 'Anúncios pré-roll bloqueados com sucesso!',
+    AUTO_GENERATED: 'gerados automaticamente',
     EXPERIENCING_INTERRUPTIONS: 'O vídeo está a ter interrupções?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+visualizações$',
     MINIPLAYER: 'Minileitor',
@@ -739,6 +797,7 @@ const locales = {
   },
   'ro-RO': {
     ADS_BLOCKED: 'Reclamele pre-roll au fost blocate cu succes!',
+    AUTO_GENERATED: 'generate automat',
     EXPERIENCING_INTERRUPTIONS: 'Există întreruperi?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+vizionări$',
     MINIPLAYER: 'Miniplayer',
@@ -749,6 +808,7 @@ const locales = {
   },
   'ru-RU': {
     ADS_BLOCKED: 'Реклама перед видео успешно заблокирована!',
+    AUTO_GENERATED: 'автоматически',
     EXPERIENCING_INTERRUPTIONS: 'Возникли неполадки?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+просмотров$',
     MINIPLAYER: 'Мини-проигрыватель',
@@ -759,6 +819,7 @@ const locales = {
   },
   'si-LK': {
     ADS_BLOCKED: 'වීඩියෝවට පෙර දැන්වීම් සාර්ථකව අවහිර කරන ලදී!',
+    AUTO_GENERATED: 'ස්වයංව උත්පාදනය කළ',
     EXPERIENCING_INTERRUPTIONS: 'බාධා කිරීම් අත්විඳිමින් සිටින්නේ ද?',
     LOW_VIEWS_RE: '^බැලීම්\\s+(\\d{1,3})$',
     MINIPLAYER: 'කුඩා වාදකය',
@@ -769,6 +830,7 @@ const locales = {
   },
   'sk-SK': {
     ADS_BLOCKED: 'Reklamy pred videom boli úspešne zablokované!',
+    AUTO_GENERATED: 'automaticky generovaných',
     EXPERIENCING_INTERRUPTIONS: 'Máte problémy s prehrávaním?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+zhliadnutí$',
     MINIPLAYER: 'Miniprehrávač',
@@ -779,6 +841,7 @@ const locales = {
   },
   'sl-SI': {
     ADS_BLOCKED: 'Oglasi pred predvajanjem uspešno blokirani!',
+    AUTO_GENERATED: 'samodejno ustvarjenih',
     EXPERIENCING_INTERRUPTIONS: 'Prihaja do prekinitev?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+ogledov$',
     MINIPLAYER: 'Minipredvajalnik',
@@ -789,6 +852,7 @@ const locales = {
   },
   'sq-AL': {
     ADS_BLOCKED: 'Reklamat para videos u bllokuan me sukses!',
+    AUTO_GENERATED: 'gjeneruar automatikisht',
     EXPERIENCING_INTERRUPTIONS: 'Po has ndërprerje?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+shikime$',
     MINIPLAYER: 'Miniluajtësi',
@@ -799,6 +863,7 @@ const locales = {
   },
   'sr-Cyrl-RS': {
     ADS_BLOCKED: 'Рекламе пре видеа су успешно блокиране!',
+    AUTO_GENERATED: 'Аутоматски генерисаних',
     EXPERIENCING_INTERRUPTIONS: 'Примећујете прекиде?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+прегледа$',
     MINIPLAYER: 'Мини-плејер',
@@ -809,6 +874,7 @@ const locales = {
   },
   'sr-Latn-RS': {
     ADS_BLOCKED: 'Reklame pre videa su uspešno blokirane!',
+    AUTO_GENERATED: 'Automatski generisanih',
     EXPERIENCING_INTERRUPTIONS: 'Primećujete prekide?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+pregleda$',
     MINIPLAYER: 'Mini-plejer',
@@ -819,6 +885,7 @@ const locales = {
   },
   'sw-TZ': {
     ADS_BLOCKED: 'Matangazo ya kabla ya video yamezuiwa!',
+    AUTO_GENERATED: 'zilizozalishwa kiotomatiki',
     EXPERIENCING_INTERRUPTIONS: 'Unakumbana na matatizo?',
     LOW_VIEWS_RE: '^Kutazamwa:\\s+(\\d{1,3})$',
     MINIPLAYER: 'Kichezaji kidogo',
@@ -829,6 +896,7 @@ const locales = {
   },
   'ta-IN': {
     ADS_BLOCKED: 'வீடியோவிற்கு முந்தைய விளம்பரங்கள் வெற்றிகரமாக முடக்கப்பட்டன!',
+    AUTO_GENERATED: 'தானாகவே உருவாக்கப்பட்டுள்ளன',
     EXPERIENCING_INTERRUPTIONS: 'இடையூறுகளை எதிர்கொள்கிறீர்களா?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+பார்வைகள்$',
     MINIPLAYER: 'மினிபிளேயர்',
@@ -839,6 +907,7 @@ const locales = {
   },
   'te-IN': {
     ADS_BLOCKED: 'వీడియోకి ముందు వచ్చే యాడ్స్ విజయవంతంగా నిరోధించబడ్డాయి!',
+    AUTO_GENERATED: 'ఆటో జెనరేట్ అయ్యాయి',
     EXPERIENCING_INTERRUPTIONS: 'అంతరాయాలను ఎదుర్కొంటున్నారా?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+వీక్షణలు$',
     MINIPLAYER: 'మినీ ప్లేయర్',
@@ -849,6 +918,7 @@ const locales = {
   },
   'th-TH': {
     ADS_BLOCKED: 'บล็อกโฆษณาก่อนเล่นวิดีโอเรียบร้อยแล้ว!',
+    AUTO_GENERATED: 'สร้างขึ้นอัตโนมัติ',
     EXPERIENCING_INTERRUPTIONS: 'ถูกขัดจังหวะอยู่ใช่ไหม',
     LOW_VIEWS_RE: '^การดู\\s+(\\d{1,3})\\s+ครั้ง$',
     MINIPLAYER: 'มินิเพลเยอร์',
@@ -859,6 +929,7 @@ const locales = {
   },
   'tr-TR': {
     ADS_BLOCKED: 'Video öncesi reklamlar başarıyla engellendi!',
+    AUTO_GENERATED: 'otomatik olarak oluşturulmuş',
     EXPERIENCING_INTERRUPTIONS: 'Kesinti mi yaşıyorsunuz?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+görüntüleme$',
     MINIPLAYER: 'Mini oynatıcı',
@@ -869,6 +940,7 @@ const locales = {
   },
   'uk-UA': {
     ADS_BLOCKED: 'Рекламу перед відео успішно заблоковано!',
+    AUTO_GENERATED: 'автоматично згенерованих',
     EXPERIENCING_INTERRUPTIONS: 'Відео не завантажується?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+переглядів$',
     MINIPLAYER: 'Мініпрогравач',
@@ -879,6 +951,7 @@ const locales = {
   },
   'ur-PK': {
     ADS_BLOCKED: 'ویڈیو سے پہلے آنے والے اشتہارات کامیابی سے بلاک کر دیے گئے!',
+    AUTO_GENERATED: 'خودکار طور پر جنریٹ کردہ',
     EXPERIENCING_INTERRUPTIONS: 'مداخلتوں کا سامنا کر رہے ہیں؟',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+ملاحظات$',
     MINIPLAYER: 'مِنی پلیئر',
@@ -889,6 +962,7 @@ const locales = {
   },
   'uz-Latn-UZ': {
     ADS_BLOCKED: 'Video oldidan reklamalar muvaffaqiyatli bloklandi!',
+    AUTO_GENERATED: 'avtomatik yaratilgan',
     EXPERIENCING_INTERRUPTIONS: 'Kamchiliklar bormi?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+marta$',
     MINIPLAYER: 'Miniplayer',
@@ -899,6 +973,7 @@ const locales = {
   },
   'vi-VN': {
     ADS_BLOCKED: 'Đã chặn thành công quảng cáo đầu video!',
+    AUTO_GENERATED: 'được tạo tự động',
     EXPERIENCING_INTERRUPTIONS: 'Bạn đang gặp sự cố gây gián đoạn?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+lượt\\s+xem$',
     MINIPLAYER: 'Trình phát thu nhỏ',
@@ -909,6 +984,7 @@ const locales = {
   },
   'zh-Hans-CN': {
     ADS_BLOCKED: '片头广告已成功拦截！',
+    AUTO_GENERATED: '自动生成',
     CLIP: '剪辑',
     COLLABORATORS: '联合创作者',
     EXPERIENCING_INTERRUPTIONS: '有中断问题？',
@@ -928,6 +1004,7 @@ const locales = {
   },
   'zh-Hant-HK': {
     ADS_BLOCKED: '影片前廣告已成功封鎖！',
+    AUTO_GENERATED: '自動產生',
     EXPERIENCING_INTERRUPTIONS: '觀賞體驗中斷？',
     LOW_VIEWS_RE: '^收看次數：(\\d{1,3})\\s+次$',
     MINIPLAYER: '迷你播放器',
@@ -938,6 +1015,7 @@ const locales = {
   },
   'zh-Hant-TW': {
     ADS_BLOCKED: '影片前廣告已成功封鎖！',
+    AUTO_GENERATED: '自動產生',
     EXPERIENCING_INTERRUPTIONS: '影片播放不順嗎？',
     LOW_VIEWS_RE: '^觀看次數：(\\d{1,3})次$',
     MINIPLAYER: '迷你播放器',
@@ -948,6 +1026,7 @@ const locales = {
   },
   'zu-ZA': {
     ADS_BLOCKED: 'Izikhangiso zangaphambi kwevidiyo zivinjwe ngempumelelo!',
+    AUTO_GENERATED: 'ezivele ngokuzenzekelayo',
     EXPERIENCING_INTERRUPTIONS: 'Ingabe kuneziphazamiso?',
     LOW_VIEWS_RE: '^(\\d{1,3})\\s+ukubukwa$',
     MINIPLAYER: 'Isidlali Esincane',
@@ -997,6 +1076,7 @@ const UNDO_HIDE_DELAY_MS = 5000
 
 const Classes = {
   COLLABORATION: 'cpfyt-collaboration',
+  HIDE_AUTO_GENERATED_CHAPTERS: 'cpfyt-hide-auto-generated-chapters',
   HIDE_CHANNEL: 'cpfyt-hide-channel',
   HIDE_HIDDEN: 'cpfyt-hide-hidden',
   HIDE_LOW_VIEWS: 'cpfyt-hide-low-views',
@@ -1499,6 +1579,10 @@ const configureCss = (() => {
       if (mobile) {
         hideCssSelectors.push('.below-the-player-cinematic-container')
       }
+    }
+
+    if (desktop && settings.disableAIGeneratedChapters) {
+      hideCssSelectors.push(`ytd-search #expandable-metadata.${Classes.HIDE_AUTO_GENERATED_CHAPTERS}`)
     }
 
     if (settings.disableAutoplay) {
@@ -5856,6 +5940,15 @@ function hideWatched($video) {
   return hide
 }
 
+/** @param {Element} $video */
+function tagAutoGeneratedChapters($video) {
+  let $metadata = $video.querySelector('#expandable-metadata')
+  if (!$metadata) return
+  let title = $metadata.querySelector('#expanded-title')?.textContent ?? ''
+  let autoGenerated = title.includes(getString('AUTO_GENERATED'))
+  $metadata.classList.toggle(Classes.HIDE_AUTO_GENERATED_CHAPTERS, autoGenerated)
+}
+
 /**
  * Tag individual video elements with hook classes which would need too-complex
  * or broad CSS :has() relative selectors.
@@ -5863,6 +5956,10 @@ function hideWatched($video) {
  * @param {{hideDismissed?: boolean}} [options]
  */
 function manuallyTagVideo($video, {hideDismissed = false} = {}) {
+  if (desktop && settings.disableAIGeneratedChapters && isSearchPage()) {
+    tagAutoGeneratedChapters($video)
+  }
+
   if (hideDismissed) {
     // This option is only used for yt-lockup-view-model videos
     let $dismissedContent = $video.querySelector('.ytDismissibleItemReplacedContent')
@@ -6259,7 +6356,7 @@ function tweakSearchPage() {
     })
   }
 
-  if (!settings.hideStreamed && !settings.hideChannels) return
+  if (!settings.hideStreamed && !settings.hideChannels && !(desktop && settings.disableAIGeneratedChapters)) return
 
   if (desktop) {
     observeSearchResultSections({
