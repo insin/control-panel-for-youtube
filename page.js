@@ -4181,12 +4181,6 @@ function handleCurrentUrl() {
       document.documentElement.removeAttribute('cpfyt-channel-tab')
     }
   }
-
-  if (location.pathname.startsWith('/shorts/')) {
-    if (settings.redirectShorts) {
-      redirectShort()
-    }
-  }
 }
 
 /** @param {HTMLElement} $menu */
@@ -5959,12 +5953,40 @@ async function redirectFromHome() {
   $subscriptionsLink.click()
 }
 
-function redirectShort() {
-  let videoId = location.pathname.split('/').at(-1)
-  let search = location.search ? location.search.replace('?', '&') : ''
-  log('redirecting Short to normal player')
-  location.replace(`/watch?v=${videoId}${search}`)
-}
+const redirectShort = (() => {
+  let attempted = false
+  return async function redirectShort() {
+    if (attempted || !desktop || !enabled || !settings.redirectShorts) return
+    let videoId = location.pathname.match(/^\/shorts\/([^/]+)/)?.[1]
+    if (!videoId) return
+    attempted = true
+    let urlChanged = currentUrlChanges()
+    let search = location.search.replace('?', '&')
+    let $app = await getElement('ytd-app', {
+      name: 'Shorts watch navigation',
+      stopIf: urlChanged,
+      timeout: 5000,
+    })
+    if (!$app || urlChanged() || !enabled || !settings.redirectShorts) return
+    log('redirectShorts: opening Short in normal player via internal navigation')
+    $app.dispatchEvent(new CustomEvent('yt-navigate', {
+      bubbles: true,
+      composed: true,
+      detail: {
+        endpoint: {
+          commandMetadata: {
+            webCommandMetadata: {
+              url: `/watch?v=${videoId}${search}`,
+              webPageType: 'WEB_PAGE_TYPE_WATCH',
+              rootVe: 3832,
+            },
+          },
+          watchEndpoint: {videoId},
+        },
+      },
+    }))
+  }
+})()
 
 async function restoreMiniplayerButton() {
   if (document.querySelector('#cpfyt-miniplayer-button, .ytp-chrome-bottom .ytp-miniplayer-button')) return
@@ -6262,6 +6284,8 @@ function tweakSearchPage() {
 }
 
 async function tweakShortsPage() {
+  redirectShort()
+
   if (desktop && settings.alwaysUseOriginalAudio) {
     alwaysUseOriginalAudio('#shorts-player')
   }
