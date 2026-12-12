@@ -1650,14 +1650,14 @@ const configureCss = (() => {
       cssRules.push(`
         /* Ask YouTube button */
         yt-searchbox [client-ve-type="307188"],
-        /* Search suggestions when the search input is empty */
-        yt-searchbox:has(textarea[name="search_query"]:placeholder-shown) .ytSearchboxComponentSuggestionsContainer,
+        /* Ask YouTube suggestions (no Ask YouTube button on the Search page) */
+        yt-searchbox:has([client-ve-type="307188"], .ytSearchboxComponentSuggestionsHeader):has(textarea[name="search_query"]:placeholder-shown) .ytSearchboxComponentSuggestionsContainer,
         /* Search results chip */
         yt-chip-cloud-chip-renderer[chip-style="STYLE_AI_MODE_CHIP"] {
           display: none !important;
         }
         /* Round the bottom of the container when there are no suggestions below it */
-        yt-searchbox.ytSearchboxComponentHostUnified:has([client-ve-type="307188"]):has(textarea[name="search_query"]:placeholder-shown) .ytSearchboxComponentInputWrapperIsFocused {
+        yt-searchbox.ytSearchboxComponentHostUnified:has([client-ve-type="307188"], .ytSearchboxComponentSuggestionsHeader):has(textarea[name="search_query"]:placeholder-shown) .ytSearchboxComponentInputWrapperIsFocused {
           border-radius: 28px;
         }
       `)
