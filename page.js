@@ -1633,7 +1633,13 @@ const configureCss = (() => {
     if (settings.hideAskButton) {
       // Requires certain regions, e.g. en-US
       if (desktop) {
-        hideCssSelectors.push(`yt-button-view-model:has(path[d="${Svgs.GEMINI_PATH_DESKTOP}"])`)
+        hideCssSelectors.push(
+          `yt-button-view-model:has(path[d="${Svgs.GEMINI_PATH_DESKTOP}"])`,
+          // Full screen button
+          'yt-player-quick-action-buttons > button-view-model.you-chat-entrypoint-button',
+          // Ask section in video descriptions
+          'yt-video-description-youchat-section-view-model',
+        )
       }
       if (mobile) {
         hideCssSelectors.push(`button-view-model:has(path[d="${Svgs.GEMINI_PATH_MOBILE}"])`)
@@ -1642,45 +1648,17 @@ const configureCss = (() => {
 
     if (desktop && settings.hideAskYouTubeSearch) {
       cssRules.push(`
-        /* Hide Ask YouTube and its suggested prompts */
+        /* Ask YouTube button */
         yt-searchbox [client-ve-type="307188"],
-        yt-searchbox .ytSearchboxComponentAiSuggestionsContainer {
+        /* Search suggestions when the search input is empty */
+        yt-searchbox:has(textarea[name="search_query"]:placeholder-shown) .ytSearchboxComponentSuggestionsContainer,
+        /* Search results chip */
+        yt-chip-cloud-chip-renderer[chip-style="STYLE_AI_MODE_CHIP"] {
           display: none !important;
         }
-        /* Move the search button up */
-        yt-searchbox.ytSearchboxComponentHostUnified:has([client-ve-type="307188"]) {
-          /* Keep the input, mic/clear buttons and Search on one row */
-          .ytSearchboxComponentInputContainerIsFocused.ytSearchboxComponentInputContainerUnified {
-            flex-direction: row;
-            padding-bottom: 0;
-          }
-          /* Remove space between input mic/clear buttons and Search */
-          .ytSearchboxComponentInputBoxVoiceSearchButtonFocused,
-          .ytSearchboxComponentClearButtonWrapper {
-            padding-right: 0 !important;
-          }
-          .ytSearchboxComponentActions {
-            /* Prevent search container expanding to take up space */
-            width: auto;
-            /* Allow Search to sit flush with the outer container */
-            margin-right: 0;
-            padding-right: 0;
-          }
-          /* Allow Search to sit flush with the outer container */
-          button-view-model.ytSearchboxComponentActionsButton {
-            padding-right: 0;
-          }
-          /* Round the bottom of the container when there are no suggestions below it */
-          &:has(input[name="search_query"]:placeholder-shown) {
-            .ytSearchboxComponentInputWrapperIsFocused {
-              border-radius: 28px;
-            }
-          }
-        }
-
-        /* Hide search suggestions when the search input is empty */
-        yt-searchbox:has(input[name="search_query"]:placeholder-shown) .ytSearchboxComponentSuggestionsContainer {
-          display: none !important;
+        /* Round the bottom of the container when there are no suggestions below it */
+        yt-searchbox.ytSearchboxComponentHostUnified:has([client-ve-type="307188"]):has(textarea[name="search_query"]:placeholder-shown) .ytSearchboxComponentInputWrapperIsFocused {
+          border-radius: 28px;
         }
       `)
     }
@@ -4027,7 +4005,7 @@ function animateHidingHiddenItems(itemsToHide) {
 }
 
 async function configureSearchPlaceholder() {
-  let $input = /** @type {HTMLInputElement} */ (await getElement('ytd-masthead yt-searchbox input[name="search_query"]', {
+  let $input = /** @type {HTMLTextAreaElement} */ (await getElement('ytd-masthead yt-searchbox textarea[name="search_query"]', {
     name: 'hideAskYouTubeSearch: search placeholder',
     stopIf: currentUrlChanges(),
   }))
