@@ -1727,7 +1727,7 @@ const configureCss = (() => {
       }
       if (mobile) {
         manualHideRules.push({
-          selector: `html[cpfyt-page="subscriptions"] .${Classes.COLLABORATION}`,
+          selector: `.tab-content[tab-identifier="FEsubscriptions"] .${Classes.COLLABORATION}`,
           reason: 'collaboration',
         })
       }
