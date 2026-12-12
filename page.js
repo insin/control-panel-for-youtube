@@ -1642,7 +1642,11 @@ const configureCss = (() => {
         )
       }
       if (mobile) {
-        hideCssSelectors.push(`button-view-model:has(path[d="${Svgs.GEMINI_PATH_MOBILE}"])`)
+        hideCssSelectors.push(
+          `button-view-model:has(path[d="${Svgs.GEMINI_PATH_MOBILE}"])`,
+          // "Summarize the video" button
+          `.engagement-panel-section-list-footer-wrapper:has(yt-input-composer-button-view-model path[d="${Svgs.GEMINI_PATH_MOBILE}"])`,
+        )
       }
     }
 
