@@ -5762,13 +5762,38 @@ async function observeMobileVideoList(options) {
   let $list = await getElement(selector, {name, stopIf})
   if (!$list) return
 
+  let itemCount = 0
+  /** @param {HTMLElement} $item */
+  function processVideo($item) {
+    let itemNumber = ++itemCount
+    requestAnimationFrame(async () => {
+      if (!enabled || stopIf() || !$list.contains($item)) return
+      manuallyTagVideo($item)
+      if (page == 'subscriptions' && settings.hideCollaborations) {
+        // Scrolled-in videos render before their byline .data is available
+        let hasByline = () => {
+          // @ts-expect-error YouTube renderer data
+          return $item.querySelector('ytm-video-with-context-renderer')?.data?.shortBylineText?.runs?.length > 0
+        }
+        if (hasByline()) return
+        let ready = await waitFor(hasByline, `${name} video ${itemNumber} byline`, {
+          interval: 50,
+          stopIf: () => stopIf() || !$list.contains($item),
+          timeout: 5000,
+        })
+        if (!ready || !enabled || stopIf() || !$list.contains($item)) return
+        manuallyTagVideo($item)
+      }
+    })
+  }
+
   observeElement($list, (mutations) => {
     let newItemCount = 0
     for (let mutation of mutations) {
       for (let $addedNode of mutation.addedNodes) {
         if (!($addedNode instanceof HTMLElement)) continue
         if (videoNodeNames.has($addedNode.nodeName)) {
-          requestAnimationFrame(() => manuallyTagVideo($addedNode))
+          processVideo($addedNode)
           newItemCount++
         }
       }
@@ -5784,7 +5809,7 @@ async function observeMobileVideoList(options) {
   let initialItemCount = 0
   for (let $initialItem of $list.children) {
     if (videoNodeNames.has($initialItem.nodeName)) {
-      requestAnimationFrame(() => manuallyTagVideo($initialItem))
+      processVideo(/** @type {HTMLElement} */ ($initialItem))
       initialItemCount++
     }
   }
