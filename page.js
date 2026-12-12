@@ -2433,11 +2433,7 @@ const configureCss = (() => {
 
     if (settings.hideVoiceSearch) {
       if (desktop) {
-        hideCssSelectors.push(
-          '#voice-search-button',
-          // Inside the search input with Ask YouTube
-          'yt-searchbox.ytSearchboxComponentHostUnified .ytSearchboxComponentInputBox > button-view-model',
-        )
+        hideCssSelectors.push('#voice-search-button')
       }
       if (mobile) {
         hideCssSelectors.push(
