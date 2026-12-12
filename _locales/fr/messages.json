@@ -3,7 +3,7 @@
     "message": "Ajouter Capture d'écran au menu de la vidéo"
   },
   "ads": {
-    "message": "Publicités"
+    "message": "Publicités et promotions"
   },
   "allowBackgroundPlay": {
     "message": "Autoriser la lecture en arrière-plan"
@@ -20,11 +20,11 @@
   "animateHidingInfo": {
     "message": "Dans Accueil et Abonnements"
   },
-  "annoyances": {
-    "message": "Nuisances"
-  },
   "anyPercent": {
     "message": "Quel que soit le pourcentage"
+  },
+  "appearance": {
+    "message": "Apparence"
   },
   "atLeastX": {
     "message": "Au moins $AMOUNT$",
@@ -86,14 +86,14 @@
   "debugManualHidingInfo": {
     "message": "Met en évidence les éléments au lieu de les masquer"
   },
-  "debugOptions": {
-    "message": "Options de débogage"
-  },
   "default": {
     "message": "Par défaut"
   },
   "desktopOnly": {
     "message": "Bureau uniquement"
+  },
+  "developerOptions": {
+    "message": "Développeur"
   },
   "device": {
     "message": "Thème de l'appareil"
@@ -150,7 +150,7 @@
     "message": "Activé"
   },
   "enforceTheme": {
-    "message": "Forcer le thème"
+    "message": "Thème YouTube"
   },
   "experimentalFeatures": {
     "message": "Fonctionnalités expérimentales"
@@ -367,7 +367,7 @@
     "message": "Masquer la barre « Les plus récentes » dans Abonnements"
   },
   "hideSuggestedSections": {
-    "message": "Masquer les sections suggérées"
+    "message": "Masquer les sections de recommandations"
   },
   "hideThumbnailBadges": {
     "message": "Masquer les badges de miniature (Nouveau, 4K, etc.)"
@@ -433,8 +433,8 @@
   "mobileOnly": {
     "message": "Mobile uniquement"
   },
-  "newVideoPlayerUI": {
-    "message": "Nouvelle interface du lecteur vidéo"
+  "navigationAndFeeds": {
+    "message": "Navigation et flux"
   },
   "noFileSelected": {
     "message": "Aucun fichier sélectionné"
@@ -463,6 +463,9 @@
   "pauseChannelTrailers": {
     "message": "Mettre en pause automatiquement les bandes-annonces de chaîne"
   },
+  "playback": {
+    "message": "Lecture"
+  },
   "playerControlsBg": {
     "message": "Arrière-plan des contrôles du lecteur"
   },
@@ -470,7 +473,7 @@
     "message": "Restaurer le clic dans le coin pour basculer le mode plein écran"
   },
   "playerHideFullScreenControls": {
-    "message": "Masquer les nouveaux contrôles en plein écran"
+    "message": "Masquer la barre d’actions en plein écran"
   },
   "playerHideFullScreenMoreActions": {
     "message": "Masquer le menu \"Plus d'actions\" en plein écran"
@@ -485,10 +488,10 @@
     "message": "Masquer les boutons J'aime/Je n'aime pas en plein écran"
   },
   "playerRemoveDelhiExperimentFlags": {
-    "message": "Désactiver les nouveaux contrôles et barre de progression"
+    "message": "Utiliser les commandes classiques du lecteur"
   },
   "playerRemoveDelhiExperimentFlagsInfo": {
-    "message": "Remarque : cette option ne fonctionnera plus lorsque YouTube supprimera l'ancienne interface du lecteur."
+    "message": "Commandes antérieures à la refonte de 2025, tant que YouTube les prend en charge."
   },
   "qualityFull": {
     "message": "Maximum"
@@ -501,9 +504,6 @@
   },
   "qualityMedium": {
     "message": "Moyenne"
-  },
-  "recentChanges": {
-    "message": "Changements récents sur YouTube"
   },
   "redirectChannelToVideos": {
     "message": "Ouvrir les chaînes sur l'onglet Vidéos"
@@ -530,7 +530,7 @@
     "message": "Restaurer l'ordre des éléments de la barre latérale"
   },
   "revertWatchLayout": {
-    "message": "Désactiver la nouvelle disposition de la page vidéo"
+    "message": "Désactiver la disposition vidéo avec panneaux latéraux"
   },
   "revertWatchLayoutInfo": {
     "message": "Expérimental : recharger pour appliquer"
@@ -595,9 +595,6 @@
   "transparent": {
     "message": "Transparent"
   },
-  "uiTweaks": {
-    "message": "Amélioration de l'interface utilisateur"
-  },
   "unknownSettings": {
     "message": "Paramètres inconnus : $KEYS$",
     "placeholders": {
@@ -612,11 +609,17 @@
   "useSquareCorners": {
     "message": "Utiliser des coins carrés pour les miniatures et les vidéos"
   },
+  "videoFiltering": {
+    "message": "Filtrage des vidéos"
+  },
   "videoLists": {
-    "message": "Listes de vidéos"
+    "message": "Présentation des listes de vidéos"
   },
   "videoPages": {
     "message": "Pages de vidéo"
+  },
+  "videoPlayer": {
+    "message": "Lecteur vidéo"
   },
   "xsmall": {
     "message": "Très petit"

@@ -2,7 +2,7 @@
 
 /* #region Hide state */
 body.mobile #hideNextButtonInfo,
-body:not(.debug) .debug,
+body:not(.blockingAds) .blockingAds,
 body:not(.debugging) .debugging,
 body:not(.displayingGridAsList) .displayingGridAsList,
 body:not(.fullSizeTheaterMode) .fullSizeTheaterMode,

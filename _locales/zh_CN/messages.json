@@ -3,7 +3,7 @@
     "message": "将截图功能添加到视频菜单"
   },
   "ads": {
-    "message": "广告"
+    "message": "广告与推广"
   },
   "allowBackgroundPlay": {
     "message": "允许视频在后台播放"
@@ -20,11 +20,11 @@
   "animateHidingInfo": {
     "message": "在主页和订阅中"
   },
-  "annoyances": {
-    "message": "干扰项"
-  },
   "anyPercent": {
     "message": "任何 %"
+  },
+  "appearance": {
+    "message": "外观"
   },
   "atLeastX": {
     "message": "至少 $AMOUNT$",
@@ -86,14 +86,14 @@
   "debugManualHidingInfo": {
     "message": "高亮显示元素而非隐藏"
   },
-  "debugOptions": {
-    "message": "调试选项"
-  },
   "default": {
     "message": "默认"
   },
   "desktopOnly": {
     "message": "仅限桌面"
+  },
+  "developerOptions": {
+    "message": "开发者"
   },
   "device": {
     "message": "设备主题"
@@ -150,7 +150,7 @@
     "message": "启用"
   },
   "enforceTheme": {
-    "message": "强制主题"
+    "message": "YouTube 主题"
   },
   "experimentalFeatures": {
     "message": "实验性功能"
@@ -367,7 +367,7 @@
     "message": "隐藏 \"最新消息\" 订阅栏"
   },
   "hideSuggestedSections": {
-    "message": "隐藏建议的部分"
+    "message": "隐藏推荐内容分区"
   },
   "hideThumbnailBadges": {
     "message": "隐藏缩略图徽章（最新、4K等）"
@@ -433,8 +433,8 @@
   "mobileOnly": {
     "message": "仅限移动设备"
   },
-  "newVideoPlayerUI": {
-    "message": "新版视频播放器界面"
+  "navigationAndFeeds": {
+    "message": "导航与信息流"
   },
   "noFileSelected": {
     "message": "未选择任何文件"
@@ -463,6 +463,9 @@
   "pauseChannelTrailers": {
     "message": "自动暂停频道预告片"
   },
+  "playback": {
+    "message": "播放"
+  },
   "playerControlsBg": {
     "message": "播放器控件背景"
   },
@@ -470,7 +473,7 @@
     "message": "恢复点击角落切换全屏的功能"
   },
   "playerHideFullScreenControls": {
-    "message": "隐藏新的全屏控件"
+    "message": "隐藏全屏操作栏"
   },
   "playerHideFullScreenMoreActions": {
     "message": "隐藏全屏“更多操作”菜单"
@@ -485,10 +488,10 @@
     "message": "隐藏全屏下的“顶”/“踩”按钮"
   },
   "playerRemoveDelhiExperimentFlags": {
-    "message": "停用新的进度条和控件"
+    "message": "使用经典播放器控件"
   },
   "playerRemoveDelhiExperimentFlagsInfo": {
-    "message": "注意：当 YouTube 移除旧版播放器界面后，此选项将失效。"
+    "message": "2025 年改版前的控件，仅在 YouTube 仍支持时有效。"
   },
   "qualityFull": {
     "message": "最高"
@@ -501,9 +504,6 @@
   },
   "qualityMedium": {
     "message": "中"
-  },
-  "recentChanges": {
-    "message": "YouTube 近期更改"
   },
   "redirectChannelToVideos": {
     "message": "在“视频”标签页中打开频道"
@@ -530,7 +530,7 @@
     "message": "恢复侧边栏项目的顺序"
   },
   "revertWatchLayout": {
-    "message": "禁用新版视频页面布局"
+    "message": "禁用带侧面板的视频页面布局"
   },
   "revertWatchLayoutInfo": {
     "message": "实验性功能：重新加载以应用"
@@ -592,9 +592,6 @@
   "transparent": {
     "message": "透明"
   },
-  "uiTweaks": {
-    "message": "界面调整"
-  },
   "unknownSettings": {
     "message": "未知的设置: $KEYS$",
     "placeholders": {
@@ -609,11 +606,17 @@
   "useSquareCorners": {
     "message": "为缩略图和视频使用直角边框"
   },
+  "videoFiltering": {
+    "message": "视频筛选"
+  },
   "videoLists": {
-    "message": "视频列表"
+    "message": "视频列表布局"
   },
   "videoPages": {
     "message": "视频页面"
+  },
+  "videoPlayer": {
+    "message": "视频播放器"
   },
   "xsmall": {
     "message": "极小"

@@ -3,7 +3,7 @@
     "message": "\"Schnappschuss erstellen\" zum Videomenü hinzufügen"
   },
   "ads": {
-    "message": "Werbung"
+    "message": "Werbung & Angebote"
   },
   "allowBackgroundPlay": {
     "message": "Hintergrundwiedergabe zulassen"
@@ -20,11 +20,11 @@
   "animateHidingInfo": {
     "message": "Auf Startseite und unter Abonnements"
   },
-  "annoyances": {
-    "message": "Ärgernisse"
-  },
   "anyPercent": {
     "message": "alle %"
+  },
+  "appearance": {
+    "message": "Erscheinungsbild"
   },
   "atLeastX": {
     "message": "Mindestens $AMOUNT$",
@@ -86,14 +86,14 @@
   "debugManualHidingInfo": {
     "message": "Elemente hervorheben, anstatt sie auszublenden"
   },
-  "debugOptions": {
-    "message": "Debug-Optionen"
-  },
   "default": {
     "message": "Standard"
   },
   "desktopOnly": {
     "message": "Nur Desktop"
+  },
+  "developerOptions": {
+    "message": "Entwickler"
   },
   "device": {
     "message": "Gerätethema"
@@ -150,7 +150,7 @@
     "message": "Aktiviert"
   },
   "enforceTheme": {
-    "message": "Thema erwzingen"
+    "message": "YouTube-Design"
   },
   "experimentalFeatures": {
     "message": "Experimentelle Funktionen"
@@ -367,7 +367,7 @@
     "message": "\"Neueste\"-Leiste in Abonnements ausblenden"
   },
   "hideSuggestedSections": {
-    "message": "Vorgeschlagene Abschnitte ausblenden"
+    "message": "Empfehlungsbereiche ausblenden"
   },
   "hideThumbnailBadges": {
     "message": "Thumbnail-Badges ausblenden (Neu, 4K etc.)"
@@ -433,8 +433,8 @@
   "mobileOnly": {
     "message": "Nur Mobil"
   },
-  "newVideoPlayerUI": {
-    "message": "Neue Benutzeroberfläche des Videoplayers"
+  "navigationAndFeeds": {
+    "message": "Navigation & Feeds"
   },
   "noFileSelected": {
     "message": "No file selected"
@@ -463,6 +463,9 @@
   "pauseChannelTrailers": {
     "message": "Kanaltrailer automatisch pausieren"
   },
+  "playback": {
+    "message": "Wiedergabe"
+  },
   "playerControlsBg": {
     "message": "Hintergrund der Bedienelemente"
   },
@@ -470,7 +473,7 @@
     "message": "Klick in die Ecke für Umschalten in Vollbildmodus wiederherstellen"
   },
   "playerHideFullScreenControls": {
-    "message": "Neue Vollbild-Bedienelemente ausblenden"
+    "message": "Aktionsleiste im Vollbild ausblenden"
   },
   "playerHideFullScreenMoreActions": {
     "message": "Menü „Weitere Aktionen“ im Vollbildmodus ausblenden"
@@ -485,10 +488,10 @@
     "message": "\"Gefällt mir\"- & \"Gefällt mir nicht\"-Schaltflächen im Vollbildmodus ausblenden"
   },
   "playerRemoveDelhiExperimentFlags": {
-    "message": "Neuen Fortschrittsbalken und neue Bedienelemente deaktivieren"
+    "message": "Klassische Player-Steuerelemente verwenden"
   },
   "playerRemoveDelhiExperimentFlagsInfo": {
-    "message": "Hinweis: das wird nicht mehr funktionieren, wenn YouTube die alte Player-Benutzeroberfläche entfernt"
+    "message": "Steuerelemente vor der Neugestaltung von 2025, solange YouTube sie noch unterstützt."
   },
   "qualityFull": {
     "message": "Voll"
@@ -501,9 +504,6 @@
   },
   "qualityMedium": {
     "message": "Mittel"
-  },
-  "recentChanges": {
-    "message": "Letzte YouTube-Änderungen"
   },
   "redirectChannelToVideos": {
     "message": "Kanäle im Tab „Videos“ öffnen"
@@ -530,7 +530,7 @@
     "message": "Reihenfolge der Seitenleistenelemente wiederherstellen"
   },
   "revertWatchLayout": {
-    "message": "Neues Layout der Videoseite deaktivieren"
+    "message": "Videoseitenlayout mit Seitenleiste deaktivieren"
   },
   "revertWatchLayoutInfo": {
     "message": "Experimentell: zum Anwenden neu laden"
@@ -595,9 +595,6 @@
   "transparent": {
     "message": "Transparent"
   },
-  "uiTweaks": {
-    "message": "UI-Optimierungen"
-  },
   "unknownSettings": {
     "message": "This file contains settings this version does not recognise: $KEYS$. Update the extension before importing it.",
     "placeholders": {
@@ -612,11 +609,17 @@
   "useSquareCorners": {
     "message": "Eckige Ecken für Miniaturbilder und Videos verwenden"
   },
+  "videoFiltering": {
+    "message": "Videofilter"
+  },
   "videoLists": {
-    "message": "Videolisten"
+    "message": "Layout der Videolisten"
   },
   "videoPages": {
     "message": "Videoseiten"
+  },
+  "videoPlayer": {
+    "message": "Videoplayer"
   },
   "xsmall": {
     "message": "Extra klein"

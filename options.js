@@ -61,22 +61,23 @@ for (const gridItemsMinimum of ['3', '4', '5', '6']) {
 }
 
 for (const translationId of [
-  'features',
-  'settings',
-  'featuresDisabledInfo',
-  'backupAndRestoreOptions',
   'ads',
-  'annoyances',
+  'appearance',
+  'backupAndRestoreOptions',
   'channelPages',
-  'debugOptions',
+  'developerOptions',
   'embeddedVideos',
   'enabled',
-  'newVideoPlayerUI',
-  'recentChanges',
+  'features',
+  'featuresDisabledInfo',
+  'navigationAndFeeds',
+  'playback',
+  'settings',
   'shorts',
-  'uiTweaks',
+  'videoFiltering',
   'videoLists',
   'videoPages',
+  'videoPlayer',
 ]) {
   const $el = document.getElementById(translationId)
   if ($el) {
@@ -85,8 +86,6 @@ for (const translationId of [
     console.warn('could not find element for translationId', translationId)
   }
 }
-
-//#endregion
 
 document.getElementById('featureSearchEmpty').textContent =
   chrome.i18n.getMessage('noMatchingFeatures')
@@ -98,6 +97,7 @@ for (const [id, attribute, key] of [
   ['featureSearchClear', 'aria-label', 'clearFeatureSearch'],
 ])
   document.getElementById(id).setAttribute(attribute, chrome.i18n.getMessage(key))
+//#endregion
 
 //#region Default config
 const defaults = {
@@ -110,7 +110,7 @@ const defaultConfig = {
   debugLogGetElementStats: false,
   debugLogGridObservers: false,
   debugManualHiding: false,
-  collapsedGroups: [],
+  collapsedGroups: ['developer'],
   lastLayout: /Android|iP(ad|hone)/.test(navigator.userAgent) ? 'mobile' : 'desktop',
   optionsStyle: 'automatic',
   tab: 'features',
@@ -367,6 +367,7 @@ function shouldDisplayHiddenChannels() {
 }
 
 function updateDisplay() {
+  $body.classList.toggle('blockingAds', optionsConfig.settings.blockAds)
   $body.classList.toggle('debugging', optionsConfig.debug)
   $body.classList.toggle('desktop', optionsConfig.lastLayout == 'desktop')
   $body.classList.toggle('disabled', !optionsConfig.enabled)
@@ -459,30 +460,6 @@ async function main() {
     void storeConfigChanges({ enabled: optionsConfig.enabled })
     updateDisplay()
   })
-  $body.classList.toggle('debug', Boolean(optionsConfig.debug || optionsConfig.debugManualHiding))
-  if (!optionsConfig.debug && !optionsConfig.debugManualHiding) {
-    const $version = document.querySelector('#version')
-    const $debugCountdown = document.querySelector('#debugCountdown')
-    let debugCountdown = 5
-
-    function onClick(e) {
-      if (e.target === $version || $version.contains(/** @type {Node} */ (e.target))) {
-        debugCountdown--
-      } else {
-        debugCountdown = 5
-      }
-
-      if (debugCountdown == 0) {
-        $body.classList.add('debug')
-        $debugCountdown.textContent = ''
-        $form.removeEventListener('click', onClick)
-      } else if (debugCountdown <= 3) {
-        $debugCountdown.textContent = ` (${debugCountdown})`
-      }
-    }
-
-    $form.addEventListener('click', onClick)
-  }
 }
 
 main().catch((error) => console.error('[options]', error))

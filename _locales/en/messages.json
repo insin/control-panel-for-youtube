@@ -3,7 +3,7 @@
     "message": "Add Take snapshot to video menu"
   },
   "ads": {
-    "message": "Ads"
+    "message": "Ads & promotions"
   },
   "allowBackgroundPlay": {
     "message": "Allow background playback"
@@ -20,11 +20,11 @@
   "animateHidingInfo": {
     "message": "In Home and Subscriptions"
   },
-  "annoyances": {
-    "message": "Annoyances"
-  },
   "anyPercent": {
     "message": "any %"
+  },
+  "appearance": {
+    "message": "Appearance"
   },
   "atLeastX": {
     "message": "At least $AMOUNT$",
@@ -86,14 +86,14 @@
   "debugManualHidingInfo": {
     "message": "Highlights elements instead of hiding them"
   },
-  "debugOptions": {
-    "message": "Debug options"
-  },
   "default": {
     "message": "Default"
   },
   "desktopOnly": {
     "message": "Desktop only"
+  },
+  "developerOptions": {
+    "message": "Developer"
   },
   "device": {
     "message": "Device theme"
@@ -150,7 +150,7 @@
     "message": "Enabled"
   },
   "enforceTheme": {
-    "message": "Enforce theme"
+    "message": "YouTube theme"
   },
   "experimentalFeatures": {
     "message": "Experimental features"
@@ -367,7 +367,7 @@
     "message": "Hide \"Latest\" bar in Subscriptions"
   },
   "hideSuggestedSections": {
-    "message": "Hide suggested sections"
+    "message": "Hide recommendation sections"
   },
   "hideThumbnailBadges": {
     "message": "Hide thumbnail badges (New, 4K etc.)"
@@ -433,8 +433,8 @@
   "mobileOnly": {
     "message": "Mobile only"
   },
-  "newVideoPlayerUI": {
-    "message": "New video player UI"
+  "navigationAndFeeds": {
+    "message": "Navigation & feeds"
   },
   "noFileSelected": {
     "message": "No file selected"
@@ -463,6 +463,9 @@
   "pauseChannelTrailers": {
     "message": "Automatically pause channel trailers"
   },
+  "playback": {
+    "message": "Playback"
+  },
   "playerControlsBg": {
     "message": "Player controls background"
   },
@@ -470,7 +473,7 @@
     "message": "Restore corner click to toggle full screen"
   },
   "playerHideFullScreenControls": {
-    "message": "Hide new full screen controls"
+    "message": "Hide full-screen action bar"
   },
   "playerHideFullScreenMoreActions": {
     "message": "Hide full screen \"More actions\" menu"
@@ -485,10 +488,10 @@
     "message": "Hide full screen like/dislike buttons"
   },
   "playerRemoveDelhiExperimentFlags": {
-    "message": "Disable new progress bar and controls"
+    "message": "Use classic player controls"
   },
   "playerRemoveDelhiExperimentFlagsInfo": {
-    "message": "Note: this will stop working when YouTube removes the old player UI"
+    "message": "Controls from before the 2025 redesign; only while YouTube still supports them."
   },
   "qualityFull": {
     "message": "Full"
@@ -501,9 +504,6 @@
   },
   "qualityMedium": {
     "message": "Medium"
-  },
-  "recentChanges": {
-    "message": "Recent YouTube changes"
   },
   "redirectChannelToVideos": {
     "message": "Open channels on the Videos tab"
@@ -530,7 +530,7 @@
     "message": "Restore order of sidebar items"
   },
   "revertWatchLayout": {
-    "message": "Disable new video page layout"
+    "message": "Disable side-panel video layout"
   },
   "revertWatchLayoutInfo": {
     "message": "Experimental: reload to apply"
@@ -595,9 +595,6 @@
   "transparent": {
     "message": "Transparent"
   },
-  "uiTweaks": {
-    "message": "UI tweaks"
-  },
   "unknownSettings": {
     "message": "This file contains settings this version does not recognise: $KEYS$. Update the extension before importing it.",
     "placeholders": {
@@ -612,11 +609,17 @@
   "useSquareCorners": {
     "message": "Use square corners for thumbnails and videos"
   },
+  "videoFiltering": {
+    "message": "Video filtering"
+  },
   "videoLists": {
-    "message": "Video lists"
+    "message": "Video list layout"
   },
   "videoPages": {
     "message": "Video pages"
+  },
+  "videoPlayer": {
+    "message": "Video player"
   },
   "xsmall": {
     "message": "Extra small"

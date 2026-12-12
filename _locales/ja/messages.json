@@ -3,7 +3,7 @@
     "message": "ビデオメニューにスナップショットを追加"
   },
   "ads": {
-    "message": "広告"
+    "message": "広告とプロモーション"
   },
   "allowBackgroundPlay": {
     "message": "バックグラウンド再生を許可する"
@@ -20,11 +20,11 @@
   "animateHidingInfo": {
     "message": "ホームと登録チャンネルで適用"
   },
-  "annoyances": {
-    "message": "煩わしい項目"
-  },
   "anyPercent": {
     "message": "割合によらず"
+  },
+  "appearance": {
+    "message": "外観"
   },
   "atLeastX": {
     "message": "最低 $AMOUNT$",
@@ -86,14 +86,14 @@
   "debugManualHidingInfo": {
     "message": "非表示にせず、要素をハイライト表示する"
   },
-  "debugOptions": {
-    "message": "デバッグオプション"
-  },
   "default": {
     "message": "デフォルト"
   },
   "desktopOnly": {
     "message": "デスクトップのみ"
+  },
+  "developerOptions": {
+    "message": "開発者"
   },
   "device": {
     "message": "デバイスのテーマ"
@@ -150,7 +150,7 @@
     "message": "有効"
   },
   "enforceTheme": {
-    "message": "テーマを強制"
+    "message": "YouTubeのテーマ"
   },
   "experimentalFeatures": {
     "message": "実験的な機能"
@@ -432,8 +432,8 @@
   "mobileOnly": {
     "message": "モバイルのみ"
   },
-  "newVideoPlayerUI": {
-    "message": "新しい動画プレーヤーUI"
+  "navigationAndFeeds": {
+    "message": "ナビゲーションとフィード"
   },
   "noFileSelected": {
     "message": "ファイルが選択されていません"
@@ -462,6 +462,9 @@
   "pauseChannelTrailers": {
     "message": "チャンネルのトレーラーを自動的に一時停止"
   },
+  "playback": {
+    "message": "再生"
+  },
   "playerControlsBg": {
     "message": "プレーヤーコントロールの背景"
   },
@@ -469,7 +472,7 @@
     "message": "隅のクリックで全画面を切り替える機能を復元"
   },
   "playerHideFullScreenControls": {
-    "message": "新しい全画面コントロールを非表示にする"
+    "message": "全画面表示のアクションバーを非表示"
   },
   "playerHideFullScreenMoreActions": {
     "message": "全画面表示の「その他の操作」メニューを非表示"
@@ -484,10 +487,10 @@
     "message": "全画面の高評価/低評価ボタンを非表示にする"
   },
   "playerRemoveDelhiExperimentFlags": {
-    "message": "新しいプログレスバーとコントロールを無効にする"
+    "message": "従来のプレーヤーコントロールを使用"
   },
   "playerRemoveDelhiExperimentFlagsInfo": {
-    "message": "注：YouTubeが古いプレーヤーUIを削除すると、この機能は動作しなくなります。"
+    "message": "YouTubeが対応している間、2025年の刷新前の操作UIを使用します。"
   },
   "qualityFull": {
     "message": "最高"
@@ -500,9 +503,6 @@
   },
   "qualityMedium": {
     "message": "中"
-  },
-  "recentChanges": {
-    "message": "最近のYouTubeの変更"
   },
   "redirectChannelToVideos": {
     "message": "チャンネルを「動画」タブで開く"
@@ -529,7 +529,7 @@
     "message": "サイドバーの項目の並び順を復元する"
   },
   "revertWatchLayout": {
-    "message": "新しい動画ページのレイアウトを無効にする"
+    "message": "サイドパネル付き動画ページを無効化"
   },
   "revertWatchLayoutInfo": {
     "message": "実験的機能：再読み込みで適用"
@@ -594,9 +594,6 @@
   "transparent": {
     "message": "透明"
   },
-  "uiTweaks": {
-    "message": "UIの微調整"
-  },
   "unknownSettings": {
     "message": "不明な設定: $KEYS$",
     "placeholders": {
@@ -611,11 +608,17 @@
   "useSquareCorners": {
     "message": "サムネイルと動画の角を四角にする"
   },
+  "videoFiltering": {
+    "message": "動画のフィルタリング"
+  },
   "videoLists": {
-    "message": "動画リスト"
+    "message": "動画リストのレイアウト"
   },
   "videoPages": {
     "message": "動画ページ"
+  },
+  "videoPlayer": {
+    "message": "動画プレーヤー"
   },
   "xsmall": {
     "message": "極小"

@@ -140,11 +140,16 @@
                 d="m6.24 8.999 3.614-3.613a.498.498 0 0 0 0-.707.5.5 0 0 0-.707 0L5.999 7.826 2.854 4.68a.5.5 0 0 0-.707.707L5.759 9l.481-.001z"
               />
             </svg>
-            <span id="ads">Ads</span>
+            <span id="ads">Ads &amp; promotions</span>
           </label>
           <div class="options">
             <section class="checkbox option">
               <options-toggle name="blockAds" info></options-toggle>
+              <div class="sub-options desktop blockingAds">
+                <section class="checkbox option">
+                  <options-toggle name="hideExperiencingInterruptions"></options-toggle>
+                </section>
+              </div>
             </section>
             <section class="checkbox option">
               <options-toggle name="hideSponsored"></options-toggle>
@@ -152,171 +157,17 @@
             <section class="checkbox desktop option">
               <options-toggle name="hideMerchEtc"></options-toggle>
             </section>
-          </div>
-        </section>
-
-        <section class="group labelled collapsible desktop">
-          <label data-collapse-id="recentChanges" class="group-label">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="12"
-              height="12"
-              fill="currentColor"
-              class="group-disclosure"
-              aria-hidden="true"
-            >
-              <path
-                d="m6.24 8.999 3.614-3.613a.498.498 0 0 0 0-.707.5.5 0 0 0-.707 0L5.999 7.826 2.854 4.68a.5.5 0 0 0-.707.707L5.759 9l.481-.001z"
-              />
-            </svg>
-            <span id="recentChanges">Recent YouTube changes</span>
-          </label>
-          <div class="options">
-            <section class="checkbox option">
-              <options-toggle name="revertWatchLayout" info></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="hideAskYouTubeSearch"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="restoreSidebarSubscriptionsLink"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="revertSidebarOrder"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="revertGiantRelated"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="hideViewsIcon"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="showViewsOnSeparateLine" info></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="displaySubscriptionsGridAsList"></options-toggle>
-              <options-toggle name="displayHomeGridAsList"></options-toggle>
-              <div class="sub-options displayingGridAsList">
-                <section class="checkbox option">
-                  <options-toggle name="showChannelHeadersInListView"></options-toggle>
-                </section>
-              </div>
-            </section>
-          </div>
-        </section>
-
-        <section class="group labelled collapsible">
-          <label data-collapse-id="new-player" class="group-label">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="12"
-              height="12"
-              fill="currentColor"
-              class="group-disclosure"
-              aria-hidden="true"
-            >
-              <path
-                d="m6.24 8.999 3.614-3.613a.498.498 0 0 0 0-.707.5.5 0 0 0-.707 0L5.999 7.826 2.854 4.68a.5.5 0 0 0-.707.707L5.759 9l.481-.001z"
-              />
-            </svg>
-            <span id="newVideoPlayerUI">New video player UI</span>
-          </label>
-          <div class="options">
-            <section class="checkbox desktop option">
-              <options-toggle name="playerRemoveDelhiExperimentFlags" info></options-toggle>
-            </section>
-            <section class="select desktop option">
-              <options-select name="playerControlsBg">
-                <option value="default" label-key="default">Default</option>
-                <option value="blur" label-key="blur">Blur</option>
-                <option value="transparent" label-key="transparent">Transparent</option>
-              </options-select>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="restoreMiniplayerButton"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="playerFixFullScreenButton"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="playerHideFullScreenControls"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="playerHideFullScreenTitle"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="playerHideFullScreenVoting"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="playerHideFullScreenMoreActions"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="playerHideFullScreenMoreVideos"></options-toggle>
-            </section>
-          </div>
-        </section>
-
-        <section class="group labelled collapsible">
-          <label data-collapse-id="annoyances" class="group-label">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="12"
-              height="12"
-              fill="currentColor"
-              class="group-disclosure"
-              aria-hidden="true"
-            >
-              <path
-                d="m6.24 8.999 3.614-3.613a.498.498 0 0 0 0-.707.5.5 0 0 0-.707 0L5.999 7.826 2.854 4.68a.5.5 0 0 0-.707.707L5.759 9l.481-.001z"
-              />
-            </svg>
-            <span id="annoyances">Annoyances</span>
-          </label>
-          <div class="options">
-            <section class="checkbox option">
-              <options-toggle name="hideAI"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="disableAIGeneratedChapters"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="hideExperiencingInterruptions"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="disableContinueWatching"></options-toggle>
-            </section>
-            <section class="checkbox mobile option">
-              <options-toggle name="allowBackgroundPlay"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="removePink"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="disableVideoPreviews"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="disableNumberKeySeeking"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="disableThemedHover"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="hideCommentGifs"></options-toggle>
-            </section>
             <section class="checkbox option">
               <options-toggle name="hidePremiumUpsells"></options-toggle>
             </section>
             <section class="checkbox mobile option">
               <options-toggle name="hideOpenApp"></options-toggle>
             </section>
-            <section class="checkbox option">
-              <options-toggle name="hideInfoPanels"></options-toggle>
-            </section>
           </div>
         </section>
 
         <section class="group labelled collapsible">
-          <label data-collapse-id="videoLists" class="group-label">
+          <label data-collapse-id="videoFiltering" class="group-label">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="12"
@@ -329,31 +180,11 @@
                 d="m6.24 8.999 3.614-3.613a.498.498 0 0 0 0-.707.5.5 0 0 0-.707 0L5.999 7.826 2.854 4.68a.5.5 0 0 0-.707.707L5.759 9l.481-.001z"
               />
             </svg>
-            <span id="videoLists">Video lists</span>
+            <span id="videoFiltering">Video filtering</span>
           </label>
           <div class="options">
             <section class="checkbox option">
               <options-toggle name="hideSuggestedSections"></options-toggle>
-            </section>
-            <section class="select desktop option">
-              <options-select name="searchThumbnailSize">
-                <option value="large" label-key="large">Large</option>
-                <option value="medium" label-key="medium">Medium</option>
-                <option value="small" label-key="small">Small</option>
-                <option value="xsmall" label-key="xsmall">Extra small</option>
-              </options-select>
-            </section>
-            <section class="select desktop option">
-              <options-select name="minimumGridItemsPerRow" label-key="gridItemsPerRow">
-                <option value="auto" label-key="auto">Auto</option>
-                <option value="+1">Auto +1</option>
-                <option value="+2">Auto +2</option>
-                <option value="+3">Auto +3</option>
-                <option value="3">At least 3</option>
-                <option value="4">At least 4</option>
-                <option value="5">At least 5</option>
-                <option value="6">At least 6</option>
-              </options-select>
             </section>
             <section class="checkbox option">
               <options-toggle name="hideMixes"></options-toggle>
@@ -423,156 +254,75 @@
                 <div id="hiddenChannels" class="sub-options"></div>
               </details>
             </section>
+          </div>
+        </section>
+
+        <section class="group labelled collapsible">
+          <label data-collapse-id="videoLists" class="group-label">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              fill="currentColor"
+              class="group-disclosure"
+              aria-hidden="true"
+            >
+              <path
+                d="m6.24 8.999 3.614-3.613a.498.498 0 0 0 0-.707.5.5 0 0 0-.707 0L5.999 7.826 2.854 4.68a.5.5 0 0 0-.707.707L5.759 9l.481-.001z"
+              />
+            </svg>
+            <span id="videoLists">Video list layout</span>
+          </label>
+          <div class="options">
+            <section class="desktop checkbox option">
+              <options-toggle name="displaySubscriptionsGridAsList"></options-toggle>
+              <options-toggle name="displayHomeGridAsList"></options-toggle>
+              <div class="sub-options displayingGridAsList">
+                <section class="checkbox option">
+                  <options-toggle name="showChannelHeadersInListView"></options-toggle>
+                </section>
+              </div>
+            </section>
             <section class="checkbox mobile option">
               <options-toggle name="mobileGridView"></options-toggle>
             </section>
-            <section class="checkbox option">
-              <options-toggle name="disableHomeFeed" info></options-toggle>
+            <section class="select desktop option">
+              <options-select name="minimumGridItemsPerRow" label-key="gridItemsPerRow">
+                <option value="auto" label-key="auto">Auto</option>
+                <option value="+1">Auto +1</option>
+                <option value="+2">Auto +2</option>
+                <option value="+3">Auto +3</option>
+                <option value="3">At least 3</option>
+                <option value="4">At least 4</option>
+                <option value="5">At least 5</option>
+                <option value="6">At least 6</option>
+              </options-select>
             </section>
-          </div>
-        </section>
-
-        <section class="group labelled collapsible">
-          <label data-collapse-id="videoPages" class="group-label">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="12"
-              height="12"
-              fill="currentColor"
-              class="group-disclosure"
-              aria-hidden="true"
-            >
-              <path
-                d="m6.24 8.999 3.614-3.613a.498.498 0 0 0 0-.707.5.5 0 0 0-.707 0L5.999 7.826 2.854 4.68a.5.5 0 0 0-.707.707L5.759 9l.481-.001z"
-              />
-            </svg>
-            <span id="videoPages">Video pages</span>
-          </label>
-          <div class="options">
-            <section class="checkbox option">
-              <options-toggle name="disableAutoplay"></options-toggle>
+            <section class="select desktop option">
+              <options-select name="searchThumbnailSize">
+                <option value="large" label-key="large">Large</option>
+                <option value="medium" label-key="medium">Medium</option>
+                <option value="small" label-key="small">Small</option>
+                <option value="xsmall" label-key="xsmall">Extra small</option>
+              </options-select>
             </section>
             <section class="checkbox option">
-              <options-toggle name="disableStableVolume" info></options-toggle>
+              <options-toggle name="showFullVideoTitles"></options-toggle>
             </section>
             <section class="checkbox option">
-              <options-toggle name="disableAmbientMode"></options-toggle>
+              <options-toggle name="hideThumbnailBadges"></options-toggle>
             </section>
             <section class="checkbox desktop option">
-              <options-toggle name="alwaysUseTheaterMode"></options-toggle>
+              <options-toggle name="hideViewsIcon"></options-toggle>
             </section>
             <section class="checkbox desktop option">
-              <options-toggle name="fullSizeTheaterMode"></options-toggle>
-              <div class="sub-options fullSizeTheaterMode">
-                <section class="checkbox option">
-                  <options-toggle name="fullSizeTheaterModeHideHeader"></options-toggle>
-                </section>
-              </div>
+              <options-toggle name="showViewsOnSeparateLine" info></options-toggle>
             </section>
             <section class="checkbox desktop option">
-              <options-toggle name="alwaysUseOriginalAudio"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="hideRelated"></options-toggle>
-              <div class="sub-options desktop">
-                <section class="checkbox option">
-                  <options-toggle name="hideRelatedBelow"></options-toggle>
-                </section>
-              </div>
+              <options-toggle name="disableVideoPreviews"></options-toggle>
             </section>
             <section class="checkbox desktop option">
-              <options-toggle name="hideSidebarWhenEmpty"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="hideEndCards"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="hideEndVideos"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="hideChannelWatermark"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="hideJumpAheadButton"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="hideNextButton" info></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="hideShareThanksClip"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="hideAskButton"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="hideMetadata"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="hideComments"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="hideChat"></options-toggle>
-              <div class="sub-options">
-                <section class="checkbox option">
-                  <options-toggle name="hideChatFullScreen"></options-toggle>
-                </section>
-              </div>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="addTakeSnapshot"></options-toggle>
-              <div class="sub-options snapshot">
-                <section class="select option">
-                  <options-select name="snapshotFormat">
-                    <option value="jpeg">JPEG</option>
-                    <option value="png">PNG</option>
-                  </options-select>
-                </section>
-                <section class="select jpegSnapshot option">
-                  <options-select name="snapshotQuality">
-                    <option id="qualityFull" value="1.0" label-key="qualityFull">Full</option>
-                    <option id="qualityHigh" value="0.92" label-key="qualityHigh">High</option>
-                    <option id="qualityMedium" value="0.75" label-key="qualityMedium">
-                      Medium
-                    </option>
-                    <option id="qualityLow" value="0.5" label-key="qualityLow">Low</option>
-                  </options-select>
-                </section>
-              </div>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="downloadTranscript"></options-toggle>
-            </section>
-          </div>
-        </section>
-
-        <section class="group labelled collapsible">
-          <label data-collapse-id="channelPages" class="group-label">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="12"
-              height="12"
-              fill="currentColor"
-              class="group-disclosure"
-              aria-hidden="true"
-            >
-              <path
-                d="m6.24 8.999 3.614-3.613a.498.498 0 0 0 0-.707.5.5 0 0 0-.707 0L5.999 7.826 2.854 4.68a.5.5 0 0 0-.707.707L5.759 9l.481-.001z"
-              />
-            </svg>
-            <span id="channelPages">Channel pages</span>
-          </label>
-          <div class="options">
-            <section class="checkbox desktop option">
-              <options-toggle name="redirectChannelToVideos"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="fullWidthChannelPage"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="hideChannelBanner"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="pauseChannelTrailers"></options-toggle>
+              <options-toggle name="fixGhostCards"></options-toggle>
             </section>
           </div>
         </section>
@@ -633,7 +383,7 @@
         </section>
 
         <section class="group labelled collapsible">
-          <label data-collapse-id="uiTweaks" class="group-label">
+          <label data-collapse-id="playback" class="group-label">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="12"
@@ -646,31 +396,231 @@
                 d="m6.24 8.999 3.614-3.613a.498.498 0 0 0 0-.707.5.5 0 0 0-.707 0L5.999 7.826 2.854 4.68a.5.5 0 0 0-.707.707L5.759 9l.481-.001z"
               />
             </svg>
-            <span id="uiTweaks">UI tweaks</span>
+            <span id="playback">Playback</span>
           </label>
           <div class="options">
+            <section class="checkbox option">
+              <options-toggle name="disableAutoplay"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="disableStableVolume" info></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="alwaysUseOriginalAudio"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="disableAIGeneratedChapters"></options-toggle>
+            </section>
+            <section class="checkbox mobile option">
+              <options-toggle name="allowBackgroundPlay"></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="disableNumberKeySeeking"></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="disableContinueWatching"></options-toggle>
+            </section>
+          </div>
+        </section>
+
+        <section class="group labelled collapsible">
+          <label data-collapse-id="videoPlayer" class="group-label">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              fill="currentColor"
+              class="group-disclosure"
+              aria-hidden="true"
+            >
+              <path
+                d="m6.24 8.999 3.614-3.613a.498.498 0 0 0 0-.707.5.5 0 0 0-.707 0L5.999 7.826 2.854 4.68a.5.5 0 0 0-.707.707L5.759 9l.481-.001z"
+              />
+            </svg>
+            <span id="videoPlayer">Video player</span>
+          </label>
+          <div class="options">
+            <section class="checkbox desktop option">
+              <options-toggle name="playerRemoveDelhiExperimentFlags" info></options-toggle>
+            </section>
             <section class="select desktop option">
-              <options-select name="enforceTheme">
-                <option value="default" label-key="default">Don&apos;t enforce</option>
-                <option value="device" label-key="device">Device theme</option>
-                <option value="dark" label-key="dark">Dark</option>
-                <option value="light" label-key="light">Light</option>
+              <options-select name="playerControlsBg">
+                <option value="default" label-key="default">Default</option>
+                <option value="blur" label-key="blur">Blur</option>
+                <option value="transparent" label-key="transparent">Transparent</option>
               </options-select>
             </section>
             <section class="checkbox option">
-              <options-toggle name="showFullVideoTitles"></options-toggle>
+              <options-toggle name="disableAmbientMode"></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="restoreMiniplayerButton"></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="playerFixFullScreenButton"></options-toggle>
             </section>
             <section class="checkbox option">
-              <options-toggle name="useSquareCorners"></options-toggle>
+              <options-toggle name="hideNextButton" info></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="hideJumpAheadButton"></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="hideEndCards"></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="hideEndVideos"></options-toggle>
             </section>
             <section class="checkbox option">
-              <options-toggle name="hideThumbnailBadges"></options-toggle>
+              <options-toggle name="hideChannelWatermark"></options-toggle>
             </section>
             <section class="checkbox option">
-              <options-toggle name="hideHomeCategories"></options-toggle>
+              <options-toggle name="playerHideFullScreenControls"></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="playerHideFullScreenTitle"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="playerHideFullScreenVoting"></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="playerHideFullScreenMoreActions"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="playerHideFullScreenMoreVideos"></options-toggle>
+            </section>
+          </div>
+        </section>
+
+        <section class="group labelled collapsible">
+          <label data-collapse-id="videoPages" class="group-label">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              fill="currentColor"
+              class="group-disclosure"
+              aria-hidden="true"
+            >
+              <path
+                d="m6.24 8.999 3.614-3.613a.498.498 0 0 0 0-.707.5.5 0 0 0-.707 0L5.999 7.826 2.854 4.68a.5.5 0 0 0-.707.707L5.759 9l.481-.001z"
+              />
+            </svg>
+            <span id="videoPages">Video pages</span>
+          </label>
+          <div class="options">
+            <section class="desktop checkbox option">
+              <options-toggle name="revertWatchLayout" info></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="alwaysUseTheaterMode"></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="fullSizeTheaterMode"></options-toggle>
+              <div class="sub-options fullSizeTheaterMode">
+                <section class="checkbox option">
+                  <options-toggle name="fullSizeTheaterModeHideHeader"></options-toggle>
+                </section>
+              </div>
+            </section>
+            <section class="desktop checkbox option">
+              <options-toggle name="revertGiantRelated"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="hideRelated"></options-toggle>
+              <div class="sub-options desktop">
+                <section class="checkbox option">
+                  <options-toggle name="hideRelatedBelow"></options-toggle>
+                </section>
+              </div>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="hideSidebarWhenEmpty"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="hideAI"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="hideAskButton"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="hideInfoPanels"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="hideMetadata"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="hideShareThanksClip"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="hideComments"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="hideCommentGifs"></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="hideChat"></options-toggle>
+              <div class="sub-options">
+                <section class="checkbox option">
+                  <options-toggle name="hideChatFullScreen"></options-toggle>
+                </section>
+              </div>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="addTakeSnapshot"></options-toggle>
+              <div class="sub-options snapshot">
+                <section class="select option">
+                  <options-select name="snapshotFormat">
+                    <option value="jpeg">JPEG</option>
+                    <option value="png">PNG</option>
+                  </options-select>
+                </section>
+                <section class="select jpegSnapshot option">
+                  <options-select name="snapshotQuality">
+                    <option id="qualityFull" value="1.0" label-key="qualityFull">Full</option>
+                    <option id="qualityHigh" value="0.92" label-key="qualityHigh">High</option>
+                    <option id="qualityMedium" value="0.75" label-key="qualityMedium">
+                      Medium
+                    </option>
+                    <option id="qualityLow" value="0.5" label-key="qualityLow">Low</option>
+                  </options-select>
+                </section>
+              </div>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="downloadTranscript"></options-toggle>
+            </section>
+          </div>
+        </section>
+
+        <section class="group labelled collapsible">
+          <label data-collapse-id="navigationAndFeeds" class="group-label">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              fill="currentColor"
+              class="group-disclosure"
+              aria-hidden="true"
+            >
+              <path
+                d="m6.24 8.999 3.614-3.613a.498.498 0 0 0 0-.707.5.5 0 0 0-.707 0L5.999 7.826 2.854 4.68a.5.5 0 0 0-.707.707L5.759 9l.481-.001z"
+              />
+            </svg>
+            <span id="navigationAndFeeds">Navigation &amp; feeds</span>
+          </label>
+          <div class="options">
+            <section class="checkbox option">
+              <options-toggle name="disableHomeFeed" info></options-toggle>
             </section>
             <section class="checkbox desktop option">
               <options-toggle name="redirectLogoToSubscriptions"></options-toggle>
+            </section>
+            <section class="desktop checkbox option">
+              <options-toggle name="restoreSidebarSubscriptionsLink"></options-toggle>
+            </section>
+            <section class="desktop checkbox option">
+              <options-toggle name="revertSidebarOrder"></options-toggle>
             </section>
             <section class="checkbox desktop option">
               <options-toggle name="tidyGuideSidebar"></options-toggle>
@@ -679,6 +629,9 @@
                   <options-toggle name="hideSidebarSubscriptions"></options-toggle>
                 </section>
               </div>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="hideHomeCategories"></options-toggle>
             </section>
             <section class="checkbox mobile option">
               <options-toggle name="hideExploreButton"></options-toggle>
@@ -692,14 +645,83 @@
             <section class="checkbox option">
               <options-toggle name="hideVoiceSearch"></options-toggle>
             </section>
+            <section class="desktop checkbox option">
+              <options-toggle name="hideAskYouTubeSearch"></options-toggle>
+            </section>
             <section class="checkbox desktop option">
               <options-toggle name="hideCreateButton"></options-toggle>
             </section>
             <section class="checkbox desktop option">
               <options-toggle name="hideNotifications"></options-toggle>
             </section>
+          </div>
+        </section>
+
+        <section class="group labelled collapsible">
+          <label data-collapse-id="appearance" class="group-label">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              fill="currentColor"
+              class="group-disclosure"
+              aria-hidden="true"
+            >
+              <path
+                d="m6.24 8.999 3.614-3.613a.498.498 0 0 0 0-.707.5.5 0 0 0-.707 0L5.999 7.826 2.854 4.68a.5.5 0 0 0-.707.707L5.759 9l.481-.001z"
+              />
+            </svg>
+            <span id="appearance">Appearance</span>
+          </label>
+          <div class="options">
+            <section class="select desktop option">
+              <options-select name="enforceTheme">
+                <option value="default" label-key="default">Don&apos;t enforce</option>
+                <option value="device" label-key="device">Device theme</option>
+                <option value="dark" label-key="dark">Dark</option>
+                <option value="light" label-key="light">Light</option>
+              </options-select>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="useSquareCorners"></options-toggle>
+            </section>
             <section class="checkbox desktop option">
-              <options-toggle name="fixGhostCards"></options-toggle>
+              <options-toggle name="disableThemedHover"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="removePink"></options-toggle>
+            </section>
+          </div>
+        </section>
+
+        <section class="group labelled collapsible">
+          <label data-collapse-id="channelPages" class="group-label">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              fill="currentColor"
+              class="group-disclosure"
+              aria-hidden="true"
+            >
+              <path
+                d="m6.24 8.999 3.614-3.613a.498.498 0 0 0 0-.707.5.5 0 0 0-.707 0L5.999 7.826 2.854 4.68a.5.5 0 0 0-.707.707L5.759 9l.481-.001z"
+              />
+            </svg>
+            <span id="channelPages">Channel pages</span>
+          </label>
+          <div class="options">
+            <section class="checkbox desktop option">
+              <options-toggle name="redirectChannelToVideos"></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="fullWidthChannelPage"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="hideChannelBanner"></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="pauseChannelTrailers"></options-toggle>
             </section>
           </div>
         </section>
@@ -783,8 +805,13 @@
           </div>
         </section>
 
-        <section class="group labelled debug">
-          <label id="debugOptions" class="group-label">Debug options</label>
+        <section class="group labelled collapsible">
+          <label class="group-label" data-collapse-id="developer">
+            <svg class="group-disclosure" xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" aria-hidden="true">
+              <path d="m6.24 8.999 3.614-3.613a.498.498 0 0 0 0-.707.5.5 0 0 0-.707 0L5.999 7.826 2.854 4.68a.5.5 0 0 0-.707.707L5.759 9l.481-.001z"/>
+            </svg>
+            <span id="developerOptions">Developer</span>
+          </label>
           <div class="options">
             <section class="checkbox option">
               <options-toggle name="debug" info></options-toggle>
@@ -804,7 +831,7 @@
           </div>
         </section>
       </div>
-      <div id="version">v1.39.0<span id="debugCountdown"></span></div>
+      <div id="version">v1.39.0</div>
     </form>
     <script src="options.js" type="module"></script>
     <div class="firefoxSizer">
