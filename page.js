@@ -1685,7 +1685,17 @@ const configureCss = (() => {
 
     if (settings.hideChannelBanner) {
       if (desktop) {
-        hideCssSelectors.push('ytd-browse[page-subtype="channels"] #page-header-banner')
+        hideCssSelectors.push(
+          'ytd-browse[page-subtype="channels"] #page-header-banner',
+          // "cinematic" header gradient
+          'ytd-browse[page-subtype="channels"] .ytPageHeaderViewModelBackground .ytLightContainerShapePositioningContainer',
+        )
+        // Restore tab bar underline hidden by the "cinematic" layout
+        cssRules.push(`
+          ytd-browse[page-subtype="channels"] ytd-tabbed-page-header[has-seamless-cinematic-container] #tabs-divider {
+            display: block !important;
+          }
+        `)
       }
       if (mobile) {
         hideCssSelectors.push('html[cpfyt-page="channel"] .ytPageHeaderViewModelBannerContainer')
