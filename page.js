@@ -1654,14 +1654,17 @@ const configureCss = (() => {
       cssRules.push(`
         /* Ask YouTube button */
         yt-searchbox [client-ve-type="307188"],
-        /* Ask YouTube suggestions (no Ask YouTube button on the Search page) */
-        yt-searchbox:has([client-ve-type="307188"], .ytSearchboxComponentSuggestionsHeader):has(textarea[name="search_query"]:placeholder-shown) .ytSearchboxComponentSuggestionsContainer,
-        /* Search results chip */
+        /* Ask YouTube header and suggestions on focus */
+        yt-searchbox .ytSearchboxComponentAiSuggestionsContainer,
+        yt-searchbox .ytSearchboxComponentSuggestionsContainer div:has(> .ytSearchboxComponentSuggestionsHeader),
+        /* Suggestions container */
+        yt-searchbox:has([client-ve-type="307188"], .ytSearchboxComponentSuggestionsHeader, .ytSearchboxComponentAiSuggestionsContainer):has(textarea[name="search_query"]:placeholder-shown) .ytSearchboxComponentSuggestionsContainer,
+        /* Ask YouTube Search results chip */
         yt-chip-cloud-chip-renderer[chip-style="STYLE_AI_MODE_CHIP"] {
           display: none !important;
         }
-        /* Round the bottom of the container when there are no suggestions below it */
-        yt-searchbox.ytSearchboxComponentHostUnified:has([client-ve-type="307188"], .ytSearchboxComponentSuggestionsHeader):has(textarea[name="search_query"]:placeholder-shown) .ytSearchboxComponentInputWrapperIsFocused {
+        /* Round the bottom of the input when suggestions are being hidden */
+        yt-searchbox.ytSearchboxComponentHostUnified:has([client-ve-type="307188"], .ytSearchboxComponentSuggestionsHeader, .ytSearchboxComponentAiSuggestionsContainer):has(textarea[name="search_query"]:placeholder-shown) .ytSearchboxComponentInputWrapperIsFocused {
           border-radius: 28px;
         }
       `)
