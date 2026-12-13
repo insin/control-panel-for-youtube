@@ -103,6 +103,8 @@
 		E4775F13F4AD72E2EBA383AB /* feature-search-controller.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 312AE78381EC0EA2E7C6D5EC /* feature-search-controller.js */; };
 		1AC0C4FDA66F352B2AFBD932 /* settings-transfer-controller.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 65985A79F27C0DA1DC6CB8DB /* settings-transfer-controller.js */; };
 		A8CB63396D7F2B9CA73BD983 /* settings-transfer.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = 95CA8868720F7A9BB3F81594 /* settings-transfer.js */; };
+		27E3E30BBA42410A864743D3 /* options-theme.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = C4E1FA3E01B345EB8EDA1FB7 /* options-theme.js */; };
+		6B15618FB7174CFDB139035C /* options-theme.js in Copy Shared Runtime */ = {isa = PBXBuildFile; fileRef = C4E1FA3E01B345EB8EDA1FB7 /* options-theme.js */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -196,6 +198,7 @@
 			dstPath = shared;
 			dstSubfolderSpec = 7;
 			files = (
+				27E3E30BBA42410A864743D3 /* options-theme.js in Copy Shared Runtime */,
 				7C1C9A3D247B88F2809BF617 /* background.js in Copy Shared Runtime */,
 				47E19952D07B69207C4A3C84 /* settings.js in Copy Shared Runtime */,
 				C09C6F13063C310D36B206FB /* settings-background.js in Copy Shared Runtime */,
@@ -218,6 +221,7 @@
 			dstPath = shared;
 			dstSubfolderSpec = 7;
 			files = (
+				6B15618FB7174CFDB139035C /* options-theme.js in Copy Shared Runtime */,
 				469F0CD78478338EE9EEC739 /* background.js in Copy Shared Runtime */,
 				C7451DBFBB3C1C376F677A95 /* settings.js in Copy Shared Runtime */,
 				E19313E7B761DAB3A5E5B848 /* settings-background.js in Copy Shared Runtime */,
@@ -296,6 +300,7 @@
 		312AE78381EC0EA2E7C6D5EC /* feature-search-controller.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "feature-search-controller.js"; sourceTree = "<group>"; };
 		65985A79F27C0DA1DC6CB8DB /* settings-transfer-controller.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "settings-transfer-controller.js"; sourceTree = "<group>"; };
 		95CA8868720F7A9BB3F81594 /* settings-transfer.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "settings-transfer.js"; sourceTree = "<group>"; };
+		C4E1FA3E01B345EB8EDA1FB7 /* options-theme.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "options-theme.js"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -468,6 +473,7 @@
 				29ACA30B91370091B9A945AB /* version.js */,
 				C763EC1938D10CF778183772 /* options-base.css */,
 				FAF5BCA22B819ECB26E7E6EC /* options-components.js */,
+				C4E1FA3E01B345EB8EDA1FB7 /* options-theme.js */,
 				312AE78381EC0EA2E7C6D5EC /* feature-search-controller.js */,
 				65985A79F27C0DA1DC6CB8DB /* settings-transfer-controller.js */,
 				95CA8868720F7A9BB3F81594 /* settings-transfer.js */,
