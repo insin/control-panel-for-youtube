@@ -88,7 +88,7 @@ export type StoredConfig = {
   /** The last app layout which was active when the page script ran */
   lastLayout?: Version
   /** Options appearance override - automatic follows the detected browser */
-  optionsStyle?: 'automatic' | 'firefox' | 'chrome' | 'edge' | 'mac' | 'ios' | 'legacy'
+  optionsStyle?: 'automatic' | import('./shared/options-theme').OptionsStyle
   /** Next release threshold whose storage migration must complete */
   pendingStorageMigration?: string
   /** We only store settings the user has actually interacted with */

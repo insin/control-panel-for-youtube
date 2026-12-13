@@ -1,4 +1,5 @@
 import { createFeatureSearchController } from './shared/feature-search-controller.js'
+import { detectBrowser, resolveOptionsStyle } from './shared/options-theme.js'
 import { get, set, setSettings } from './shared/settings.js'
 import { createSettingsTransferController } from './shared/settings-transfer-controller.js'
 
@@ -10,27 +11,16 @@ import './shared/options-components.js'
 const $body = document.body
 
 //#region Theme hooks
-/** @type {'chrome' | 'edge' | 'firefox' | 'ios' | 'mac'} */
-const browser = (() => {
-  const ua = navigator.userAgent.toLowerCase()
-  if (ua.includes('firefox')) return 'firefox'
-  else if (ua.includes('edg/')) return 'edge'
-  else if (ua.includes('safari') && !ua.includes('chrome'))
-    return ua.includes('iphone') || ua.includes('ipad') ? 'ios' : 'mac'
-  return 'chrome'
-})()
-/** @type {typeof browser | 'legacy'} */
+const browser = detectBrowser()
+/** @type {import('./shared/options-theme').OptionsStyle} */
 let theme = browser
-document.body.classList.add(`browser-${browser}`, theme)
+$body.classList.add(`browser-${browser}`, theme)
 
 function updateOptionsStyle() {
-  const selected = optionsConfig.optionsStyle
-  const next = ['chrome', 'edge', 'firefox', 'ios', 'mac', 'legacy'].includes(selected)
-    ? selected
-    : browser
+  const next = resolveOptionsStyle(optionsConfig.optionsStyle, browser)
   if (next == theme) return
   $body.classList.remove(theme)
-  theme = /** @type {typeof theme} */ (next)
+  theme = next
   $body.classList.add(theme)
 }
 //#endregion
