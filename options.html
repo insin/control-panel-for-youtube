@@ -195,11 +195,11 @@
             <section class="checkbox option">
               <options-toggle name="hideMoviesAndTV"></options-toggle>
             </section>
-            <section class="checkbox option">
-              <options-toggle name="hideUpcoming"></options-toggle>
+            <section class="checkbox mobile option">
+              <options-toggle name="hideHomePosts"></options-toggle>
             </section>
             <section class="checkbox option">
-              <options-toggle name="hideMembersOnly"></options-toggle>
+              <options-toggle name="hideUpcoming"></options-toggle>
             </section>
             <section class="checkbox option">
               <options-toggle name="hideLive"></options-toggle>
@@ -207,8 +207,8 @@
             <section class="checkbox option">
               <options-toggle name="hideStreamed"></options-toggle>
             </section>
-            <section class="checkbox mobile option">
-              <options-toggle name="hideHomePosts"></options-toggle>
+            <section class="checkbox option">
+              <options-toggle name="hideMembersOnly"></options-toggle>
             </section>
             <section class="checkbox option">
               <options-toggle name="hideCollaborations"></options-toggle>
@@ -275,8 +275,8 @@
           </label>
           <div class="options">
             <section class="desktop checkbox option">
-              <options-toggle name="displaySubscriptionsGridAsList"></options-toggle>
               <options-toggle name="displayHomeGridAsList"></options-toggle>
+              <options-toggle name="displaySubscriptionsGridAsList"></options-toggle>
               <div class="sub-options displayingGridAsList">
                 <section class="checkbox option">
                   <options-toggle name="showChannelHeadersInListView"></options-toggle>
@@ -309,14 +309,14 @@
             <section class="checkbox option">
               <options-toggle name="showFullVideoTitles"></options-toggle>
             </section>
-            <section class="checkbox option">
-              <options-toggle name="hideThumbnailBadges"></options-toggle>
+            <section class="checkbox desktop option">
+              <options-toggle name="showViewsOnSeparateLine" info></options-toggle>
             </section>
             <section class="checkbox desktop option">
               <options-toggle name="hideViewsIcon"></options-toggle>
             </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="showViewsOnSeparateLine" info></options-toggle>
+            <section class="checkbox option">
+              <options-toggle name="hideThumbnailBadges"></options-toggle>
             </section>
             <section class="checkbox desktop option">
               <options-toggle name="disableVideoPreviews"></options-toggle>
@@ -402,23 +402,23 @@
             <section class="checkbox option">
               <options-toggle name="disableAutoplay"></options-toggle>
             </section>
-            <section class="checkbox option">
-              <options-toggle name="disableStableVolume" info></options-toggle>
+            <section class="checkbox mobile option">
+              <options-toggle name="allowBackgroundPlay"></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="disableContinueWatching"></options-toggle>
             </section>
             <section class="checkbox desktop option">
               <options-toggle name="alwaysUseOriginalAudio"></options-toggle>
             </section>
             <section class="checkbox option">
-              <options-toggle name="disableAIGeneratedChapters"></options-toggle>
+              <options-toggle name="disableStableVolume" info></options-toggle>
             </section>
-            <section class="checkbox mobile option">
-              <options-toggle name="allowBackgroundPlay"></options-toggle>
+            <section class="checkbox option">
+              <options-toggle name="disableAIGeneratedChapters"></options-toggle>
             </section>
             <section class="checkbox desktop option">
               <options-toggle name="disableNumberKeySeeking"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="disableContinueWatching"></options-toggle>
             </section>
           </div>
         </section>
@@ -453,6 +453,12 @@
             <section class="checkbox option">
               <options-toggle name="disableAmbientMode"></options-toggle>
             </section>
+            <section class="checkbox option">
+              <options-toggle name="hideNextButton" info></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="hideJumpAheadButton"></options-toggle>
+            </section>
             <section class="checkbox desktop option">
               <options-toggle name="restoreMiniplayerButton"></options-toggle>
             </section>
@@ -460,10 +466,7 @@
               <options-toggle name="playerFixFullScreenButton"></options-toggle>
             </section>
             <section class="checkbox option">
-              <options-toggle name="hideNextButton" info></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="hideJumpAheadButton"></options-toggle>
+              <options-toggle name="hideChannelWatermark"></options-toggle>
             </section>
             <section class="checkbox desktop option">
               <options-toggle name="hideEndCards"></options-toggle>
@@ -472,19 +475,16 @@
               <options-toggle name="hideEndVideos"></options-toggle>
             </section>
             <section class="checkbox option">
-              <options-toggle name="hideChannelWatermark"></options-toggle>
-            </section>
-            <section class="checkbox option">
               <options-toggle name="playerHideFullScreenControls"></options-toggle>
-            </section>
-            <section class="checkbox desktop option">
-              <options-toggle name="playerHideFullScreenTitle"></options-toggle>
             </section>
             <section class="checkbox option">
               <options-toggle name="playerHideFullScreenVoting"></options-toggle>
             </section>
             <section class="checkbox desktop option">
               <options-toggle name="playerHideFullScreenMoreActions"></options-toggle>
+            </section>
+            <section class="checkbox desktop option">
+              <options-toggle name="playerHideFullScreenTitle"></options-toggle>
             </section>
             <section class="checkbox option">
               <options-toggle name="playerHideFullScreenMoreVideos"></options-toggle>
@@ -523,9 +523,6 @@
                 </section>
               </div>
             </section>
-            <section class="desktop checkbox option">
-              <options-toggle name="revertGiantRelated"></options-toggle>
-            </section>
             <section class="checkbox option">
               <options-toggle name="hideRelated"></options-toggle>
               <div class="sub-options desktop">
@@ -534,20 +531,23 @@
                 </section>
               </div>
             </section>
+            <section class="desktop checkbox option">
+              <options-toggle name="revertGiantRelated"></options-toggle>
+            </section>
             <section class="checkbox desktop option">
               <options-toggle name="hideSidebarWhenEmpty"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="hideMetadata"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="hideInfoPanels"></options-toggle>
             </section>
             <section class="checkbox option">
               <options-toggle name="hideAI"></options-toggle>
             </section>
             <section class="checkbox option">
               <options-toggle name="hideAskButton"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="hideInfoPanels"></options-toggle>
-            </section>
-            <section class="checkbox option">
-              <options-toggle name="hideMetadata"></options-toggle>
             </section>
             <section class="checkbox option">
               <options-toggle name="hideShareThanksClip"></options-toggle>
@@ -616,12 +616,6 @@
             <section class="checkbox desktop option">
               <options-toggle name="redirectLogoToSubscriptions"></options-toggle>
             </section>
-            <section class="desktop checkbox option">
-              <options-toggle name="restoreSidebarSubscriptionsLink"></options-toggle>
-            </section>
-            <section class="desktop checkbox option">
-              <options-toggle name="revertSidebarOrder"></options-toggle>
-            </section>
             <section class="checkbox desktop option">
               <options-toggle name="tidyGuideSidebar"></options-toggle>
               <div class="sub-options tidyingGuideSidebar">
@@ -629,6 +623,12 @@
                   <options-toggle name="hideSidebarSubscriptions"></options-toggle>
                 </section>
               </div>
+            </section>
+            <section class="desktop checkbox option">
+              <options-toggle name="restoreSidebarSubscriptionsLink"></options-toggle>
+            </section>
+            <section class="desktop checkbox option">
+              <options-toggle name="revertSidebarOrder"></options-toggle>
             </section>
             <section class="checkbox option">
               <options-toggle name="hideHomeCategories"></options-toggle>
@@ -642,11 +642,11 @@
             <section class="checkbox desktop option">
               <options-toggle name="hideSubscriptionsLatestBar"></options-toggle>
             </section>
-            <section class="checkbox option">
-              <options-toggle name="hideVoiceSearch"></options-toggle>
-            </section>
             <section class="desktop checkbox option">
               <options-toggle name="hideAskYouTubeSearch"></options-toggle>
+            </section>
+            <section class="checkbox option">
+              <options-toggle name="hideVoiceSearch"></options-toggle>
             </section>
             <section class="checkbox desktop option">
               <options-toggle name="hideCreateButton"></options-toggle>
