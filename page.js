@@ -1575,7 +1575,7 @@ const configureCss = (() => {
 
     if (settings.disableAmbientMode) {
       if (desktop) {
-        hideCssSelectors.push('#cinematics, #cinematic-container.ytd-reel-video-renderer')
+        hideCssSelectors.push('#cinematics, ytd-shorts #cinematic-container, #cinematic-container.ytd-reel-video-renderer, #cinematic-shorts-container')
       }
       if (mobile) {
         hideCssSelectors.push('.below-the-player-cinematic-container')
