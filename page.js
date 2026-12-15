@@ -6410,33 +6410,98 @@ async function tweakShortsPage() {
     alwaysUseOriginalAudio('#shorts-player')
   }
 
-  if (settings.stopShortsLooping) {
-    let $player = await getElement(desktop ? '#shorts-player' : '#movie_player', {
-      name: 'shorts player',
-      stopIf: currentUrlChanges(),
-    })
-    if (!$player) return
+  if (!settings.stopShortsLooping) return
+  let stopIf = currentUrlChanges()
+  let $player = await getElement(desktop ? '#shorts-player' : '#movie_player', {
+    name: 'shorts player',
+    stopIf,
+  })
+  if (!$player || stopIf() || !enabled || !settings.stopShortsLooping) return
+  pageObservers.get('Shorts playback controller')?.disconnect()
+  pageObservers.set('Shorts playback controller', createShortsPlaybackController($player))
+}
 
-    setTimeout(() => {
-      log('stopShortsLooping: turning looping off')
-      // @ts-expect-error
-      $player.setLoopVideo?.(false)
-    }, 500)
-    function onStateChange(playerState) {
-      if (playerState == 1) {
-        setTimeout(() => {
-          log('stopShortsLooping: turning looping off')
-          // @ts-expect-error
-          $player.setLoopVideo?.(false)
-        }, 500)
+/** @param {HTMLElement} $player */
+function createShortsPlaybackController($player) {
+  let active = true
+  /** @type {HTMLVideoElement | null} */
+  let $video = null
+  /** @type {TextTrack | null} */
+  let track = null
+  /** @type {VTTCue | null} */
+  let cue = null
+  let pausedAtEnd = false
+  function removeCue() {
+    if (cue) track?.removeCue(cue)
+    if (track) track.mode = 'disabled'
+    track = cue = null
+  }
+  function checkPlayback() {
+    if (!active) return
+    if (!enabled || !settings.stopShortsLooping || !isShortsPage()) {
+      removeCue()
+      return
+    }
+    let $currentVideo = $player.querySelector('video')
+    if ($currentVideo !== $video) {
+      for (let type of mediaEvents) $video?.removeEventListener(type, onMediaEvent)
+      removeCue()
+      $video = $currentVideo
+      pausedAtEnd = false
+      for (let type of mediaEvents) $video?.addEventListener(type, onMediaEvent)
+    }
+    if (!$video) return
+    if (pausedAtEnd && !$video.paused) {
+      pausedAtEnd = false
+      if ($video.currentTime >= $video.duration - Math.max(0.25, 0.1 * $video.playbackRate)) {
+        $video.currentTime = 0
       }
     }
-    $player.addEventListener('onStateChange', onStateChange)
-    pageObservers.set('#shorts-player onStateChange', {
-      disconnect() {
-        $player.removeEventListener?.('onStateChange', onStateChange)
+    if (!Number.isFinite($video.duration) || $video.duration <= 0 || !($video.playbackRate > 0)) {
+      removeCue()
+      return
+    }
+    if (!track) {
+      track = Array.from($video.textTracks).find(track => track.label == 'cpft-stop-shorts-looping') ??
+        $video.addTextTrack('metadata', 'cpft-stop-shorts-looping')
+      track.mode = 'hidden'
+    }
+    // Pause before YouTube starts its repeat
+    let endTime = $video.duration - Math.min(0.1 * $video.playbackRate, $video.duration / 2)
+    if (!cue) {
+      cue = new VTTCue(0, endTime, '')
+      track.addCue(cue)
+    } else if (cue.endTime != endTime) {
+      cue.endTime = endTime
+    }
+    // Auto-scroll clients couple their loop flag to the Auto-scroll setting
+    cue.pauseOnExit = $player['getLoopVideo']?.() ?? $video.loop
+  }
+  /** @param {Event} event */
+  function onMediaEvent(event) {
+    let $target = event.target
+    if (!active || !($target instanceof HTMLVideoElement)) return
+    if ($target === $video) {
+      if (event.type == 'pause' && cue?.pauseOnExit && $video.currentTime >= cue.endTime - 0.05) {
+        pausedAtEnd = true
+        log('stopShortsLooping: paused at end')
       }
-    })
+      if (event.type == 'seeking' && $video.currentTime < $video.duration - 0.25) pausedAtEnd = false
+    }
+    checkPlayback()
+  }
+  let mediaEvents = ['play', 'playing', 'pause', 'seeking', 'seeked', 'durationchange', 'ratechange', 'loadedmetadata', 'emptied']
+  $player.addEventListener('onStateChange', checkPlayback)
+  $player.addEventListener('onLoopChange', checkPlayback)
+  checkPlayback()
+  return {
+    disconnect() {
+      active = false
+      removeCue()
+      for (let type of mediaEvents) $video?.removeEventListener(type, onMediaEvent)
+      $player.removeEventListener('onStateChange', checkPlayback)
+      $player.removeEventListener('onLoopChange', checkPlayback)
+    }
   }
 }
 
