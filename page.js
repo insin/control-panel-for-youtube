@@ -2047,14 +2047,12 @@ const configureCss = (() => {
         hideCssSelectors.push(
           // Top-right controls which link to metadata
           '#movie_player :is(.ytp-cards-button, .ytp-cards-teaser)',
-          // Channel name / Videos / About below video
-          '#structured-description .ytd-structured-description-content-renderer:not(#items, ytd-video-description-transcript-section-renderer)',
-          // Game below video
-          '#above-the-fold + ytd-metadata-row-container-renderer',
-          // Game / Infocards in full screen description panel
-          'ytd-structured-description-content-renderer[panel-target-id="engagement-panel-structured-description"] .ytd-structured-description-content-renderer:not(#items, ytd-video-description-header-renderer, ytd-expandable-video-description-body-renderer, ytd-video-description-transcript-section-renderer)',
-          // New metadata module (e.g. Game, People mentioned)
-          ':is(#above-the-fold, ytd-structured-description-content-renderer[panel-target-id="engagement-panel-structured-description"]) yt-video-attributes-section-view-model',
+          // Below the video
+          'ytd-watch-flexy #above-the-fold #items.ytd-structured-description-content-renderer > *:not(ytd-video-description-transcript-section-renderer)',
+          // Full screen description panel - everything after the description
+          'ytd-watch-flexy ytd-structured-description-content-renderer[panel-target-id="engagement-panel-structured-description"] #items.ytd-structured-description-content-renderer ytd-expandable-video-description-body-renderer ~ *:not(ytd-video-description-transcript-section-renderer)',
+          // Shared metadata modules
+          'ytd-watch-flexy :is(#above-the-fold, ytd-structured-description-content-renderer[panel-target-id="engagement-panel-structured-description"]) :is(how-this-was-made-section-view-model, yt-video-attributes-section-view-model)',
         )
       }
       if (mobile) {
@@ -3071,8 +3069,8 @@ const configureCss = (() => {
               opacity: 0;
               transition: opacity .25s cubic-bezier(0,0,.2,1);
             }
-            #reel-video-renderer:hover yt-reel-player-overlay-view-model > .ytReelPlayerOverlayViewModelMetadataContainer {
-              opacity: 100;
+            &:hover yt-reel-player-overlay-view-model > .ytReelPlayerOverlayViewModelMetadataContainer {
+              opacity: 1;
               transition: opacity .1s cubic-bezier(.4,0,1,1);
             }
           }
@@ -6237,9 +6235,10 @@ function takeSnapshot() {
     title = document.querySelector('ytd-watch-flexy #title.ytd-watch-metadata yt-formatted-string')?.getAttribute('title')
   }
   else if (isShortsPage()) {
-    $video = /** @type {HTMLVideoElement} */ (document.querySelector('ytd-reel-video-renderer video'))
-    channel = /** @type {HTMLElement} */ (document.querySelector('ytd-reel-video-renderer .ytReelChannelBarViewModelChannelName'))?.innerText
-    title = /** @type {HTMLElement} */ (document.querySelector('ytd-reel-video-renderer .ytShortsVideoTitleViewModelShortsVideoTitle'))?.innerText
+    $video = /** @type {HTMLVideoElement} */ (document.querySelector('#shorts-player video') || document.querySelector('ytd-reel-video-renderer video'))
+    let $short = $video?.closest('.reel-video-in-sequence-new, ytd-reel-video-renderer')
+    channel = /** @type {HTMLElement} */ ($short?.querySelector('.ytReelChannelBarViewModelChannelName'))?.innerText
+    title = /** @type {HTMLElement} */ ($short?.querySelector('.ytShortsVideoTitleViewModelShortsVideoTitle'))?.innerText
   } else {
     warn('takeSnapshot: called on unexpected page', location.pathname)
     return
