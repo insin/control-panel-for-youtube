@@ -1602,6 +1602,9 @@ const configureCss = (() => {
           ytd-shorts #shorts-container {
             overflow-y: hidden !important;
           }
+          ytd-shorts .reel-video-in-sequence-new:not(:has(#reel-overlay-container)) .reel-video-in-sequence-thumbnail {
+            visibility: hidden !important;
+          }
         `)
         hideCssSelectors.push('ytd-shorts #navigation-button-up, ytd-shorts #navigation-button-down')
       }
