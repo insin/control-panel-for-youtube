@@ -529,7 +529,7 @@
     "message": "関連動画のサイドバーレイアウトを復元する"
   },
   "revertSidebarOrder": {
-    "message": "サイドバーの項目の並び順を復元する"
+    "message": "サイドバーで「登録チャンネル」を「マイページ」の上に表示する"
   },
   "revertWatchLayout": {
     "message": "サイドパネル付き動画ページを無効化"

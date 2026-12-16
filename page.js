@@ -3320,6 +3320,19 @@ const configureCss = (() => {
           #sections.ytd-guide-renderer[cpfyt-subscriptions-first] > ytd-guide-section-renderer[cpfyt-section="subscriptions"] {
             order: -1;
           }
+          ytd-guide-renderer[fox-layout] #items.ytd-guide-section-renderer {
+            display: flex;
+            flex-direction: column;
+          }
+          ytd-guide-renderer[fox-layout] #items.ytd-guide-section-renderer > :has(~ ytd-guide-collapsible-section-entry-renderer > #header a[href="/feed/you"]) {
+            order: -3;
+          }
+          ytd-guide-renderer[fox-layout] #items.ytd-guide-section-renderer > ytd-guide-collapsible-section-entry-renderer:has(> #header a[href="/feed/subscriptions"]) {
+            order: -2;
+          }
+          ytd-guide-renderer[fox-layout] #items.ytd-guide-section-renderer > ytd-guide-collapsible-section-entry-renderer:has(> #header a[href="/feed/you"]) {
+            order: -1;
+          }
         `)
       }
       if (settings.searchThumbnailSize != 'large') {
@@ -3377,24 +3390,24 @@ const configureCss = (() => {
       if (loggedIn && settings.tidyGuideSidebar) {
         hideCssSelectors.push(
           // Explore / More from YouTube / Report History
-          '#sections.ytd-guide-renderer :is([cpfyt-section="explore"], [cpfyt-section="more-from-youtube"], [cpfyt-section="report-history"])',
+          'ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer :is([cpfyt-section="explore"], [cpfyt-section="more-from-youtube"], [cpfyt-section="report-history"])',
           // Footer
-          '#footer.ytd-guide-renderer',
+          'ytd-guide-renderer:not([fox-layout]) #footer.ytd-guide-renderer',
         )
         if (settings.hideSidebarSubscriptions) {
           if (settings.restoreSidebarSubscriptionsLink) {
             // Hide the entire section if we moved the Subscriptions header up
-            hideCssSelectors.push('#sections.ytd-guide-renderer [cpfyt-section="subscriptions"]')
+            hideCssSelectors.push('ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer [cpfyt-section="subscriptions"]')
           } else {
             // Hide channels under the Subscriptions header
             hideCssSelectors.push(
-              '#sections.ytd-guide-renderer[cpfyt-subscriptions-first] > ytd-guide-section-renderer[cpfyt-section="subscriptions"] #items.ytd-guide-section-renderer > :not(:first-child)',
+              'ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer[cpfyt-subscriptions-first] > ytd-guide-section-renderer[cpfyt-section="subscriptions"] #items.ytd-guide-section-renderer > :not(:first-child)',
             )
           }
         }
         // Remove the bottom botder on the last visible section
         let lastVisibleSection = (!settings.revertSidebarOrder || settings.hideSidebarSubscriptions && settings.restoreSidebarSubscriptionsLink) ? 'you' : 'subscriptions'
-        cssRules.push(`#sections.ytd-guide-renderer > .ytd-guide-renderer[cpfyt-section="${lastVisibleSection}"] { border-bottom: none; }`)
+        cssRules.push(`ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer > .ytd-guide-renderer[cpfyt-section="${lastVisibleSection}"] { border-bottom: none; }`)
       }
     }
     //#endregion
@@ -6177,7 +6190,7 @@ async function handleDesktopGuideBar() {
     name: 'sidebar sections container',
     observers: globalObservers,
   })
-  if (!$sidebarSectionsContainer) return
+  if (!$sidebarSectionsContainer || $sidebarSectionsContainer.closest('ytd-guide-renderer[fox-layout]')) return
 
   /**
    * @param {HTMLElement} $section
