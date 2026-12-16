@@ -2291,6 +2291,13 @@ const configureCss = (() => {
       }
     }
 
+    if (settings.hideMerchEtc) {
+      hideCssSelectors.push(
+        '.ytReelMetapanelViewModelMetapanelItem:has(> :is(yt-overlay-product-sticker, yt-shorts-disclosures-view-model))',
+        'yt-shopping-description-shelf-view-model',
+      )
+    }
+
     if (settings.hideShortsMusicLink) {
       hideCssSelectors.push(`.ytReelMetapanelViewModelMetapanelItem:has(path[d="${Svgs.SHORTS_MUSIC_PATH}"])`)
     }
@@ -3420,9 +3427,6 @@ const configureCss = (() => {
       }
       if (settings.hideHomePosts) {
         hideCssSelectors.push('.tab-content[tab-identifier="FEwhat_to_watch"] ytm-rich-section-renderer:has(> div > ytm-backstage-post-thread-renderer)')
-      }
-      if (settings.hideMerchEtc) {
-        hideCssSelectors.push('yt-shopping-description-shelf-view-model')
       }
       if (settings.hideOpenApp) {
         hideCssSelectors.push(
