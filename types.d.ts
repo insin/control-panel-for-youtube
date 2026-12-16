@@ -105,6 +105,7 @@ export type UserSettings = {
   disableAmbientMode: boolean
   disableAutoplay: boolean
   disableHomeFeed: boolean
+  disableShortsScrolling: boolean
   disableStableVolume: boolean
   hiddenChannels: Channel[]
   hideAI: boolean

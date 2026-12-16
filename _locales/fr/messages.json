@@ -119,6 +119,9 @@
   "disableNumberKeySeeking": {
     "message": "Désactiver la navigation par touches numériques"
   },
+  "disableShortsScrolling": {
+    "message": "Désactiver le défilement des Shorts"
+  },
   "disableStableVolume": {
     "message": "Désactiver le volume stable"
   },

@@ -119,6 +119,9 @@
   "disableNumberKeySeeking": {
     "message": "Disable number key seeking"
   },
+  "disableShortsScrolling": {
+    "message": "Disable Shorts scrolling"
+  },
   "disableStableVolume": {
     "message": "Disable Stable Volume"
   },

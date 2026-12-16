@@ -119,6 +119,9 @@
   "disableNumberKeySeeking": {
     "message": "Spulen mit Zifferntasten deaktivieren"
   },
+  "disableShortsScrolling": {
+    "message": "Scrollen durch Shorts deaktivieren"
+  },
   "disableStableVolume": {
     "message": "„Gleichbleibende Lautstärke“ deaktivieren"
   },

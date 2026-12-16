@@ -5,6 +5,7 @@ export const DEFAULT_SETTINGS = {
   disableAmbientMode: true,
   disableAutoplay: true,
   disableHomeFeed: false,
+  disableShortsScrolling: false,
   disableStableVolume: false,
   hiddenChannels: [],
   hideAI: true,

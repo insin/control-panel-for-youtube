@@ -9,6 +9,7 @@ const DEFAULT_SETTINGS = {
   disableAmbientMode: true,
   disableAutoplay: true,
   disableHomeFeed: false,
+  disableShortsScrolling: false,
   disableStableVolume: false,
   hiddenChannels: [],
   hideAI: true,
@@ -1592,6 +1593,20 @@ const configureCss = (() => {
       }
       if (mobile) {
         hideCssSelectors.push('button.ytm-autonav-toggle-button-container, button.ytwAutonavToggleButtonHost')
+      }
+    }
+
+    if (settings.disableShortsScrolling) {
+      if (desktop) {
+        cssRules.push(`
+          ytd-shorts #shorts-container {
+            overflow-y: hidden !important;
+          }
+        `)
+        hideCssSelectors.push('ytd-shorts #navigation-button-up, ytd-shorts #navigation-button-down')
+      }
+      if (mobile) {
+        hideCssSelectors.push('shorts-carousel .ytShortsCarouselShortsA11yNav, shorts-page .shorts-sequence-controls')
       }
     }
 
@@ -6410,15 +6425,47 @@ async function tweakShortsPage() {
     alwaysUseOriginalAudio('#shorts-player')
   }
 
-  if (!settings.stopShortsLooping) return
+  if (settings.disableShortsScrolling) {
+    disableShortsScrolling()
+  }
+  if (!settings.stopShortsLooping && !settings.disableShortsScrolling) return
   let stopIf = currentUrlChanges()
   let $player = await getElement(desktop ? '#shorts-player' : '#movie_player', {
     name: 'shorts player',
     stopIf,
   })
-  if (!$player || stopIf() || !enabled || !settings.stopShortsLooping) return
+  if (!$player || stopIf() || !enabled || !settings.stopShortsLooping && !settings.disableShortsScrolling) return
   pageObservers.get('Shorts playback controller')?.disconnect()
   pageObservers.set('Shorts playback controller', createShortsPlaybackController($player))
+}
+
+function disableShortsScrolling() {
+  let keys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown'])
+  let controls = 'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="slider"], [role="spinbutton"], [role="menu"], [role="dialog"], ytd-engagement-panel-section-list-renderer'
+  /** @param {KeyboardEvent} event */
+  function onKeyDown(event) {
+    if (!enabled || !settings.disableShortsScrolling || !isShortsPage() ||
+        event.isComposing || !keys.has(event.code)) return
+    let $target = event.target
+    if (!($target instanceof Element) || $target.closest(controls)) return
+    if (!event.altKey && !event.ctrlKey && !event.metaKey) event.preventDefault()
+    event.stopImmediatePropagation()
+  }
+  /** @param {TouchEvent} event */
+  function onTouchMove(event) {
+    if (!enabled || !settings.disableShortsScrolling || !isShortsPage()) return
+    let $target = event.target
+    if (!($target instanceof Element) || !$target.closest('shorts-carousel #carousel-scrollable-wrapper') ||
+        $target.closest(controls)) return
+    if (event.touches.length == 1) event.preventDefault()
+    event.stopImmediatePropagation()
+  }
+  window.addEventListener('keydown', onKeyDown, true)
+  window.addEventListener('touchmove', onTouchMove, {capture: true, passive: false})
+  pageObservers.set('Shorts scrolling', {disconnect() {
+    window.removeEventListener('keydown', onKeyDown, true)
+    window.removeEventListener('touchmove', onTouchMove, true)
+  }})
 }
 
 /** @param {HTMLElement} $player */
@@ -6438,7 +6485,7 @@ function createShortsPlaybackController($player) {
   }
   function checkPlayback() {
     if (!active) return
-    if (!enabled || !settings.stopShortsLooping || !isShortsPage()) {
+    if (!enabled || !isShortsPage() || !settings.stopShortsLooping && !settings.disableShortsScrolling) {
       removeCue()
       return
     }
@@ -6475,7 +6522,8 @@ function createShortsPlaybackController($player) {
       cue.endTime = endTime
     }
     // Auto-scroll clients couple their loop flag to the Auto-scroll setting
-    cue.pauseOnExit = $player['getLoopVideo']?.() ?? $video.loop
+    let looping = $player['getLoopVideo']?.() ?? $video.loop
+    cue.pauseOnExit = looping ? settings.stopShortsLooping : settings.disableShortsScrolling
   }
   /** @param {Event} event */
   function onMediaEvent(event) {
@@ -6484,7 +6532,7 @@ function createShortsPlaybackController($player) {
     if ($target === $video) {
       if (event.type == 'pause' && cue?.pauseOnExit && $video.currentTime >= cue.endTime - 0.05) {
         pausedAtEnd = true
-        log('stopShortsLooping: paused at end')
+        log(`${settings.stopShortsLooping ? 'stopShortsLooping' : 'disableShortsScrolling'}: paused at end`)
       }
       if (event.type == 'seeking' && $video.currentTime < $video.duration - 0.25) pausedAtEnd = false
     }

@@ -12,6 +12,7 @@ export const currentSettingsSchema = {
   disableAmbientMode: boolean(),
   disableAutoplay: boolean(),
   disableHomeFeed: boolean(),
+  disableShortsScrolling: boolean(),
   disableStableVolume: boolean(),
   hiddenChannels: arrayOf(object({ name: string(), url: optional(string()) })),
   hideAI: boolean(),

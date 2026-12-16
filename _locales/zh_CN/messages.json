@@ -119,6 +119,9 @@
   "disableNumberKeySeeking": {
     "message": "禁用数字键跳转"
   },
+  "disableShortsScrolling": {
+    "message": "禁用 Shorts 滚动"
+  },
   "disableStableVolume": {
     "message": "禁用“稳定音量”"
   },

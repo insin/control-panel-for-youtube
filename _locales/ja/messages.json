@@ -119,6 +119,9 @@
   "disableNumberKeySeeking": {
     "message": "数字キーによるシークを無効にする"
   },
+  "disableShortsScrolling": {
+    "message": "ショート動画のスクロールを無効にする"
+  },
   "disableStableVolume": {
     "message": "「一定音量」を無効にする"
   },
