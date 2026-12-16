@@ -2066,6 +2066,7 @@ const configureCss = (() => {
           'ytd-watch-flexy #above-the-fold #items.ytd-structured-description-content-renderer > *:not(ytd-video-description-transcript-section-renderer)',
           // Full screen description panel - everything after the description
           'ytd-watch-flexy ytd-structured-description-content-renderer[panel-target-id="engagement-panel-structured-description"] #items.ytd-structured-description-content-renderer ytd-expandable-video-description-body-renderer ~ *:not(ytd-video-description-transcript-section-renderer)',
+          'ytd-shorts ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-structured-description"] #items.ytd-structured-description-content-renderer > ytd-video-description-header-renderer ~ :not(ytd-expandable-video-description-body-renderer, ytd-video-description-transcript-section-renderer)',
           // Shared metadata modules
           'ytd-watch-flexy :is(#above-the-fold, ytd-structured-description-content-renderer[panel-target-id="engagement-panel-structured-description"]) :is(how-this-was-made-section-view-model, yt-video-attributes-section-view-model)',
         )
