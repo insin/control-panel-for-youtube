@@ -2117,22 +2117,22 @@ const configureCss = (() => {
       if (desktop) {
         hideCssSelectors.push(
           // Home
-          'ytd-rich-item-renderer:has(a[href*="&pp=sAQB"])',
+          'ytd-rich-item-renderer:has(a:is([href*="&pp=sAQB"], [href^="/show/SC"]))',
           // Search
           'ytd-movie-renderer',
           // Related
           'ytd-compact-movie-renderer',
-          'yt-lockup-view-model:has(a[href*="&pp=sAQB"])',
+          'yt-lockup-view-model:has(a:is([href*="&pp=sAQB"], [href^="/show/SC"]))',
         )
       }
       if (mobile) {
         hideCssSelectors.push(
           // Home
-          '.tab-content[tab-identifier="FEwhat_to_watch"] ytm-rich-item-renderer:has(a[href*="&pp=sAQB"])',
+          '.tab-content[tab-identifier="FEwhat_to_watch"] ytm-rich-item-renderer:has(a:is([href*="&pp=sAQB"], [href^="/show/SC"]))',
           // Search
           'ytm-search ytm-video-with-context-renderer:has(ytm-badge[data-type="BADGE_STYLE_TYPE_YPC"])',
           // Related
-          'ytm-item-section-renderer[section-identifier="related-items"] ytm-video-with-context-renderer:has(a[href*="&pp=sAQB"])',
+          'ytm-item-section-renderer[section-identifier="related-items"] ytm-video-with-context-renderer:has(a:is([href*="&pp=sAQB"], [href^="/show/SC"]))',
         )
       }
     }
@@ -2741,8 +2741,9 @@ const configureCss = (() => {
               padding-left: 0 !important;
               padding-top: 0 !important;
             }
-            ytd-rich-item-renderer.ytd-rich-grid-renderer {
+            ytd-rich-item-renderer:is(.ytd-rich-grid-renderer, .ytdRichItemRendererHost) {
               width: 100%;
+              justify-content: flex-start;
               border-bottom: 1px solid var(--cpfyt-outline);
               /* For <ytd-rich-grid-media> */
               border-radius: 0 !important;
@@ -2750,7 +2751,7 @@ const configureCss = (() => {
               margin-right: 12px;
               margin-bottom: 0;
             }
-            ytd-rich-item-renderer.ytd-rich-grid-renderer #content.ytd-rich-item-renderer {
+            ytd-rich-item-renderer:is(.ytd-rich-grid-renderer, .ytdRichItemRendererHost) > :is(#content.ytd-rich-item-renderer, yt-lockup-view-model.ytdRichItemRendererLockup) {
               max-width: 862px;
               /* <yt-lockup-view-model> */
               &:not(:has(> ytd-rich-grid-media)) {
@@ -2784,7 +2785,7 @@ const configureCss = (() => {
               .ytLockupAttachmentsViewModelHost {
                 flex-direction: row;
               }
-              /* Movies & TV still uses <ytd-rich-grid-media> */
+              /* Legacy Movies & TV cards */
               ytd-rich-grid-media.ytd-rich-item-renderer {
                 max-width: unset;
                 padding-bottom: 20px;
@@ -2844,10 +2845,10 @@ const configureCss = (() => {
           // Move channel avatar and name up above the thumbnail
           cssRules.push(`
             ${gridAsListPageSelector} {
-              ytd-rich-item-renderer.ytd-rich-grid-renderer:not(.${Classes.COLLABORATION}) {
+              ytd-rich-item-renderer:is(.ytd-rich-grid-renderer, .ytdRichItemRendererHost):not(.${Classes.COLLABORATION}) {
                 position: relative;
               }
-              ytd-rich-item-renderer.ytd-rich-grid-renderer:not(.${Classes.COLLABORATION}) #content.ytd-rich-item-renderer:not(:has(> ytd-rich-grid-media)) {
+              ytd-rich-item-renderer:is(.ytd-rich-grid-renderer, .ytdRichItemRendererHost):not(.${Classes.COLLABORATION}) > :is(#content.ytd-rich-item-renderer, yt-lockup-view-model.ytdRichItemRendererLockup):not(:has(> ytd-rich-grid-media)) {
                 &:not(:has(.ytDismissibleItemReplacedContent)) {
                   padding-top: 60px;
                 }
@@ -4837,11 +4838,7 @@ async function observeDesktopRelatedVideos() {
  * @param {string} uniqueId
  */
 function observeDesktopYtLockupViewModelItemContent($gridItem, uniqueId) {
-  let $content = $gridItem.querySelector(':scope > #content')
-  if (!$content) {
-    warn('#content not found in <yt-lockup-view-model>', $gridItem)
-    return
-  }
+  let $content = $gridItem.querySelector(':scope > #content') || $gridItem
   observeElement($content, (mutations) => {
     if (mutations.length == 0) {
       let $lockupViewModel = $gridItem.querySelector('yt-lockup-view-model')
@@ -4914,7 +4911,7 @@ async function observeDesktopRichGridItems(options) {
   }
 
   function processAllVideos() {
-    let $videos = $gridContents.querySelectorAll('ytd-rich-item-renderer.ytd-rich-grid-renderer')
+    let $videos = $gridContents.querySelectorAll('ytd-rich-item-renderer:is(.ytd-rich-grid-renderer, .ytdRichItemRendererHost)')
     if ($videos.length > 0) {
       log('processing', $videos.length, `${page} video${s($videos.length)}`)
     }
