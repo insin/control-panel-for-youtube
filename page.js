@@ -2117,7 +2117,7 @@ const configureCss = (() => {
       if (desktop) {
         hideCssSelectors.push(
           // Home
-          'ytd-rich-item-renderer.ytd-rich-grid-renderer:has(a[href*="&pp=sAQB"])',
+          'ytd-rich-item-renderer:has(a[href*="&pp=sAQB"])',
           // Search
           'ytd-movie-renderer',
           // Related
