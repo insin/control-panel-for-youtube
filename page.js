@@ -4871,6 +4871,89 @@ function observeDesktopYtLockupViewModelItemContent($gridItem, uniqueId) {
   })
 }
 
+/** @param {Element} $renderer */
+function observeDesktopRichGridItemBindings($renderer) {
+  let controller
+  let original
+  let originalDescriptor
+  try {
+    controller = /** @type {any} */ ($renderer).polymerController || $renderer
+    original = controller.flushRenderStamperComponentBindings_
+    if (typeof original != 'function' || !Array.isArray(controller.deferredBindingTasks_)) return false
+    originalDescriptor = Object.getOwnPropertyDescriptor(controller, 'flushRenderStamperComponentBindings_')
+  } catch (error) {
+    warn('rich grid item bindings: unable to read controller', error)
+    return false
+  }
+
+  let pendingItems = new Set()
+  let frameId = null
+  let active = true
+
+  function flushBindings(...args) {
+    if (!active) return original.apply(this, args)
+    let items = []
+    try {
+      let tasks = this.deferredBindingTasks_
+      if (Array.isArray(tasks)) {
+        for (let task of tasks) {
+          if (task?.containerId == 'contents' && task.component?.nodeName == 'YTD-RICH-ITEM-RENDERER' && task.component.isWebComponentWrapper) {
+            items.push(task.component)
+          }
+        }
+      }
+    } catch (error) {
+      warn('rich grid item bindings: unable to read binding tasks', error)
+    }
+    let result = original.apply(this, args)
+    try {
+      for (let $item of items) pendingItems.add($item)
+      if (pendingItems.size > 0 && frameId == null) {
+        frameId = requestAnimationFrame(() => {
+          frameId = null
+          let items = [...pendingItems]
+          pendingItems.clear()
+          for (let $item of items) {
+            try {
+              if ($item.isConnected) manuallyTagVideo($item, {hideDismissed: true})
+            } catch (error) {
+              warn('rich grid item bindings: unable to tag item', error)
+            }
+          }
+        })
+      }
+    } catch (error) {
+      pendingItems.clear()
+      warn('rich grid item bindings: unable to schedule tagging', error)
+    }
+    return result
+  }
+
+  try {
+    if (!Reflect.set(controller, 'flushRenderStamperComponentBindings_', flushBindings)) return false
+    if (controller.flushRenderStamperComponentBindings_ != flushBindings) return false
+  } catch (error) {
+    warn('rich grid item bindings: unable to install hook', error)
+    return false
+  }
+  pageObservers.set('rich grid item bindings', {
+    disconnect() {
+      active = false
+      if (frameId != null) cancelAnimationFrame(frameId)
+      pendingItems.clear()
+      try {
+        if (controller.flushRenderStamperComponentBindings_ == flushBindings) {
+          if (originalDescriptor) Object.defineProperty(controller, 'flushRenderStamperComponentBindings_', originalDescriptor)
+          else delete controller.flushRenderStamperComponentBindings_
+        }
+      } catch (error) {
+        warn('rich grid item bindings: unable to restore controller', error)
+      }
+    }
+  })
+  return true
+}
+
 /** @param {{page: 'channels' | 'home' | 'subscriptions'}} options */
 async function observeDesktopRichGridItems(options) {
   let {page} = options
@@ -4903,6 +4986,7 @@ async function observeDesktopRichGridItems(options) {
   if (page == 'channels') return
 
   let $gridContents = $renderer.querySelector(':scope > #contents')
+  let observesItemBindings = false
 
   /**
    * @param {Element} $gridItem
@@ -4910,6 +4994,10 @@ async function observeDesktopRichGridItems(options) {
    */
   function processGridItem($gridItem, uniqueId) {
     manuallyTagVideo($gridItem, {hideDismissed: page === 'home'})
+    if ($gridItem.classList.contains('ytdRichItemRendererHost')) {
+      if (!observesItemBindings) observesItemBindings = observeDesktopRichGridItemBindings($renderer)
+      if (observesItemBindings) return
+    }
     observeDesktopYtLockupViewModelItemContent($gridItem, uniqueId)
   }
 
