@@ -2651,7 +2651,8 @@ const configureCss = (() => {
         }
         ytd-browse[page-subtype="channels"] {
           /* Remove left gutter margin from first column items */
-          ytd-rich-item-renderer[rendered-from-rich-grid][is-in-first-column] {
+          ytd-rich-item-renderer[rendered-from-rich-grid][is-in-first-column],
+          ytd-rich-item-renderer.ytdRichItemRendererNoFirstColumnMargin {
             margin-left: calc(var(--ytd-rich-grid-item-margin, 16px) / 2) !important;
           }
         }
