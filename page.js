@@ -2258,7 +2258,10 @@ const configureCss = (() => {
           // Group of 3 Shorts in Home grid
           'ytd-browse[page-subtype="home"] ytd-rich-grid-group',
           // Individual Short in Home grid
+          // Old: is-slim-media/rendered-from-rich-grid attributes
           'ytd-browse[page-subtype="home"] ytd-rich-item-renderer[is-slim-media][rendered-from-rich-grid]',
+          // New: direct Shorts lockup
+          'ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(> ytm-shorts-lockup-view-model-v2)',
           // Chips
           `yt-chip-cloud-chip-renderer:has(> #chip-container > yt-formatted-string[title="${getString('SHORTS')}"])`,
           // List shelf (except History, so watched Shorts can be removed)
@@ -2329,7 +2332,9 @@ const configureCss = (() => {
           // Bottom of screen promo
           'tp-yt-paper-dialog:has(> #mealbar-promo-renderer)',
           // Video listings
+          // Old: card wrapper
           'ytd-rich-item-renderer:has(> .ytd-rich-item-renderer > ytd-ad-slot-renderer)',
+          // New: direct ad slot
           'ytd-rich-item-renderer:has(> ytd-ad-slot-renderer)',
           // Search results
           'ytd-search-pyv-renderer.ytd-item-section-renderer',
@@ -2384,7 +2389,10 @@ const configureCss = (() => {
           // Shelves in Home
           'ytd-browse[page-subtype="home"] ytd-rich-section-renderer:not(:has(> #content > ytd-rich-shelf-renderer[is-shorts]))',
           // Looking for something different? tile in Home
+          // Old: #content wrapper
           'ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(> #content > ytd-feed-nudge-renderer)',
+          // New: direct nudge renderer
+          'ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(> ytd-feed-nudge-renderer)',
           // "Most relevant" shelf in Subscriptions
           'ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer:not(:first-child):not(:has(> #content > ytd-rich-shelf-renderer[is-shorts]))',
           // Suggested content shelves in Search
@@ -2577,7 +2585,9 @@ const configureCss = (() => {
           #thumbnail.ytd-macro-markers-list-item-renderer,
           .ytCollectionsStackCollectionStack1,
           .ytCollectionsStackCollectionStack2,
+          /* Old: scoped ghost thumbnail */
           .rich-thumbnail.ytd-ghost-grid-renderer,
+          /* New: ghost thumbnail class */
           .ytdGhostGridRendererRichThumbnail,
           /* Players */
           ytd-watch-flexy[rounded-player] #ytd-player.ytd-watch-flexy,
@@ -2636,6 +2646,9 @@ const configureCss = (() => {
 
     //#region Desktop-only
     if (desktop) {
+      // Old: ytd-rich-item-renderer.ytd-rich-grid-renderer > #content.ytd-rich-item-renderer
+      // New: ytd-rich-item-renderer.ytdRichItemRendererHost > yt-lockup-view-model.ytdRichItemRendererLockup
+      // ytd-rich-grid-renderer and #contents.ytd-rich-grid-renderer are shared by both layouts.
       // Fix spaces & gaps caused by left gutter margin on first column items
       // when we hide videos in grids.
       let gridPagesToFix = [
@@ -2652,7 +2665,9 @@ const configureCss = (() => {
         }
         ytd-browse[page-subtype="channels"] {
           /* Remove left gutter margin from first column items */
+          /* Old: first-column attributes */
           ytd-rich-item-renderer[rendered-from-rich-grid][is-in-first-column],
+          /* New: first-column class */
           ytd-rich-item-renderer.ytdRichItemRendererNoFirstColumnMargin {
             margin-left: calc(var(--ytd-rich-grid-item-margin, 16px) / 2) !important;
           }
@@ -2676,11 +2691,13 @@ const configureCss = (() => {
             .cpfyt-ghost-cards {
               display: contents;
             }
+            /* Old: scoped ghost cards */
             .ghost-card {
               --ytd-rich-item-row-usable-width: calc(100% - var(--ytd-rich-grid-gutter-margin, 16px) * 2);
               margin-bottom: var(--ytd-rich-grid-row-margin);
               width: calc(var(--ytd-rich-item-row-usable-width)/var(--ytd-rich-grid-items-per-row) - var(--ytd-rich-grid-item-margin, 16px) - .01px);
             }
+            /* New: ghost card class */
             .ytdGhostGridRendererGhostCard {
               margin-bottom: var(--ytd-rich-grid-row-margin);
             }
@@ -2729,6 +2746,7 @@ const configureCss = (() => {
             color: var(--cpfyt-text-secondary) !important;
           }
           /* Shorts */
+          /* Old: rich-grid-hover-highlight attribute */
           ytd-rich-item-renderer[rich-grid-hover-highlight] {
             background: none !important;
             box-shadow: none !important;
@@ -2751,6 +2769,8 @@ const configureCss = (() => {
               padding-left: 0 !important;
               padding-top: 0 !important;
             }
+            /* Old: .ytd-rich-grid-renderer / #content.ytd-rich-item-renderer */
+            /* New: .ytdRichItemRendererHost / .ytdRichItemRendererLockup */
             ytd-rich-item-renderer:is(.ytd-rich-grid-renderer, .ytdRichItemRendererHost) {
               width: 100%;
               justify-content: flex-start;
@@ -2855,6 +2875,8 @@ const configureCss = (() => {
           // Move channel avatar and name up above the thumbnail
           cssRules.push(`
             ${gridAsListPageSelector} {
+              /* Old: .ytd-rich-grid-renderer / #content.ytd-rich-item-renderer */
+              /* New: .ytdRichItemRendererHost / .ytdRichItemRendererLockup */
               ytd-rich-item-renderer:is(.ytd-rich-grid-renderer, .ytdRichItemRendererHost):not(.${Classes.COLLABORATION}) {
                 position: relative;
               }
@@ -3138,6 +3160,7 @@ const configureCss = (() => {
             --ytd-rich-grid-items-per-row: ${shortsPerRow} !important;
           }
           /* Show Shorts beyond the ones YouTube thinks should be visible */
+          /* Old: is-slim-media attribute */
           ytd-browse[page-subtype="home"] ytd-rich-item-renderer[is-slim-media]:nth-child(-n+${shortsPerRow}),
           ytd-browse[page-subtype="subscriptions"] ytd-rich-item-renderer[is-slim-media]:nth-child(-n+${shortsPerRow}) {
             display: block !important;
@@ -3370,7 +3393,9 @@ const configureCss = (() => {
       }
       if (settings.showViewsOnSeparateLine) {
         cssRules.push(`
-          ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"], [page-subtype="channels"]) ytd-rich-item-renderer:not([is-slim-media]) {
+          /* Old: [is-slim-media] */
+          /* New: .ytdRichItemRendererIsSlimMedia */
+          ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"], [page-subtype="channels"]) ytd-rich-item-renderer:not([is-slim-media], .ytdRichItemRendererIsSlimMedia) {
             /* Show views on a separate line */
             .ytContentMetadataViewModelMetadataRow:has(> .ytContentMetadataViewModelLeadingIcon) {
               display: block !important;
@@ -3727,6 +3752,8 @@ const configureGridCss = (() => {
         cssRules.push(`
           ytd-browse:is(${gridPagesNeedingGhostCardFix.map(page => `[page-subtype="${page}"]`).join(', ')}) {
             /* Only show one row's worth of ghost cards */
+            /* Old: .ghost-card */
+            /* New: .ytdGhostGridRendererGhostCard */
             :is(.ghost-card, .ytdGhostGridRendererGhostCard):nth-child(n+${gridItemsPerRow + 1}) {
               display: none;
             }
@@ -4848,6 +4875,8 @@ async function observeDesktopRelatedVideos() {
  * @param {string} uniqueId
  */
 function observeDesktopYtLockupViewModelItemContent($gridItem, uniqueId) {
+  // Old: #content wrapper
+  // New: card itself, as a fallback when the binding hook is unavailable
   let $content = $gridItem.querySelector(':scope > #content') || $gridItem
   observeElement($content, (mutations) => {
     if (mutations.length == 0) {
@@ -5009,6 +5038,8 @@ async function observeDesktopRichGridItems(options) {
   }
 
   function processAllVideos() {
+    // Old: rich-item .ytd-rich-grid-renderer class
+    // New: .ytdRichItemRendererHost
     let $videos = $gridContents.querySelectorAll('ytd-rich-item-renderer:is(.ytd-rich-grid-renderer, .ytdRichItemRendererHost)')
     if ($videos.length > 0) {
       log('processing', $videos.length, `${page} video${s($videos.length)}`)
@@ -5037,6 +5068,8 @@ async function observeDesktopRichGridItems(options) {
     if ($lastSpinnerClone?.isConnected) $lastSpinnerClone.remove()
     $lastGhostGridClone = document.createElement('div')
     $lastGhostGridClone.className = 'cpfyt-ghost-cards'
+    // Old: .ghost-grid .ghost-card
+    // New: .ytdGhostGridRendererGhostGrid .ytdGhostGridRendererGhostCard
     let $cards = $continuationRenderer.querySelectorAll('.ghost-grid .ghost-card, .ytdGhostGridRendererGhostGrid .ytdGhostGridRendererGhostCard')
     if ($cards.length > 0) {
       $lastGhostGridClone.append(...$cards)
