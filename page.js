@@ -1715,6 +1715,7 @@ const configureCss = (() => {
           'ytd-browse[page-subtype="channels"] #page-header-banner',
           // "cinematic" header gradient
           'ytd-browse[page-subtype="channels"] .ytPageHeaderViewModelBackground .ytLightContainerShapePositioningContainer',
+          'ytd-browse[page-subtype="you"] .ytPageHeaderViewModelBackground',
         )
         // Restore tab bar underline hidden by the "cinematic" layout
         cssRules.push(`
