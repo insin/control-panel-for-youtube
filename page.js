@@ -2577,6 +2577,7 @@ const configureCss = (() => {
           .ytCollectionsStackCollectionStack1,
           .ytCollectionsStackCollectionStack2,
           .rich-thumbnail.ytd-ghost-grid-renderer,
+          .ytdGhostGridRendererRichThumbnail,
           /* Players */
           ytd-watch-flexy[rounded-player] #ytd-player.ytd-watch-flexy,
           ytd-channel-video-player-renderer[rounded] #player.ytd-channel-video-player-renderer,
@@ -2677,6 +2678,9 @@ const configureCss = (() => {
               --ytd-rich-item-row-usable-width: calc(100% - var(--ytd-rich-grid-gutter-margin, 16px) * 2);
               margin-bottom: var(--ytd-rich-grid-row-margin);
               width: calc(var(--ytd-rich-item-row-usable-width)/var(--ytd-rich-grid-items-per-row) - var(--ytd-rich-grid-item-margin, 16px) - .01px);
+            }
+            .ytdGhostGridRendererGhostCard {
+              margin-bottom: var(--ytd-rich-grid-row-margin);
             }
           }
           /* Container for cloned loading spinner */
@@ -3721,7 +3725,7 @@ const configureGridCss = (() => {
         cssRules.push(`
           ytd-browse:is(${gridPagesNeedingGhostCardFix.map(page => `[page-subtype="${page}"]`).join(', ')}) {
             /* Only show one row's worth of ghost cards */
-            .ghost-card:nth-child(n+${gridItemsPerRow + 1}) {
+            :is(.ghost-card, .ytdGhostGridRendererGhostCard):nth-child(n+${gridItemsPerRow + 1}) {
               display: none;
             }
           }
@@ -5031,7 +5035,7 @@ async function observeDesktopRichGridItems(options) {
     if ($lastSpinnerClone?.isConnected) $lastSpinnerClone.remove()
     $lastGhostGridClone = document.createElement('div')
     $lastGhostGridClone.className = 'cpfyt-ghost-cards'
-    let $cards = $continuationRenderer.querySelectorAll('.ghost-grid .ghost-card')
+    let $cards = $continuationRenderer.querySelectorAll('.ghost-grid .ghost-card, .ytdGhostGridRendererGhostGrid .ytdGhostGridRendererGhostCard')
     if ($cards.length > 0) {
       $lastGhostGridClone.append(...$cards)
       // Add more cards if YouTube didn't generate enough
@@ -5130,6 +5134,9 @@ async function observeDesktopRichGridItems(options) {
         if ($lastSpinnerClone?.isConnected) $lastSpinnerClone.remove()
       }
     })
+    for (let $continuationRenderer of $gridContents.querySelectorAll(':scope > ytd-continuation-item-renderer')) {
+      onContinuationRendererAdded(/** @type {HTMLElement} */ ($continuationRenderer))
+    }
   }
 
   processAllVideos()
