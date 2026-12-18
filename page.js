@@ -2329,6 +2329,7 @@ const configureCss = (() => {
           'tp-yt-paper-dialog:has(> #mealbar-promo-renderer)',
           // Video listings
           'ytd-rich-item-renderer:has(> .ytd-rich-item-renderer > ytd-ad-slot-renderer)',
+          'ytd-rich-item-renderer:has(> ytd-ad-slot-renderer)',
           // Search results
           'ytd-search-pyv-renderer.ytd-item-section-renderer',
           'ytd-ad-slot-renderer.ytd-item-section-renderer',
