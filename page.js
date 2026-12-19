@@ -1068,10 +1068,12 @@ const cachedSettingsKeys = [
   'disableAIGeneratedChapters',
   'hideExperiencingInterruptions',
   'playerRemoveDelhiExperimentFlags',
+  'redirectShorts',
   'revertWatchLayout',
 ]
 
 const ANIMATE_HIDE_DURATION_MS = 350
+const SHORT_REDIRECT_STORAGE_KEY = 'cpfyt:redirected-short'
 const UNDO_HIDE_DELAY_MS = 5000
 
 const Classes = {
@@ -1368,9 +1370,19 @@ function getGridPagesNeedingGhostCardFix() {
   ].filter(Boolean)
 }
 
+function getShortsVideoId(pathname = location.pathname) {
+  return pathname?.match(/^\/shorts\/([^/]+)/)?.[1]
+}
+
 let policy = window.trustedTypes?.createPolicy?.('tagged-html-policy', {createHTML: (s) => s}) || {createHTML: (s) => s}
 function html(strings, ...values) {
   return /** @type {string} */ (policy.createHTML(strings.reduce((acc, str, i) => acc + str + (values[i] || ''), '')))
+}
+
+/** @param {Element | null} $app */
+function isYtdAppReady($app) {
+  let app = /** @type {any} */ ($app)?.polymerController || $app
+  return Boolean(app?.data?.endpoint || /** @type {any} */ ($app)?.data?.endpoint)
 }
 
 /**
@@ -6073,6 +6085,40 @@ async function observeMobileVideoList(options) {
   log(initialItemCount, `initial ${page} video${s(initialItemCount)}`)
 }
 
+/** @param {CustomEvent} e */
+function onMobileNavigate(e) {
+  if (!enabled || !settings.redirectShorts || typeof e.detail?.href != 'string') return
+  let url
+  try {
+    url = new URL(e.detail.href, location.origin)
+  } catch {
+    return
+  }
+  if (url.origin != location.origin) return
+  let videoId = getShortsVideoId(url.pathname)
+  if (!videoId) return
+  // Let YouTube return to Shorts if it rejects this video's watch navigation
+  if (isVideoPage() && new URLSearchParams(location.search).get('v') == videoId) return
+  let watchUrl = `/watch?v=${videoId}${url.search.replace('?', '&')}${url.hash}`
+  let endpoint = e.detail.endpoint
+  e.detail.href = watchUrl
+  e.detail.endpoint = {
+    ...endpoint,
+    commandMetadata: {
+      ...endpoint?.commandMetadata,
+      webCommandMetadata: {
+        ...endpoint?.commandMetadata?.webCommandMetadata,
+        url: watchUrl,
+        webPageType: 'WEB_PAGE_TYPE_WATCH',
+        rootVe: 3832,
+      },
+    },
+    watchEndpoint: {videoId},
+  }
+  delete e.detail.endpoint.reelWatchEndpoint
+  log('redirectShorts: redirecting mobile navigation to normal player')
+}
+
 /** @param {MouseEvent} e */
 function onDocumentClick(e) {
   $lastClickedElement = /** @type {HTMLElement} */ (e.target)
@@ -6320,38 +6366,113 @@ async function redirectFromHome() {
   $subscriptionsLink.click()
 }
 
+/**
+ * Replaces the current `/shorts/<id>` URL with `/watch?v=<id>` unless this tab
+ * already tried redirecting the same Short.
+ * @param {string} videoId
+ * @param {string} [search]
+ * @returns `true` when replacement was initiated
+ */
+function tryReplaceShortUrl(videoId, search = location.search) {
+  try {
+    let previous = JSON.parse(sessionStorage.getItem(SHORT_REDIRECT_STORAGE_KEY) || 'null')
+    if (previous?.videoId == videoId) {
+      log('redirectShorts: skipping repeated location.replace for', videoId)
+      return false
+    }
+    sessionStorage.setItem(SHORT_REDIRECT_STORAGE_KEY, JSON.stringify({videoId}))
+  } catch (error) {
+    warn('redirectShorts: skipping location.replace, sessionStorage error', error)
+    return false
+  }
+  let watchUrl = `/watch?v=${videoId}${search.replace('?', '&')}`
+  log('redirectShorts: replacing Short URL with normal player', watchUrl)
+  location.replace(watchUrl)
+  return true
+}
+
 const redirectShort = (() => {
-  let attempted = false
+  let inProgress = false
+  /** @type {Set<string>} */
+  let doneVideoIds = new Set()
   return async function redirectShort() {
-    if (attempted || !desktop || !enabled || !settings.redirectShorts) return
-    let videoId = location.pathname.match(/^\/shorts\/([^/]+)/)?.[1]
-    if (!videoId) return
-    attempted = true
-    let urlChanged = currentUrlChanges()
-    let search = location.search.replace('?', '&')
-    let $app = await getElement('ytd-app', {
-      name: 'Shorts watch navigation',
-      stopIf: urlChanged,
-      timeout: 5000,
-    })
-    if (!$app || urlChanged() || !enabled || !settings.redirectShorts) return
-    log('redirectShorts: opening Short in normal player via internal navigation')
-    $app.dispatchEvent(new CustomEvent('yt-navigate', {
-      bubbles: true,
-      composed: true,
-      detail: {
-        endpoint: {
-          commandMetadata: {
-            webCommandMetadata: {
-              url: `/watch?v=${videoId}${search}`,
-              webPageType: 'WEB_PAGE_TYPE_WATCH',
-              rootVe: 3832,
-            },
-          },
-          watchEndpoint: {videoId},
+    if (inProgress || !enabled || !settings.redirectShorts) return
+    let videoId = getShortsVideoId()
+    if (!videoId || doneVideoIds.has(videoId)) return
+    let search = location.search
+    if (!desktop) {
+      if (tryReplaceShortUrl(videoId, search)) doneVideoIds.add(videoId)
+      return
+    }
+    if (!isYtdAppReady(document.querySelector('ytd-app')) && tryReplaceShortUrl(videoId, search)) {
+      doneVideoIds.add(videoId)
+      return
+    }
+    inProgress = true
+    let watchSearch = search.replace('?', '&')
+    let onSameShort = () => getShortsVideoId() == videoId
+    let waitForVisibility = () => {
+      globalObservers.get('Shorts visibility')?.disconnect()
+      inProgress = true
+      function onVisibilityChange() {
+        if (document.hidden) return
+        globalObservers.get('Shorts visibility')?.disconnect()
+        if (onSameShort()) redirectShort()
+      }
+      document.addEventListener('visibilitychange', onVisibilityChange)
+      globalObservers.set('Shorts visibility', {
+        disconnect() {
+          document.removeEventListener('visibilitychange', onVisibilityChange)
+          globalObservers.delete('Shorts visibility')
+          inProgress = false
         },
-      },
-    }))
+      })
+    }
+    if (document.hidden) {
+      waitForVisibility()
+      return
+    }
+    try {
+      let stopped = () => !enabled || !settings.redirectShorts || !onSameShort()
+      let $app = await getElement('ytd-app', {
+        name: 'Shorts watch navigation',
+        observers: globalObservers,
+        stopIf: stopped,
+        timeout: 10000,
+      })
+      if (!$app || stopped()) return
+      let ready = await waitFor(
+        () => isYtdAppReady($app) || document.readyState == 'complete',
+        'Shorts page readiness',
+        {
+          observers: globalObservers,
+          stopIf: stopped,
+          timeout: 10000,
+        },
+      )
+      if (!ready || stopped()) return
+      // Only attemp internal navigation once for this Short
+      doneVideoIds.add(videoId)
+      log('redirectShorts: opening Short in normal player via internal navigation')
+      $app.dispatchEvent(new CustomEvent('yt-navigate', {
+        bubbles: true,
+        composed: true,
+        detail: {
+          endpoint: {
+            commandMetadata: {
+              webCommandMetadata: {
+                url: `/watch?v=${videoId}${watchSearch}`,
+                webPageType: 'WEB_PAGE_TYPE_WATCH',
+                rootVe: 3832,
+              },
+            },
+            watchEndpoint: {videoId},
+          },
+        },
+      }))
+    } finally {
+      if (!globalObservers.has('Shorts visibility')) inProgress = false
+    }
   }
 })()
 
@@ -8054,6 +8175,11 @@ function main() {
     if (Object.hasOwn(DEFAULT_SETTINGS, key)) settings[key] = value
   }
 
+  if (['enabled', 'redirectShorts'].every(key => Object.hasOwn(cachedConfig, key)) && enabled && settings.redirectShorts) {
+    let videoId = getShortsVideoId()
+    if (videoId && tryReplaceShortUrl(videoId)) return
+  }
+
   configurePlaybackController()
   patchRequests()
   window.addEventListener('yt-navigate-finish', () => {
@@ -8135,6 +8261,14 @@ function configurePage() {
     triggerVideoPageResize()
     observeTitle()
     observePopups()
+    if (mobile) {
+      window.addEventListener('navigate', onMobileNavigate, true)
+      globalObservers.set('mobile Shorts navigation', {
+        disconnect() {
+          window.removeEventListener('navigate', onMobileNavigate, true)
+        },
+      })
+    }
     document.addEventListener('click', onDocumentClick, true)
     globalObservers.set('document clicks', {
       disconnect() {
