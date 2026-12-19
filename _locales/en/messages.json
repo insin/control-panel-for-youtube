@@ -533,7 +533,7 @@
     "message": "Disable side-panel video layout"
   },
   "revertWatchLayoutInfo": {
-    "message": "Experimental: reload to apply"
+    "message": "Reload to apply"
   },
   "searchFeatures": {
     "message": "Search features…"

@@ -532,7 +532,7 @@
     "message": "サイドパネル付き動画ページを無効化"
   },
   "revertWatchLayoutInfo": {
-    "message": "実験的機能：再読み込みで適用"
+    "message": "再読み込みで適用"
   },
   "searchFeatures": {
     "message": "機能を検索…"

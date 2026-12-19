@@ -533,7 +533,7 @@
     "message": "禁用带侧面板的视频页面布局"
   },
   "revertWatchLayoutInfo": {
-    "message": "实验性功能：重新加载以应用"
+    "message": "重新加载以应用"
   },
   "searchFeatures": {
     "message": "搜索功能…"
