@@ -3290,6 +3290,20 @@ const configureCss = (() => {
             max-width: var(--ytd-watch-flexy-sidebar-width);
           }
           #secondary #related {
+            :is(.ytLockupMetadataViewModelMenuButton, .ytLockupMetadataViewModelEnvelopeMenuButton) button {
+              width:32px;
+              height:32px;
+              min-width:0;
+              padding:0;
+              .ytSpecButtonShapeNextIcon {
+                width:20px;
+                height:20px;
+                .ytIconWrapperHost {
+                  width:100% !important;
+                  height:100% !important;
+                }
+              }
+            }
             /* Apply .ytLockupViewModelHorizontal styles when .ytLockupViewModelVertical is used */
             .ytLockupViewModelVertical {
               -moz-box-orient:vertical;
