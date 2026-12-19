@@ -98,8 +98,7 @@ ${messages.ads}:
 
 ${messages.recentChanges}:
 
-• ${messages.restoreSidebarSubscriptionsLink}${messages.desktopVersion}
-• ${messages.revertSidebarOrder}${messages.desktopVersion}
+• ${messages.restoreClassicSidebar}${messages.desktopVersion}
 • ${messages.revertGiantRelated}${messages.desktopVersion}
 • ${messages.hideViewsIcon}${messages.desktopVersion}
 • ${messages.showViewsOnSeparateLine}${messages.desktopVersion}

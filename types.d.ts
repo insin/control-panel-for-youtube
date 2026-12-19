@@ -196,10 +196,9 @@ export type UserSettings = {
   playerRemoveDelhiExperimentFlags: boolean
   redirectChannelToVideos: boolean
   redirectLogoToSubscriptions: boolean
+  restoreClassicSidebar: boolean
   restoreMiniplayerButton: boolean
-  restoreSidebarSubscriptionsLink: boolean
   revertGiantRelated: boolean
-  revertSidebarOrder: boolean
   revertWatchLayout: boolean
   searchThumbnailSize: 'large' | 'medium' | 'small' | 'xsmall'
   showChannelHeadersInListView: boolean

@@ -520,17 +520,14 @@
   "removePink": {
     "message": "Rosa Farbverlauf aus Fortschrittsbalken entfernen"
   },
+  "restoreClassicSidebar": {
+    "message": "Klassisches Seitenleistenlayout wiederherstellen"
+  },
   "restoreMiniplayerButton": {
     "message": "\"Miniplayer\"-Schaltfläche wiederherstellen"
   },
-  "restoreSidebarSubscriptionsLink": {
-    "message": "\"Abonnements\"-Link in der Seitenleiste wiederherstellen"
-  },
   "revertGiantRelated": {
     "message": "\"Ähnliche\"-Seitenleistenlayout wiederherstellen"
-  },
-  "revertSidebarOrder": {
-    "message": "Abonnements über Mein YouTube in der Seitenleiste anzeigen"
   },
   "revertWatchLayout": {
     "message": "Videoseitenlayout mit Seitenleiste deaktivieren"

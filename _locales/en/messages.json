@@ -520,17 +520,14 @@
   "removePink": {
     "message": "Remove pink gradient from progress bars"
   },
+  "restoreClassicSidebar": {
+    "message": "Restore classic sidebar layout"
+  },
   "restoreMiniplayerButton": {
     "message": "Restore Miniplayer button"
   },
-  "restoreSidebarSubscriptionsLink": {
-    "message": "Restore Subscriptions link in sidebar"
-  },
   "revertGiantRelated": {
     "message": "Restore Related sidebar layout"
-  },
-  "revertSidebarOrder": {
-    "message": "Show Subscriptions above You in sidebar"
   },
   "revertWatchLayout": {
     "message": "Disable side-panel video layout"

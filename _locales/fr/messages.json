@@ -520,17 +520,14 @@
   "removePink": {
     "message": "Supprimer le dégradé rose des barres de progression"
   },
+  "restoreClassicSidebar": {
+    "message": "Rétablir la disposition classique de la barre latérale"
+  },
   "restoreMiniplayerButton": {
     "message": "Restaurer le bouton du mini-lecteur"
   },
-  "restoreSidebarSubscriptionsLink": {
-    "message": "Restaurer le lien Abonnements dans la barre latérale"
-  },
   "revertGiantRelated": {
     "message": "Restaurer la disposition de la barre latérale des recommandations"
-  },
-  "revertSidebarOrder": {
-    "message": "Afficher Abonnements au-dessus de Vous dans la barre latérale"
   },
   "revertWatchLayout": {
     "message": "Désactiver la disposition vidéo avec panneaux latéraux"

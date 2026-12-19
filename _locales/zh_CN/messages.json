@@ -520,17 +520,14 @@
   "removePink": {
     "message": "从进度条中移除粉色渐变"
   },
+  "restoreClassicSidebar": {
+    "message": "恢复经典侧边栏布局"
+  },
   "restoreMiniplayerButton": {
     "message": "恢复迷你播放器按钮"
   },
-  "restoreSidebarSubscriptionsLink": {
-    "message": "恢复侧边栏中的“订阅”链接"
-  },
   "revertGiantRelated": {
     "message": "恢复相关视频侧边栏布局"
-  },
-  "revertSidebarOrder": {
-    "message": "在侧边栏中将“订阅”显示在“个人中心”上方"
   },
   "revertWatchLayout": {
     "message": "禁用带侧面板的视频页面布局"

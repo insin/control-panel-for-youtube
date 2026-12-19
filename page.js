@@ -99,10 +99,9 @@ const DEFAULT_SETTINGS = {
   playerRemoveDelhiExperimentFlags: false,
   redirectChannelToVideos: false,
   redirectLogoToSubscriptions: false,
+  restoreClassicSidebar: true,
   restoreMiniplayerButton: true,
-  restoreSidebarSubscriptionsLink: true,
   revertGiantRelated: true,
-  revertSidebarOrder: true,
   revertWatchLayout: false,
   searchThumbnailSize: 'xsmall',
   snapshotFormat: 'jpeg',
@@ -3344,7 +3343,7 @@ const configureCss = (() => {
           }
         `)
       }
-      if (settings.revertSidebarOrder) {
+      if (settings.restoreClassicSidebar) {
         cssRules.push(`
           #sections.ytd-guide-renderer[cpfyt-subscriptions-first] {
             display: flex;
@@ -3431,15 +3430,75 @@ const configureCss = (() => {
           }
         `)
       }
+      if (settings.restoreClassicSidebar) {
+        cssRules.push(`
+          ytd-guide-renderer[fox-layout][cpfyt-classic-sidebar] {
+            --paper-item-min-height: 40px;
+            [cpfyt-classic-section] {
+              margin: 12px 0 0 !important;
+              padding: 12px 0 0 !important;
+              border-top: 1px solid var(--cpfyt-outline);
+              #header { margin: 0; }
+              #expander-collapser-button { display: none; }
+              #section-items { margin-left: 0; padding-left: 0; }
+              #section-items::before { display: none; }
+              #header .guide-icon { display: none; }
+              #header .title { font-size: 1.6rem; font-weight: 500; }
+            }
+            [cpfyt-classic-section="you"], [cpfyt-classic-section="more"] { padding-top: 6px !important; }
+            [cpfyt-classic-section="more"] > #header { pointer-events: none; }
+            [cpfyt-classic-section="you"] #section-items {
+              display: flex;
+              flex-direction: column;
+              & > :has(a[href="/feed/downloads"]) { order: 1; }
+            }
+            ytd-guide-entry-renderer {
+              margin: 0;
+              width: calc(100% - 12px);
+              max-width: none;
+              transition: none !important;
+              scale: none !important;
+              border-radius: 10px;
+              --ytd-guide-collapse-label-opacity: 1;
+            }
+            tp-yt-paper-item.ytd-guide-entry-renderer {
+              padding: 0 12px;
+              height: 40px;
+              border-radius: 10px;
+            }
+            #endpoint.ytd-guide-entry-renderer {
+              border-radius: 10px;
+              transition: none !important;
+            }
+            ytd-guide-entry-renderer[active] { background-color: var(--cpfyt-additive-background) !important; }
+            #endpoint.ytd-guide-entry-renderer:is(:hover, :focus-visible) { background-color: var(--cpfyt-additive-background) !important; }
+            .guide-icon.ytd-guide-entry-renderer, yt-img-shadow.ytd-guide-entry-renderer {
+              scale: none !important;
+              transition: none !important;
+            }
+            .title.ytd-guide-entry-renderer {
+              font-family: Roboto, Arial, sans-serif;
+              font-size: 1.4rem;
+              line-height: 2rem;
+            }
+            #brand-rim, #interaction-layers, ytd-guide-entry-renderer::before { display: none; }
+            &[cpfyt-classic-subscriptions-link] [cpfyt-classic-section="subscriptions"] > #header { display: none; }
+          }
+        `)
+      }
       if (loggedIn && settings.tidyGuideSidebar) {
         hideCssSelectors.push(
           // Explore / More from YouTube / Report History
           'ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer :is([cpfyt-section="explore"], [cpfyt-section="more-from-youtube"], [cpfyt-section="report-history"])',
           // Footer
           'ytd-guide-renderer:not([fox-layout]) #footer.ytd-guide-renderer',
+          'ytd-guide-renderer[fox-layout] ytd-guide-collapsible-section-entry-renderer[has-header-toggle-section]',
+          'ytd-guide-renderer[fox-layout] #footer.ytd-guide-renderer',
         )
         if (settings.hideSidebarSubscriptions) {
-          if (settings.restoreSidebarSubscriptionsLink) {
+          hideCssSelectors.push('ytd-guide-renderer[fox-layout] ytd-guide-collapsible-section-entry-renderer:has(> #header a[href="/feed/subscriptions"]) > #section-items-wrapper')
+          cssRules.push(`ytd-guide-renderer[fox-layout][cpfyt-classic-subscriptions-link] [cpfyt-classic-section="subscriptions"] { display: none !important; }`)
+          if (settings.restoreClassicSidebar) {
             // Hide the entire section if we moved the Subscriptions header up
             hideCssSelectors.push('ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer [cpfyt-section="subscriptions"]')
           } else {
@@ -3450,7 +3509,7 @@ const configureCss = (() => {
           }
         }
         // Remove the bottom botder on the last visible section
-        let lastVisibleSection = (!settings.revertSidebarOrder || settings.hideSidebarSubscriptions && settings.restoreSidebarSubscriptionsLink) ? 'you' : 'subscriptions'
+        let lastVisibleSection = (!settings.restoreClassicSidebar || settings.hideSidebarSubscriptions) ? 'you' : 'subscriptions'
         cssRules.push(`ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer > .ytd-guide-renderer[cpfyt-section="${lastVisibleSection}"] { border-bottom: none; }`)
       }
     }
@@ -6321,12 +6380,104 @@ ${supportsAnchorPositioning ? `
   })
 }
 
+/** @param {Element} $guide */
+async function configureClassicSidebar($guide) {
+  globalObservers.get('classic Guide sidebar')?.disconnect()
+  if (!enabled || !settings.restoreClassicSidebar || !$guide?.hasAttribute('fox-layout')) return
+  let $items = await getElement('#items.ytd-guide-section-renderer', {
+    context: /** @type {HTMLElement} */ ($guide), name: 'classic sidebar items', observers: globalObservers,
+    stopIf: () => !enabled || !settings.restoreClassicSidebar,
+  })
+  if (!$items || !enabled || !settings.restoreClassicSidebar) return
+  let observers = new Map()
+  let sections = new WeakSet()
+  let $subscriptionsLink = null
+  let restoreSubscriptionsLink
+  $guide.setAttribute('cpfyt-classic-sidebar', '')
+
+  function configureSection($section) {
+    if (sections.has($section)) return
+    let href = $section.querySelector('#header a')?.getAttribute('href')
+    let sectionName = href == '/feed/you' ? 'you' : href == '/feed/subscriptions' ? 'subscriptions' : $section.hasAttribute('has-header-toggle-section') ? 'more' : null
+    if (!sectionName) return
+    let $contents = $section.querySelector('#section-items')
+    if (!$contents) return
+    sections.add($section)
+    let controller = /** @type {any} */ ($section).polymerController || $section
+    let expanded = $section.hasAttribute('is-expanded')
+    let originalCount
+    let forcedData
+    let forcedCount
+    $section.setAttribute('cpfyt-classic-section', sectionName)
+
+    function restoreEntries() {
+      if (!$section.isConnected) return
+      let data = controller.data
+      if (sectionName != 'subscriptions' && data?.sectionItems?.length && Number(data.expandedItemCount) > 0 && Number(data.expandedItemCount) < data.sectionItems.length) {
+        if (data !== forcedData) originalCount = data.expandedItemCount
+        forcedCount = data.sectionItems.length
+        forcedData = {...data, expandedItemCount: forcedCount}
+        controller.data = forcedData
+      }
+      if (href == '/feed/subscriptions' && settings.restoreClassicSidebar && !$subscriptionsLink?.isConnected && controller.data?.headerEntry?.guideEntryRenderer) {
+        $subscriptionsLink = document.createElement('ytd-guide-entry-renderer')
+        $subscriptionsLink.className = 'cpfyt-classic-subscriptions-link style-scope ytd-guide-section-renderer'
+        let linkController = /** @type {any} */ ($subscriptionsLink).polymerController || $subscriptionsLink
+        linkController.data = structuredClone(controller.data.headerEntry.guideEntryRenderer)
+        $items.insertBefore($subscriptionsLink, $items.querySelector('ytd-guide-collapsible-section-entry-renderer'))
+        $guide.setAttribute('cpfyt-classic-subscriptions-link', '')
+      }
+    }
+    if (href == '/feed/subscriptions') restoreSubscriptionsLink = restoreEntries
+
+    observeElement($section, () => {
+      if (!$section.hasAttribute('is-expanded')) $section.setAttribute('is-expanded', '')
+    }, {
+      name: `classic sidebar ${sectionName} expansion`, observers, leading: true,
+      onDisconnect() {
+        if (!expanded && $section.hasAttribute('is-expanded')) $section.removeAttribute('is-expanded')
+        $section.removeAttribute('cpfyt-classic-section')
+        if (forcedData && controller.data === forcedData && forcedData.expandedItemCount === forcedCount) {
+          controller.data = {...forcedData, expandedItemCount: originalCount}
+        }
+      },
+    }, {attributes: true, attributeFilter: ['is-expanded']})
+    observeElement($contents, restoreEntries, {
+      name: `classic sidebar ${sectionName} entries`, observers, leading: true,
+    })
+  }
+
+  globalObservers.set('classic Guide sidebar', {disconnect() {
+    disconnectObservers(observers, 'classic sidebar')
+    $subscriptionsLink?.remove()
+    $guide.removeAttribute('cpfyt-classic-sidebar')
+    $guide.removeAttribute('cpfyt-classic-subscriptions-link')
+  }})
+  observeElement($items, mutations => {
+    if (mutations.length == 0) {
+      for (let $section of $items.querySelectorAll(':scope > ytd-guide-collapsible-section-entry-renderer')) configureSection($section)
+    } else {
+      for (let mutation of mutations) {
+        for (let $node of mutation.addedNodes) {
+          if ($node instanceof HTMLElement && $node.matches('ytd-guide-collapsible-section-entry-renderer')) configureSection($node)
+        }
+      }
+    }
+    restoreSubscriptionsLink?.()
+  }, {name: 'classic sidebar sections', observers, leading: true})
+}
+
 async function handleDesktopGuideBar() {
   let $sidebarSectionsContainer = await getElement('ytd-guide-renderer > #sections', {
     name: 'sidebar sections container',
     observers: globalObservers,
   })
-  if (!$sidebarSectionsContainer || $sidebarSectionsContainer.closest('ytd-guide-renderer[fox-layout]')) return
+  if (!$sidebarSectionsContainer) return
+  let $guide = $sidebarSectionsContainer.closest('ytd-guide-renderer')
+  observeElement($guide, () => configureClassicSidebar($guide), {
+    name: 'Guide sidebar layout', observers: globalObservers, leading: true,
+  }, {attributes: true, attributeFilter: ['fox-layout']})
+  if ($sidebarSectionsContainer.closest('ytd-guide-renderer[fox-layout]')) return
 
   /**
    * @param {HTMLElement} $section
@@ -6351,7 +6502,7 @@ async function handleDesktopGuideBar() {
     $section.setAttribute('cpfyt-section', sectionName)
     if (sectionName == 'subscriptions' && $section.parentElement.children[1] === $section) {
       $sidebarSectionsContainer.setAttribute('cpfyt-subscriptions-first', '')
-      if (settings.restoreSidebarSubscriptionsLink) {
+      if (settings.restoreClassicSidebar) {
         run(() => {
           let $firstSection = $section.parentElement.children[0]
           if ($firstSection.querySelector('a[href="/feed/subscriptions"]')) return
@@ -6359,7 +6510,7 @@ async function handleDesktopGuideBar() {
           if (!$items) return
           $header.removeAttribute('is-header')
           $items.appendChild($header)
-          log ('restoreSidebarSubscriptionsLink: restored Subscriptions link')
+          log('classic sidebar: restored Subscriptions link')
         })
       }
     }

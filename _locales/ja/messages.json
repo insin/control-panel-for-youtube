@@ -519,17 +519,14 @@
   "removePink": {
     "message": "進捗バーからピンクのグラデーションを削除"
   },
+  "restoreClassicSidebar": {
+    "message": "従来のサイドバーのレイアウトに戻す"
+  },
   "restoreMiniplayerButton": {
     "message": "ミニプレーヤーボタンを復元する"
   },
-  "restoreSidebarSubscriptionsLink": {
-    "message": "サイドバーの「登録チャンネル」リンクを復元する"
-  },
   "revertGiantRelated": {
     "message": "関連動画のサイドバーレイアウトを復元する"
-  },
-  "revertSidebarOrder": {
-    "message": "サイドバーで「登録チャンネル」を「マイページ」の上に表示する"
   },
   "revertWatchLayout": {
     "message": "サイドパネル付き動画ページを無効化"
