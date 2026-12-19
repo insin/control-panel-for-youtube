@@ -1735,8 +1735,14 @@ const configureCss = (() => {
 
     if (settings.hideChannelWatermark) {
       if (desktop) {
+        cssRules.push(`
+          .iv-branding .branding-img-container,
+          .iv-branding .iv-click-target {
+            opacity: 0 !important;
+            pointer-events: none !important;
+          }
+        `)
         hideCssSelectors.push(
-          '.annotation.iv-branding',
           // Shorts
           '#pivot-button.ytd-reel-player-overlay-renderer',
         )
