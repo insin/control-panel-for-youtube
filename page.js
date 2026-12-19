@@ -3170,6 +3170,7 @@ const configureCss = (() => {
             display: block !important;
           }
         `)
+        // TODO Set responsive Shorts shelves' elements-per-row to at least shortsPerRow so collapsed shelves render enough items
         // TODO Add a count of the shorts in a shelf to the ytd-rich-shelf-renderer for this
         // if (shortsPerRow >= 6) {
         //   // Hide the Show more/Show less button if we're showing everything
@@ -5106,6 +5107,7 @@ async function observeDesktopRichGridItems(options) {
    */
   function processGridItem($gridItem, uniqueId) {
     manuallyTagVideo($gridItem, {hideDismissed: page === 'home'})
+    // TODO Remove the ytdRichItemRendererHost guard around the binding hook once the legacy grid is retired
     if ($gridItem.classList.contains('ytdRichItemRendererHost')) {
       if (!observesItemBindings) observesItemBindings = observeDesktopRichGridItemBindings($renderer)
       if (observesItemBindings) return
