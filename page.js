@@ -2133,6 +2133,7 @@ const configureCss = (() => {
           `ytm-chip-cloud-chip-renderer:has(> .chip-container[aria-label="${getString('MIXES')}"])`,
           // Home
           'ytm-rich-item-renderer:has(> ytm-radio-renderer)',
+          'ytm-rich-item-renderer:has(a[href*="start_radio=1"])',
           // Search result
           'ytm-compact-radio-renderer',
         )
