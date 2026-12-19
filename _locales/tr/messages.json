@@ -1,6 +1,6 @@
 {
   "addTakeSnapshot": {
-    "message": "Video menüsüne anlık görüntü almayı ekle"
+    "message": "Video menüsüne “Anlık görüntü al” ekle"
   },
   "ads": {
     "message": "Reklamlar ve promosyonlar"
@@ -15,10 +15,10 @@
     "message": "Her zaman sinema modunu kullan"
   },
   "animateHiding": {
-    "message": "Gizlemeyi animasyonla yap"
+    "message": "Gizlemeyi animasyonlu yap"
   },
   "animateHidingInfo": {
-    "message": "Ana sayfada ve Aboneliklerde"
+    "message": "Ana Sayfa ve Abonelikler'de"
   },
   "anyPercent": {
     "message": "herhangi bir %"
@@ -48,7 +48,7 @@
     }
   },
   "backupAndRestoreOptions": {
-    "message": "Yedekleme ve geri yükleme"
+    "message": "Yedekle ve geri yükle"
   },
   "blockAds": {
     "message": "Reklamları engelle"
@@ -72,16 +72,16 @@
     "message": "Hata ayıklama modu"
   },
   "debugInfo": {
-    "message": "Hata ayıklama günlüğünü açar"
+    "message": "Hata ayıklama günlüğünü etkinleştirir"
   },
   "debugLogGetElementStats": {
-    "message": "getElement() istatistiklerini günlüğe yaz"
+    "message": "getElement() istatistiklerini günlüğe kaydet"
   },
   "debugLogGridObservers": {
-    "message": "Izgara gözlemcilerini günlüğe yaz"
+    "message": "Izgara gözlemcilerini günlüğe kaydet"
   },
   "debugManualHiding": {
-    "message": "Manuel gizlemeyi hata ayıkla"
+    "message": "Manuel gizlemede hata ayıkla"
   },
   "debugManualHidingInfo": {
     "message": "Öğeleri gizlemek yerine vurgular"
@@ -99,22 +99,22 @@
     "message": "Cihaz teması"
   },
   "disableAIGeneratedChapters": {
-    "message": "Yapay zekâyla oluşturulan video bölümlerini devre dışı bırak"
+    "message": "Yapay zekayla oluşturulan video bölümlerini devre dışı bırak"
   },
   "disableAmbientMode": {
-    "message": "Ambient modunu devre dışı bırak"
+    "message": "Ambiyans modunu devre dışı bırak"
   },
   "disableAutoplay": {
     "message": "Otomatik oynatmayı devre dışı bırak"
   },
   "disableContinueWatching": {
-    "message": "\"Video duraklatıldı. İzlemeye devam edilsin mi?\" penceresini devre dışı bırak"
+    "message": "“Video duraklatıldı. İzlemeye devam edilsin mi?” açılır penceresini devre dışı bırak"
   },
   "disableHomeFeed": {
-    "message": "Ana sayfa akışını devre dışı bırak"
+    "message": "Ana Sayfa akışını devre dışı bırak"
   },
   "disableHomeFeedInfo": {
-    "message": "Yalnızca oturum açıkken; Abonelikler'e yönlendirir"
+    "message": "Yalnızca oturum açıkken - Abonelikler sayfasına yönlendirir"
   },
   "disableNumberKeySeeking": {
     "message": "Sayı tuşlarıyla atlamayı devre dışı bırak"
@@ -123,10 +123,10 @@
     "message": "Shorts kaydırmasını devre dışı bırak"
   },
   "disableStableVolume": {
-    "message": "Sabit sesi devre dışı bırak"
+    "message": "Sabit Ses Düzeyi'ni devre dışı bırak"
   },
   "disableStableVolumeInfo": {
-    "message": "Uygulamak için sayfa yenilemesi gerekir"
+    "message": "Uygulamak için sayfanın yenilenmesi gerekir"
   },
   "disableThemedHover": {
     "message": "Temalı üzerine gelme efektlerini devre dışı bırak"
@@ -138,7 +138,7 @@
     "message": "Devre dışı"
   },
   "displayHomeGridAsList": {
-    "message": "Ana sayfa ızgarasını liste olarak göster"
+    "message": "Ana Sayfa ızgarasını liste olarak göster"
   },
   "displaySubscriptionsGridAsList": {
     "message": "Abonelikler ızgarasını liste olarak göster"
@@ -165,20 +165,20 @@
     "message": "Ayarları dışa aktar"
   },
   "extensionDescription": {
-    "message": "Eksik seçenekler ve arayüz iyileştirmeleriyle YouTube üzerinde daha fazla kontrol sağlar",
-    "description": "<= 112 characters"
+    "message": "Eksik seçenekleri ve arayüz iyileştirmelerini ekleyerek YouTube üzerinde daha fazla denetim sağlar",
+    "description": "<= 112 karakter"
   },
   "extensionName": {
-    "message": "YouTube için Kontrol Paneli"
+    "message": "YouTube Kontrol Paneli"
   },
   "extensionNameDisabled": {
-    "message": "YouTube için Kontrol Paneli (devre dışı)"
+    "message": "YouTube Kontrol Paneli (devre dışı)"
   },
   "features": {
     "message": "Özellikler"
   },
   "featuresDisabledInfo": {
-    "message": "Değişiklikleriniz eklenti etkinleştirildiğinde uygulanır"
+    "message": "Değişiklikleriniz uzantı etkinleştirildiğinde uygulanacak"
   },
   "fixGhostCards": {
     "message": "Izgara yükleme yer tutucularını düzelt"
@@ -205,7 +205,7 @@
     }
   },
   "hideAI": {
-    "message": "Yapay zekâ özetlerini gizle"
+    "message": "Yapay zeka özetlerini gizle"
   },
   "hideAskButton": {
     "message": "Sor düğmesini gizle"
@@ -217,10 +217,10 @@
     "message": "Otomatik dublajlı videoları gizle"
   },
   "hideAutoDubbedInfo": {
-    "message": "Açıkça etiketlendiği yerlerde"
+    "message": "Açıkça etiketlenmiş olanlarda"
   },
   "hideChannelBanner": {
-    "message": "Kanal kapak görsellerini gizle"
+    "message": "Kanal banner görsellerini gizle"
   },
   "hideChannelWatermark": {
     "message": "Kanal filigranını gizle"
@@ -229,7 +229,7 @@
     "message": "Kanalları gizle"
   },
   "hideChannelsInfo": {
-    "message": "Video menülerine \"Kanalı gizle\" ekler"
+    "message": "Video menülerine “Kanalı gizle” seçeneğini ekler"
   },
   "hideChat": {
     "message": "Sohbeti gizle"
@@ -238,7 +238,7 @@
     "message": "Yalnızca tam ekranda"
   },
   "hideCollaborations": {
-    "message": "Aboneliklerde iş birliklerini gizle"
+    "message": "Abonelikler'de İş Birliklerini gizle"
   },
   "hideCommentGifs": {
     "message": "Yorumlardaki GIF'leri gizle"
@@ -262,61 +262,61 @@
     "message": "Video bitiş ekranı içeriğini gizle"
   },
   "hideExperiencingInterruptions": {
-    "message": "\"Kesinti mi yaşıyorsunuz?\" penceresini gizle"
+    "message": "“Kesintiler mi yaşıyorsunuz?” açılır penceresini gizle"
   },
   "hideExploreButton": {
-    "message": "Ana sayfadaki Keşfet düğmesini gizle"
+    "message": "Ana Sayfa'da Keşfet düğmesini gizle"
   },
   "hideHiddenVideos": {
-    "message": "Gizlenen videoları gizle"
+    "message": "Gizlenmiş videoları gizle"
   },
   "hideHiddenVideosInfo": {
-    "message": "\"Geri al\" düğmesini 5 saniye sonra gizler"
+    "message": "“Geri al” düğmesini 5 saniye sonra gizler"
   },
   "hideHomeCategories": {
-    "message": "Ana sayfadaki kategorileri gizle"
+    "message": "Ana Sayfa'daki kategorileri gizle"
   },
   "hideHomePosts": {
-    "message": "Ana sayfadaki gönderileri gizle"
+    "message": "Ana Sayfa'daki Gönderileri gizle"
   },
   "hideInfoPanels": {
     "message": "Bilgi panellerini gizle"
   },
   "hideJumpAheadButton": {
-    "message": "Premium İleri atla düğmesini gizle"
+    "message": "Premium “İleri atla” düğmesini gizle"
   },
   "hideLive": {
     "message": "Canlı videoları gizle"
   },
   "hideLowViews": {
-    "message": "İlgili bölümünde az izlenen videoları gizle"
+    "message": "İlgili videolarda düşük izlenmeli videoları gizle"
   },
   "hideMembersOnly": {
     "message": "Yalnızca üyelere özel videoları gizle"
   },
   "hideMerchEtc": {
-    "message": "Ürünleri, teklifleri vb. gizle"
+    "message": "Ürünler, Teklifler vb. gizle"
   },
   "hideMetadata": {
-    "message": "Video bilgilerini sadeleştir"
+    "message": "Video meta verilerini düzenle"
   },
   "hideMixes": {
-    "message": "Karışımları gizle"
+    "message": "Mix'leri gizle"
   },
   "hideMoviesAndTV": {
-    "message": "Filmleri ve TV'yi gizle"
+    "message": "Filmler ve TV'yi gizle"
   },
   "hideNextButton": {
     "message": "Sonraki düğmesini gizle"
   },
   "hideNextButtonInfo": {
-    "message": "Oynatma listesindeki bir video izlenmiyorken"
+    "message": "Oynatma listesindeki bir videoyu izlemiyorsanız"
   },
   "hideNotifications": {
     "message": "Bildirimleri gizle"
   },
   "hideOpenApp": {
-    "message": "Uygulamayı aç bağlantılarını gizle"
+    "message": "Uygulamayı Aç bağlantılarını gizle"
   },
   "hidePlaylists": {
     "message": "Oynatma listelerini gizle"
@@ -331,43 +331,43 @@
     "message": "Yalnızca videonun altında göründüklerinde"
   },
   "hideShareThanksClip": {
-    "message": "Paylaş, Teşekkürler, Klip vb. gizle"
+    "message": "Paylaş/Teşekkürler/Klip vb. gizle"
   },
   "hideShorts": {
-    "message": "Shorts'ları gizle"
+    "message": "Shorts'u gizle"
   },
   "hideShortsMetadataUntilHover": {
-    "message": "Üzerine gelinceye kadar Shorts bilgilerini gizle"
+    "message": "Shorts meta verilerini üzerine gelinene kadar gizle"
   },
   "hideShortsMusicLink": {
     "message": "Müzik bağlantısını gizle"
   },
   "hideShortsRelatedLink": {
-    "message": "Aynı kanalın ilgili Short bağlantısını gizle"
+    "message": "Aynı kanalın ilgili Shorts videosuna giden bağlantıyı gizle"
   },
   "hideShortsRemixButton": {
     "message": "Remix düğmesini gizle"
   },
   "hideShortsSuggestedActions": {
-    "message": "Önerilen işlemleri gizle"
+    "message": "Önerilen eylemleri gizle"
   },
   "hideSidebarSubscriptions": {
     "message": "Abonelikler listesini gizle"
   },
   "hideSidebarWhenEmpty": {
-    "message": "Boşken kenar çubuğunu gizle"
+    "message": "Kenar çubuğu boşsa gizle"
   },
   "hideSponsored": {
-    "message": "Sponsorlu videoları ve promosyonları gizle"
+    "message": "Sponsorlu videoları ve tanıtımları gizle"
   },
   "hideStreamed": {
-    "message": "Yayınlanmış videoları gizle"
+    "message": "Canlı yayını tamamlanmış videoları gizle"
   },
   "hideSubscriptionsChannelList": {
-    "message": "Aboneliklerdeki kanal listesini gizle"
+    "message": "Abonelikler'de kanal listesini gizle"
   },
   "hideSubscriptionsLatestBar": {
-    "message": "Aboneliklerdeki \"En son\" çubuğunu gizle"
+    "message": "Abonelikler'de “En yeni” çubuğunu gizle"
   },
   "hideSuggestedSections": {
     "message": "Öneri bölümlerini gizle"
@@ -382,25 +382,19 @@
     "message": "İzlenme simgesini gizle"
   },
   "hideVoiceSearch": {
-    "message": "Sesle aramayı gizle"
+    "message": "“Sesinle ara” düğmesini gizle"
   },
   "hideWatched": {
     "message": "İzlenen videoları gizle"
   },
   "hideWatchedThreshold": {
-    "message": "İzlenme %$AMOUNT$",
-    "placeholders": {
-      "amount": {
-        "content": "$1",
-        "example": "90"
-      }
-    }
+    "message": "İzlenme %"
   },
   "importSettings": {
     "message": "İçe aktar"
   },
   "importSettingsInfo": {
-    "message": "Bu tarayıcıdaki ayarların yerine geçer"
+    "message": "Bu tarayıcının ayarlarının yerini alır"
   },
   "importSettingsLabel": {
     "message": "Ayarları içe aktar"
@@ -408,7 +402,7 @@
   "invalidJsonFile": {
     "message": "Geçersiz JSON dosyası: $ERROR$",
     "placeholders": {
-      "error": {
+      "ERROR": {
         "content": "$1"
       }
     }
@@ -416,13 +410,13 @@
   "invalidSettings": {
     "message": "Geçersiz ayarlar: $KEYS$",
     "placeholders": {
-      "keys": {
+      "KEYS": {
         "content": "$1"
       }
     }
   },
   "invalidSettingsSchemaVersion": {
-    "message": "Ayar biçimi sürümü eksik veya geçersiz. Ayarları dışa aktar ile oluşturulmuş bir dosya seçin"
+    "message": "Ayar biçimi sürümü eksik veya geçersiz. Ayarları dışa aktar özelliğiyle oluşturulmuş bir dışa aktarım dosyası seçin"
   },
   "large": {
     "message": "Büyük"
@@ -434,10 +428,10 @@
     "message": "Orta"
   },
   "minimumShortsPerRow": {
-    "message": "Satır başına en az Shorts"
+    "message": "Satır başına en az Shorts sayısı"
   },
   "mobileGridView": {
-    "message": "Abonelikler ve Arama için ızgara görünümü kullan (yalnızca dikey)"
+    "message": "Abonelikler ve Arama için ızgara görünümünü kullan (yalnızca dikey)"
   },
   "mobileOnly": {
     "message": "Yalnızca mobil"
@@ -470,7 +464,7 @@
     "message": "Seçenekler stili"
   },
   "pauseChannelTrailers": {
-    "message": "Kanal fragmanlarını otomatik duraklat"
+    "message": "Kanal fragmanlarını otomatik olarak duraklat"
   },
   "playback": {
     "message": "Oynatma"
@@ -479,22 +473,22 @@
     "message": "Oynatıcı kontrollerinin arka planı"
   },
   "playerFixFullScreenButton": {
-    "message": "Tam ekranı açıp kapatmak için köşe tıklamasını geri yükle"
+    "message": "Tam ekranı açıp kapatmak için köşeye tıklamayı geri getir"
   },
   "playerHideFullScreenControls": {
-    "message": "Tam ekran işlem çubuğunu gizle"
+    "message": "Tam ekran eylem çubuğunu gizle"
   },
   "playerHideFullScreenMoreActions": {
-    "message": "Tam ekrandaki \"Diğer işlemler\" menüsünü gizle"
+    "message": "Tam ekranda “Diğer işlemler” menüsünü gizle"
   },
   "playerHideFullScreenMoreVideos": {
-    "message": "Tam ekranda \"Daha fazla video\"yu gizle"
+    "message": "Tam ekranda “Diğer videolar” bölümünü gizle"
   },
   "playerHideFullScreenTitle": {
     "message": "Tam ekran başlığını gizle"
   },
   "playerHideFullScreenVoting": {
-    "message": "Tam ekrandaki beğen ve beğenme düğmelerini gizle"
+    "message": "Tam ekranda beğen/beğenme düğmelerini gizle"
   },
   "playerRemoveDelhiExperimentFlags": {
     "message": "Klasik oynatıcı kontrollerini kullan"
@@ -521,28 +515,25 @@
     "message": "YouTube logosunu Abonelikler'e bağla"
   },
   "redirectShorts": {
-    "message": "Shorts'ları normal oynatıcıya yönlendir"
+    "message": "Shorts'u normal oynatıcıya yönlendir"
   },
   "removePink": {
     "message": "İlerleme çubuklarındaki pembe geçişi kaldır"
   },
+  "restoreClassicSidebar": {
+    "message": "Klasik kenar çubuğu düzenini geri yükle"
+  },
   "restoreMiniplayerButton": {
     "message": "Mini oynatıcı düğmesini geri yükle"
   },
-  "restoreSidebarSubscriptionsLink": {
-    "message": "Kenar çubuğundaki Abonelikler bağlantısını geri yükle"
-  },
   "revertGiantRelated": {
-    "message": "İlgili kenar çubuğu düzenini geri yükle"
-  },
-  "revertSidebarOrder": {
-    "message": "Kenar çubuğunda Abonelikleri Siz'in üstünde göster"
+    "message": "İlgili videolar kenar çubuğu düzenini geri yükle"
   },
   "revertWatchLayout": {
-    "message": "Yan panel video düzenini devre dışı bırak"
+    "message": "Yan panelli video düzenini devre dışı bırak"
   },
   "revertWatchLayoutInfo": {
-    "message": "Deneysel: uygulamak için sayfayı yeniden yükle"
+    "message": "Uygulamak için yeniden yükleyin"
   },
   "searchFeatures": {
     "message": "Özellik ara…"
@@ -557,10 +548,10 @@
     "message": "Ayarlar dışa aktarılamadı. Lütfen tekrar deneyin."
   },
   "settingsExtensionMismatch": {
-    "message": "Bu ayar dosyası bu eklentiye ait değil. Bu eklentiyle oluşturulmuş bir dışa aktarma seçin."
+    "message": "Bu ayar dosyası bu uzantıya ait değil. Bu uzantı tarafından oluşturulmuş bir ayar dışa aktarımı seçin."
   },
   "settingsImportFailed": {
-    "message": "İçe aktarma başarısız oldu. Bu tarayıcıdaki ayarlarınız değiştirilmedi. Lütfen tekrar deneyin."
+    "message": "İçe aktarma başarısız oldu. Bu tarayıcıdaki ayarlarınız değiştirilmedi. Lütfen tekrar deneyin"
   },
   "settingsImported": {
     "message": "Ayarlar içe aktarıldı"
@@ -578,7 +569,7 @@
     "message": "Liste görünümünde kanal başlıklarını göster"
   },
   "showFullVideoTitles": {
-    "message": "Video başlıklarını tam göster"
+    "message": "Video başlıklarının tamamını göster"
   },
   "showViewsOnSeparateLine": {
     "message": "İzlenme sayısını ayrı satırda göster"
@@ -596,27 +587,27 @@
     "message": "Kalite"
   },
   "stopShortsLooping": {
-    "message": "Shorts döngüsünü durdur"
+    "message": "Shorts'un döngüye girmesini durdur"
   },
   "tidyGuideSidebar": {
-    "message": "Rehber kenar çubuğunu sadeleştir"
+    "message": "Rehber kenar çubuğunu düzenle"
   },
   "transparent": {
-    "message": "Şeffaf"
+    "message": "Saydam"
   },
   "unknownSettings": {
-    "message": "Bu dosya, bu sürümün tanımadığı ayarlar içeriyor: $KEYS$. İçe aktarmadan önce eklentiyi güncelleyin.",
+    "message": "Bu dosya, bu sürümün tanımadığı ayarlar içeriyor: $KEYS$. İçe aktarmadan önce uzantıyı güncelleyin.",
     "placeholders": {
-      "keys": {
+      "KEYS": {
         "content": "$1"
       }
     }
   },
   "unsupportedSettingsSchemaVersion": {
-    "message": "Bu ayar dosyası desteklenmeyen bir biçim kullanıyor. Eklentiyi güncelleyip tekrar deneyin."
+    "message": "Bu ayar dosyası desteklenmeyen bir biçim kullanıyor. Uzantıyı güncelleyip tekrar deneyin."
   },
   "useSquareCorners": {
-    "message": "Küçük resim ve videolarda kare köşe kullan"
+    "message": "Küçük resimler ve videolar için köşeli kenarlar kullan"
   },
   "videoFiltering": {
     "message": "Video filtreleme"
