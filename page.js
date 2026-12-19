@@ -1675,15 +1675,20 @@ const configureCss = (() => {
         /* Ask YouTube header and suggestions on focus */
         yt-searchbox .ytSearchboxComponentAiSuggestionsContainer,
         yt-searchbox .ytSearchboxComponentSuggestionsContainer div:has(> .ytSearchboxComponentSuggestionsHeader),
-        /* Suggestions container */
-        yt-searchbox:has([client-ve-type="307188"], .ytSearchboxComponentSuggestionsHeader, .ytSearchboxComponentAiSuggestionsContainer):has(textarea[name="search_query"]:placeholder-shown) .ytSearchboxComponentSuggestionsContainer,
         /* Ask YouTube Search results chip */
         yt-chip-cloud-chip-renderer[chip-style="STYLE_AI_MODE_CHIP"] {
           display: none !important;
         }
-        /* Round the bottom of the input when suggestions are being hidden */
-        yt-searchbox.ytSearchboxComponentHostUnified:has([client-ve-type="307188"], .ytSearchboxComponentSuggestionsHeader, .ytSearchboxComponentAiSuggestionsContainer):has(textarea[name="search_query"]:placeholder-shown) .ytSearchboxComponentInputWrapperIsFocused {
-          border-radius: 28px;
+        yt-searchbox:has([client-ve-type="307188"], .ytSearchboxComponentSuggestionsHeader, .ytSearchboxComponentAiSuggestionsContainer):has(textarea[name="search_query"]:placeholder-shown) {
+          .ytSuggestionComponentSuggestion:not(.ytSuggestionComponentPersonalizedSuggestion),
+          .ytSearchboxComponentReportButton,
+          .ytSearchboxComponentSuggestionsContainer:not(:has(.ytSuggestionComponentPersonalizedSuggestion)) {
+            display: none !important;
+          }
+          /* Round the bottom of the input when suggestions are being hidden */
+          &.ytSearchboxComponentHostUnified:not(:has(.ytSuggestionComponentPersonalizedSuggestion)) .ytSearchboxComponentInputWrapperIsFocused {
+            border-radius: 28px;
+          }
         }
       `)
     }
