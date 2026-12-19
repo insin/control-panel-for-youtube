@@ -3350,20 +3350,19 @@ const configureCss = (() => {
       }
       if (settings.restoreClassicSidebar) {
         cssRules.push(`
-          #sections.ytd-guide-renderer[cpfyt-subscriptions-first] {
+          ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer {
             display: flex;
             flex-direction: column;
           }
           /* Keep the top section where it is */
-          #sections.ytd-guide-renderer[cpfyt-subscriptions-first] > :nth-child(1) {
+          ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer > :nth-child(1) {
             order: -3;
           }
-          /* Move You up */
-          #sections.ytd-guide-renderer[cpfyt-subscriptions-first] > ytd-guide-section-renderer[cpfyt-section="you"] {
+          /* Show Subscriptions before You */
+          ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer > ytd-guide-section-renderer[cpfyt-section="subscriptions"] {
             order: -2;
           }
-          /* Move Subscriptions down */
-          #sections.ytd-guide-renderer[cpfyt-subscriptions-first] > ytd-guide-section-renderer[cpfyt-section="subscriptions"] {
+          ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer > ytd-guide-section-renderer[cpfyt-section="you"] {
             order: -1;
           }
           ytd-guide-renderer[fox-layout] #items.ytd-guide-section-renderer {
@@ -3513,9 +3512,8 @@ const configureCss = (() => {
             )
           }
         }
-        // Remove the bottom botder on the last visible section
-        let lastVisibleSection = (!settings.restoreClassicSidebar || settings.hideSidebarSubscriptions) ? 'you' : 'subscriptions'
-        cssRules.push(`ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer > .ytd-guide-renderer[cpfyt-section="${lastVisibleSection}"] { border-bottom: none; }`)
+        // Remove the bottom border on the last visible section
+        cssRules.push(`ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer > .ytd-guide-renderer[cpfyt-section="you"] { border-bottom: none; }`)
       }
     }
     //#endregion
@@ -6505,8 +6503,8 @@ async function handleDesktopGuideBar() {
     }
     if (!sectionName) return
     $section.setAttribute('cpfyt-section', sectionName)
-    if (sectionName == 'subscriptions' && $section.parentElement.children[1] === $section) {
-      $sidebarSectionsContainer.setAttribute('cpfyt-subscriptions-first', '')
+    if (sectionName == 'subscriptions') {
+      if ($section.parentElement.children[1] === $section) $sidebarSectionsContainer.setAttribute('cpfyt-subscriptions-first', '')
       if (settings.restoreClassicSidebar) {
         run(() => {
           let $firstSection = $section.parentElement.children[0]
