@@ -6243,7 +6243,8 @@ function hideWatched($video) {
   if (mobile) {
     $progressBar = $video.querySelector(`
       .YtmThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress,
-      .ytwThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress
+      .ytwThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress,
+      .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment
     `)
   }
   let hide = false
