@@ -2595,6 +2595,7 @@ const configureCss = (() => {
           #thumbnail.ytd-macro-markers-list-item-renderer,
           .ytCollectionsStackCollectionStack1,
           .ytCollectionsStackCollectionStack2,
+          .ytdVideoPreviewRoundedCornersLarge .ytdVideoPreviewMediaContainer,
           /* Old: scoped ghost thumbnail */
           .rich-thumbnail.ytd-ghost-grid-renderer,
           /* New: ghost thumbnail class */
