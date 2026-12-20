@@ -104,6 +104,7 @@ export const DEFAULT_SETTINGS = {
   snapshotQuality: '0.92',
   showChannelHeadersInListView: true,
   showViewsOnSeparateLine: true,
+  sidebarYouAboveSubscriptions: false,
   tidyGuideSidebar: true,
   // Mobile only
   allowBackgroundPlay: true,

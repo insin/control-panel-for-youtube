@@ -576,6 +576,9 @@
   "showViewsOnSeparateLineInfo": {
     "message": "グリッドアイテム内"
   },
+  "sidebarYouAboveSubscriptions": {
+    "message": "「マイページ」を「登録チャンネル」の上に表示する"
+  },
   "small": {
     "message": "小"
   },

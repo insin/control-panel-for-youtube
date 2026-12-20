@@ -108,6 +108,7 @@ const DEFAULT_SETTINGS = {
   snapshotQuality: '0.92',
   showChannelHeadersInListView: true,
   showViewsOnSeparateLine: true,
+  sidebarYouAboveSubscriptions: false,
   tidyGuideSidebar: true,
   // Mobile only
   allowBackgroundPlay: true,
@@ -3383,7 +3384,7 @@ const configureCss = (() => {
         `)
       }
       if (settings.restoreClassicSidebar) {
-        cssRules.push(`
+        cssRules.push(settings.sidebarYouAboveSubscriptions ? `
           ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer {
             display: flex;
             flex-direction: column;
@@ -3392,13 +3393,15 @@ const configureCss = (() => {
           ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer > :nth-child(1) {
             order: -3;
           }
-          /* Show Subscriptions before You */
+          /* Show You before Subscriptions in the old layout */
           ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer > ytd-guide-section-renderer[cpfyt-section="subscriptions"] {
-            order: -2;
-          }
-          ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer > ytd-guide-section-renderer[cpfyt-section="you"] {
             order: -1;
           }
+          ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer > ytd-guide-section-renderer[cpfyt-section="you"] {
+            order: -2;
+          }
+        ` : `
+          /* Show Subscriptions before You in the new layout */
           ytd-guide-renderer[fox-layout] #items.ytd-guide-section-renderer {
             display: flex;
             flex-direction: column;
@@ -3547,7 +3550,8 @@ const configureCss = (() => {
           }
         }
         // Remove the bottom border on the last visible section
-        cssRules.push(`ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer > .ytd-guide-renderer[cpfyt-section="you"] { border-bottom: none; }`)
+        let lastSection = settings.restoreClassicSidebar && settings.sidebarYouAboveSubscriptions && !settings.hideSidebarSubscriptions ? 'subscriptions' : 'you'
+        cssRules.push(`ytd-guide-renderer:not([fox-layout]) #sections.ytd-guide-renderer > .ytd-guide-renderer[cpfyt-section="${lastSection}"] { border-bottom: none; }`)
       }
     }
     //#endregion

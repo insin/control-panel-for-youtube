@@ -110,6 +110,7 @@ export const currentSettingsSchema = {
   snapshotQuality: oneOf(['1.0', '0.92', '0.75', '0.5']),
   showChannelHeadersInListView: boolean(),
   showViewsOnSeparateLine: boolean(),
+  sidebarYouAboveSubscriptions: boolean(),
   tidyGuideSidebar: boolean(),
   allowBackgroundPlay: boolean(),
   hideExploreButton: boolean(),

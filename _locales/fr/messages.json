@@ -577,6 +577,9 @@
   "showViewsOnSeparateLineInfo": {
     "message": "Dans les éléments de la grille"
   },
+  "sidebarYouAboveSubscriptions": {
+    "message": "Placer Vous au-dessus des Abonnements"
+  },
   "small": {
     "message": "Petit"
   },

@@ -203,6 +203,7 @@ export type UserSettings = {
   searchThumbnailSize: 'large' | 'medium' | 'small' | 'xsmall'
   showChannelHeadersInListView: boolean
   showViewsOnSeparateLine: boolean
+  sidebarYouAboveSubscriptions: boolean
   snapshotFormat: 'jpeg' | 'png'
   snapshotQuality: string
   tidyGuideSidebar: boolean

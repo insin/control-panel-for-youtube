@@ -574,6 +574,9 @@
   "showViewsOnSeparateLineInfo": {
     "message": "在网格项目中"
   },
+  "sidebarYouAboveSubscriptions": {
+    "message": "将“个人中心”显示在“订阅”上方"
+  },
   "small": {
     "message": "小号"
   },

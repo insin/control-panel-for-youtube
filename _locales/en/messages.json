@@ -577,6 +577,9 @@
   "showViewsOnSeparateLineInfo": {
     "message": "In grid items"
   },
+  "sidebarYouAboveSubscriptions": {
+    "message": "Place You above Subscriptions"
+  },
   "small": {
     "message": "Small"
   },
