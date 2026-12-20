@@ -48,7 +48,7 @@
     }
   },
   "backupAndRestoreOptions": {
-    "message": "Backup & restore"
+    "message": "Sichern & Wiederherstellen"
   },
   "blockAds": {
     "message": "Werbung blockieren"
@@ -63,7 +63,7 @@
     "message": "Kanalseiten"
   },
   "clearFeatureSearch": {
-    "message": "Clear search"
+    "message": "Suche leeren"
   },
   "dark": {
     "message": "Dunkel"
@@ -135,7 +135,7 @@
     "message": "Videovorschau deaktivieren"
   },
   "disabled": {
-    "message": "Disabled"
+    "message": "Deaktiviert"
   },
   "displayHomeGridAsList": {
     "message": "Startseiten-Raster als Liste anzeigen"
@@ -159,10 +159,10 @@
     "message": "Experimentelle Funktionen"
   },
   "exportSettings": {
-    "message": "Export"
+    "message": "Exportieren"
   },
   "exportSettingsLabel": {
-    "message": "Export settings"
+    "message": "Einstellungen exportieren"
   },
   "extensionDescription": {
     "message": "Mehr Kontrolle über YouTube durch Hinzufügen fehlender Optionen und Verbesserungen der Benutzeroberfläche",
@@ -178,7 +178,7 @@
     "message": "Funktionen"
   },
   "featuresDisabledInfo": {
-    "message": "Your changes will apply when the extension is enabled"
+    "message": "Ihre Änderungen werden wirksam, wenn die Erweiterung aktiviert ist"
   },
   "fixGhostCards": {
     "message": "Platzhalter für das Laden von Rastern korrigieren"
@@ -391,16 +391,16 @@
     "message": "% Gesehen"
   },
   "importSettings": {
-    "message": "Import"
+    "message": "Importieren"
   },
   "importSettingsInfo": {
-    "message": "Replaces this browser's settings"
+    "message": "Einstellungen in diesem Browser ersetzen"
   },
   "importSettingsLabel": {
-    "message": "Import settings"
+    "message": "Einstellungen importieren"
   },
   "invalidJsonFile": {
-    "message": "Invalid JSON file: $ERROR$",
+    "message": "Ungültige JSON-Datei: $ERROR$",
     "placeholders": {
       "ERROR": {
         "content": "$1"
@@ -408,7 +408,7 @@
     }
   },
   "invalidSettings": {
-    "message": "Invalid settings: $KEYS$",
+    "message": "Ungültige Einstellung: $KEYS$",
     "placeholders": {
       "KEYS": {
         "content": "$1"
@@ -416,7 +416,7 @@
     }
   },
   "invalidSettingsSchemaVersion": {
-    "message": "Missing or invalid settings format version. Select a settings export created using Export settings"
+    "message": "Ungültiges Format der Einstellungen. Wählen Sie einen mit „Einstellungen exportieren“ erstellten Export aus."
   },
   "large": {
     "message": "Groß"
@@ -440,28 +440,28 @@
     "message": "Navigation & Feeds"
   },
   "noFileSelected": {
-    "message": "No file selected"
+    "message": "Keine Datei ausgewählt"
   },
   "noMatchingFeatures": {
-    "message": "No matching features"
+    "message": "Keine passenden Funktionen"
   },
   "noSettingsObject": {
-    "message": "No settings object found in JSON file"
+    "message": "In der JSON-Datei wurde kein Einstellungsobjekt gefunden"
   },
   "openOptionsPage": {
-    "message": "Open the options page"
+    "message": "Optionsseite öffnen"
   },
   "option_automatic": {
-    "message": "Automatic"
+    "message": "Automatisch"
   },
   "optionsPageExportSettingsNote": {
-    "message": "Use the options page to export settings"
+    "message": "Verwenden Sie die Optionsseite, um Einstellungen zu exportieren"
   },
   "optionsPageImportSettingsNote": {
-    "message": "Use the options page to import settings"
+    "message": "Verwenden Sie die Optionsseite, um Einstellungen zu importieren"
   },
   "optionsStyle": {
-    "message": "Options style"
+    "message": "Stil der Optionen"
   },
   "pauseChannelTrailers": {
     "message": "Kanaltrailer automatisch pausieren"
@@ -542,31 +542,31 @@
     "message": "Zum Anwenden neu laden"
   },
   "searchFeatures": {
-    "message": "Search features…"
+    "message": "Funktionen suchen…"
   },
   "searchThumbnailSize": {
     "message": "Miniaturbildgröße suchen"
   },
   "settings": {
-    "message": "Settings"
+    "message": "Einstellungen"
   },
   "settingsExportFailed": {
-    "message": "Settings could not be exported. Please try again."
+    "message": "Einstellungen konnten nicht exportiert werden. Bitte versuchen Sie es erneut."
   },
   "settingsExtensionMismatch": {
-    "message": "This settings file is not for this extension. Select a settings export created by this extension."
+    "message": "Diese Einstellungsdatei ist nicht für diese Erweiterung. Wählen Sie einen von dieser Erweiterung erstellten Export aus."
   },
   "settingsImportFailed": {
-    "message": "Import failed. Your settings in this browser have not been changed. Please try again"
+    "message": "Der Import ist fehlgeschlagen. Ihre Einstellungen in diesem Browser wurden nicht geändert. Bitte versuchen Sie es erneut."
   },
   "settingsImported": {
-    "message": "Settings imported"
+    "message": "Einstellungen importiert"
   },
   "settingsMigrationFailed": {
-    "message": "This settings file could not be converted to the current format. No settings were changed."
+    "message": "Diese Einstellungsdatei konnte nicht in das aktuelle Format konvertiert werden. Es wurden keine Einstellungen geändert."
   },
   "settingsNotImported": {
-    "message": "Settings not imported"
+    "message": "Einstellungen nicht importiert"
   },
   "shorts": {
     "message": "Kurzfilme"
@@ -605,7 +605,7 @@
     "message": "Transparent"
   },
   "unknownSettings": {
-    "message": "This file contains settings this version does not recognise: $KEYS$. Update the extension before importing it.",
+    "message": "Diese Datei enthält Einstellungen, die diese Version nicht erkennt: $KEYS$. Aktualisieren Sie die Erweiterung, bevor Sie sie importieren.",
     "placeholders": {
       "KEYS": {
         "content": "$1"
@@ -613,7 +613,7 @@
     }
   },
   "unsupportedSettingsSchemaVersion": {
-    "message": "This settings file uses an unsupported format. Update the extension and try again."
+    "message": "Diese Einstellungsdatei verwendet ein nicht unterstütztes Format. Aktualisieren Sie die Erweiterung und versuchen Sie es erneut."
   },
   "useSquareCorners": {
     "message": "Eckige Ecken für Miniaturbilder und Videos verwenden"
