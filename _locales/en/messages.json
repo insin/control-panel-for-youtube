@@ -526,6 +526,9 @@
   "restoreMiniplayerButton": {
     "message": "Restore Miniplayer button"
   },
+  "restoreSidebarYouLinks": {
+    "message": "Restore Liked videos and Your videos links"
+  },
   "revertGiantRelated": {
     "message": "Restore Related sidebar layout"
   },

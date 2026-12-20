@@ -526,6 +526,9 @@
   "restoreMiniplayerButton": {
     "message": "Restaurer le bouton du mini-lecteur"
   },
+  "restoreSidebarYouLinks": {
+    "message": "Rétablir les liens Vidéos « J’aime » et Vos vidéos"
+  },
   "revertGiantRelated": {
     "message": "Restaurer la disposition de la barre latérale des recommandations"
   },

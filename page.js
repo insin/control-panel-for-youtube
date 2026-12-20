@@ -101,6 +101,7 @@ const DEFAULT_SETTINGS = {
   redirectLogoToSubscriptions: false,
   restoreClassicSidebar: true,
   restoreMiniplayerButton: true,
+  restoreSidebarYouLinks: true,
   revertGiantRelated: true,
   revertWatchLayout: false,
   searchThumbnailSize: 'xsmall',
@@ -6565,7 +6566,7 @@ async function configureClassicSidebar($guide) {
     function restoreEntries() {
       if (!$section.isConnected) return
       let data = controller.data
-      if (sectionName != 'subscriptions' && data?.sectionItems?.length && Number(data.expandedItemCount) > 0 && Number(data.expandedItemCount) < data.sectionItems.length) {
+      if ((sectionName == 'more' || sectionName == 'you' && settings.restoreSidebarYouLinks) && data?.sectionItems?.length && Number(data.expandedItemCount) > 0 && Number(data.expandedItemCount) < data.sectionItems.length) {
         if (data !== forcedData) originalCount = data.expandedItemCount
         forcedCount = data.sectionItems.length
         forcedData = {...data, expandedItemCount: forcedCount}

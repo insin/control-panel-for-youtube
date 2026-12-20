@@ -198,6 +198,7 @@ export type UserSettings = {
   redirectLogoToSubscriptions: boolean
   restoreClassicSidebar: boolean
   restoreMiniplayerButton: boolean
+  restoreSidebarYouLinks: boolean
   revertGiantRelated: boolean
   revertWatchLayout: boolean
   searchThumbnailSize: 'large' | 'medium' | 'small' | 'xsmall'

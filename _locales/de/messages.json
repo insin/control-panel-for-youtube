@@ -526,6 +526,9 @@
   "restoreMiniplayerButton": {
     "message": "\"Miniplayer\"-Schaltfläche wiederherstellen"
   },
+  "restoreSidebarYouLinks": {
+    "message": "Links zu Videos, die ich mag und Meine Videos wiederherstellen"
+  },
   "revertGiantRelated": {
     "message": "\"Ähnliche\"-Seitenleistenlayout wiederherstellen"
   },

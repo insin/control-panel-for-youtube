@@ -526,6 +526,9 @@
   "restoreMiniplayerButton": {
     "message": "恢复迷你播放器按钮"
   },
+  "restoreSidebarYouLinks": {
+    "message": "恢复“喜欢的视频”和“你的视频”链接"
+  },
   "revertGiantRelated": {
     "message": "恢复相关视频侧边栏布局"
   },

@@ -103,6 +103,7 @@ export const currentSettingsSchema = {
   redirectLogoToSubscriptions: boolean(),
   restoreClassicSidebar: boolean(),
   restoreMiniplayerButton: boolean(),
+  restoreSidebarYouLinks: boolean(),
   revertGiantRelated: boolean(),
   revertWatchLayout: boolean(),
   searchThumbnailSize: oneOf(['large', 'medium', 'small', 'xsmall']),

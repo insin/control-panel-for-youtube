@@ -525,6 +525,9 @@
   "restoreMiniplayerButton": {
     "message": "ミニプレーヤーボタンを復元する"
   },
+  "restoreSidebarYouLinks": {
+    "message": "「高く評価した動画」と「作成した動画」のリンクを復元する"
+  },
   "revertGiantRelated": {
     "message": "関連動画のサイドバーレイアウトを復元する"
   },

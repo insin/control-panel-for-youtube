@@ -97,6 +97,7 @@ export const DEFAULT_SETTINGS = {
   redirectLogoToSubscriptions: false,
   restoreClassicSidebar: true,
   restoreMiniplayerButton: true,
+  restoreSidebarYouLinks: true,
   revertGiantRelated: true,
   revertWatchLayout: false,
   searchThumbnailSize: 'xsmall',
