@@ -532,6 +532,9 @@
   "revertGiantRelated": {
     "message": "Restaurer la disposition de la barre latérale des recommandations"
   },
+  "revertTitleFont": {
+    "message": "Rétablir l’ancienne police des titres"
+  },
   "revertWatchLayout": {
     "message": "Désactiver la disposition vidéo avec panneaux latéraux"
   },

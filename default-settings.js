@@ -46,6 +46,7 @@ export const DEFAULT_SETTINGS = {
   playerHideFullScreenMoreVideos: true,
   redirectShorts: true,
   removePink: true,
+  revertTitleFont: false,
   showFullVideoTitles: false,
   stopShortsLooping: true,
   useSquareCorners: false,

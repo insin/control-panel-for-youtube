@@ -532,6 +532,9 @@
   "revertGiantRelated": {
     "message": "\"Ähnliche\"-Seitenleistenlayout wiederherstellen"
   },
+  "revertTitleFont": {
+    "message": "Vorherige Schriftart für Titel wiederherstellen"
+  },
   "revertWatchLayout": {
     "message": "Videoseitenlayout mit Seitenleiste deaktivieren"
   },

@@ -50,6 +50,7 @@ const DEFAULT_SETTINGS = {
   playerHideFullScreenMoreVideos: true,
   redirectShorts: true,
   removePink: true,
+  revertTitleFont: false,
   showFullVideoTitles: false,
   stopShortsLooping: true,
   useSquareCorners: false,
@@ -1547,6 +1548,115 @@ function waitFor(fn, name, {
 //#endregion
 
 //#region CSS
+async function configureTitleFont() {
+  const name = 'title font'
+  if (!enabled || !settings.revertTitleFont) {
+    globalObservers.get(name)?.disconnect()
+    return
+  }
+  if (globalObservers.has(name)) return
+  const $head = await getElement('head', {
+    context: document,
+    name: 'head (title font)',
+    observers: globalObservers,
+    stopIf: () => !enabled || !settings.revertTitleFont,
+  })
+  if (!$head || !enabled || !settings.revertTitleFont || globalObservers.has(name)) return
+
+  /** @type {Map<CSSStyleDeclaration, Map<string, {value: string, priority: string}>>} */
+  const originals = new Map()
+  const marquee = /(["']?)YouTube Marquee(?: Beta)?\1(?=\s*(?:,|$))/i
+  /**
+   * @param {CSSStyleDeclaration} style
+   * @param {string} property
+   * @param {string} value
+   */
+  function change(style, property, value) {
+    if (style.getPropertyValue(property) == value) return
+    if (!originals.has(style)) originals.set(style, new Map())
+    const saved = originals.get(style)
+    if (!saved.has(property)) saved.set(property, {
+      value: style.getPropertyValue(property), priority: style.getPropertyPriority(property),
+    })
+    style.setProperty(property, value, style.getPropertyPriority(property))
+  }
+  /**
+   * @param {CSSStyleSheet | CSSGroupingRule} parent
+   * @param {CSSStyleDeclaration[]} styles
+   * @param {Set<object>} visited
+   */
+  function collect(parent, styles, visited) {
+    if (visited.has(parent)) return
+    visited.add(parent)
+    let rules
+    try {
+      rules = parent.cssRules
+    } catch {
+      return
+    }
+    for (const rule of rules) {
+      if (rule instanceof CSSStyleRule) styles.push(rule.style)
+      if (rule instanceof CSSImportRule && rule.styleSheet) collect(rule.styleSheet, styles, visited)
+      else if ('cssRules' in rule) collect(/** @type {CSSGroupingRule} */ (rule), styles, visited)
+    }
+  }
+  function scan() {
+    const styles = []
+    const visited = new Set()
+    for (const sheet of document.styleSheets) collect(sheet, styles, visited)
+    // Discover font-family tokens before visiting their consumers
+    const fontTokens = new Set()
+    for (const style of styles) {
+      for (const property of style) {
+        if (!property.startsWith('--')) continue
+        const value = style.getPropertyValue(property)
+        const original = originals.get(style)?.get(property)?.value ?? value
+        if (!marquee.test(original)) continue
+        fontTokens.add(property)
+        change(style, property, 'Roboto, Arial, sans-serif')
+        for (const suffix of ['-variations', '-stretch']) {
+          if (style.getPropertyValue(property + suffix)) change(style, property + suffix, 'normal')
+        }
+        // Labs keeps its heading weights alongside the display-font token
+        if (property == '--ytw-labs-font-display') {
+          for (const token of style) {
+            if (token.startsWith('--ytw-labs-') && token.endsWith('-weight') && style.getPropertyValue(token).trim() == '600') change(style, token, '700')
+          }
+        }
+      }
+    }
+    for (const style of styles) {
+      const family = originals.get(style)?.get('font-family')?.value ?? style.fontFamily
+      if (!marquee.test(family) && ![...fontTokens].some(token =>
+        family.includes(`var(${token})`) || family.includes(`var(${token},`)
+      )) continue
+      change(style, 'font-family', 'Roboto, Arial, sans-serif')
+      change(style, 'font-variation-settings', 'normal')
+      if (style.fontWeight == '600') change(style, 'font-weight', '700')
+    }
+  }
+  /** @param {Event} event */
+  function onLoad(event) {
+    if (event.target instanceof HTMLLinkElement && event.target.relList.contains('stylesheet')) scan()
+  }
+  const observer = new MutationObserver(scan)
+  observer.observe($head, {childList: true})
+  document.addEventListener('load', onLoad, true)
+  globalObservers.set(name, {disconnect() {
+    observer.disconnect()
+    document.removeEventListener('load', onLoad, true)
+    for (const [style, properties] of originals) {
+      for (const [property, {value, priority}] of properties) {
+        if (value) style.setProperty(property, value, priority)
+        else style.removeProperty(property)
+      }
+    }
+    originals.clear()
+    globalObservers.delete(name)
+  }})
+  scan()
+}
+
 const configureCss = (() => {
   /** @type {HTMLStyleElement} */
   let $style
@@ -8222,6 +8332,7 @@ function main() {
 }
 
 function configurePage() {
+  configureTitleFont()
   if (desktop) {
     suppressPlaybackInterruptions()
     disableVideoPreviews()
@@ -8290,6 +8401,7 @@ function configurePage() {
  * @param {boolean} enabledChanged
  */
 function configChanged(changes, enabledChanged) {
+  if (enabledChanged || Object.hasOwn(changes, 'revertTitleFont')) configureTitleFont()
   if (enabledChanged || ['blockAds', 'disableAIGeneratedChapters'].some(key => Object.hasOwn(changes, key))) {
     configureInitialResponses()
   }

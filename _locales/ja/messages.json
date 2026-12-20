@@ -531,6 +531,9 @@
   "revertGiantRelated": {
     "message": "関連動画のサイドバーレイアウトを復元する"
   },
+  "revertTitleFont": {
+    "message": "タイトルのフォントを元に戻す"
+  },
   "revertWatchLayout": {
     "message": "サイドパネル付き動画ページを無効化"
   },

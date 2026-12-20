@@ -53,6 +53,7 @@ export const currentSettingsSchema = {
   playerHideFullScreenMoreVideos: boolean(),
   redirectShorts: boolean(),
   removePink: boolean(),
+  revertTitleFont: boolean(),
   showFullVideoTitles: boolean(),
   stopShortsLooping: boolean(),
   useSquareCorners: boolean(),

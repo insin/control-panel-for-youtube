@@ -532,6 +532,9 @@
   "revertGiantRelated": {
     "message": "恢复相关视频侧边栏布局"
   },
+  "revertTitleFont": {
+    "message": "恢复旧版标题字体"
+  },
   "revertWatchLayout": {
     "message": "禁用带侧面板的视频页面布局"
   },

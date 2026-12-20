@@ -212,6 +212,7 @@ ${messages.navigationAndFeeds}:
 ${messages.appearance}:
 
 • ${messages.enforceTheme}${messages.desktopVersion}
+• ${messages.revertTitleFont}
 • ${messages.useSquareCorners}
 • ${messages.disableThemedHover}${messages.desktopVersion}
 • ${messages.removePink}

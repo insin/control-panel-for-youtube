@@ -532,6 +532,9 @@
   "revertGiantRelated": {
     "message": "Restore Related sidebar layout"
   },
+  "revertTitleFont": {
+    "message": "Revert title font"
+  },
   "revertWatchLayout": {
     "message": "Disable side-panel video layout"
   },
