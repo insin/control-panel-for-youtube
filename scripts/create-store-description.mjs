@@ -73,11 +73,12 @@ Usage:
 }
 
 // Get translated messages for locale
+const defaultLocale = JSON.parse(fs.readFileSync('./_locales/en/messages.json', 'utf8'))
 const locale = JSON.parse(
   fs.readFileSync(`./_locales/${localeCode}/messages.json`, { encoding: 'utf8' }),
 )
 const messages = Object.fromEntries(
-  Object.entries(locale).map(([prop, value]) => [prop, value.message]),
+  Object.entries({ ...defaultLocale, ...locale }).map(([prop, value]) => [prop, value.message]),
 )
 // Add extra translations
 Object.assign(
@@ -93,123 +94,134 @@ ${messages.features}
 ${messages.ads}:
 
 • ${messages.blockAds}
+• ${messages.hideExperiencingInterruptions}${messages.desktopVersion}
 • ${messages.hideSponsored}
 • ${messages.hideMerchEtc}${messages.desktopVersion}
-
-${messages.recentChanges}:
-
-• ${messages.restoreClassicSidebar}${messages.desktopVersion}
-• ${messages.revertGiantRelated}${messages.desktopVersion}
-• ${messages.hideViewsIcon}${messages.desktopVersion}
-• ${messages.showViewsOnSeparateLine}${messages.desktopVersion}
-• ${messages.revertWatchLayout}${messages.desktopVersion} - ${messages.revertWatchLayoutInfo}
-• ${messages.displaySubscriptionsGridAsList}${messages.desktopVersion}
-• ${messages.displayHomeGridAsList}${messages.desktopVersion}
-
-${messages.newVideoPlayerUI}:
-
-• ${messages.playerRemoveDelhiExperimentFlags}${messages.desktopVersion} - ${messages.playerRemoveDelhiExperimentFlagsNote}
-• ${messages.playerHideFullScreenControls}
-• ${messages.playerHideFullScreenMoreVideos}
-• ${messages.playerControlsBg}${messages.desktopVersion} - ${messages.blur} / ${messages.transparent}
-• ${messages.restoreMiniplayerButton}${messages.desktopVersion}
-• ${messages.playerFixFullScreenButton}${messages.desktopVersion}
-• ${messages.playerHideFullScreenTitle}${messages.desktopVersion}
-• ${messages.playerHideFullScreenVoting}${messages.desktopVersion}
-
-${messages.annoyances}:
-
-• ${messages.hideAI}
-• ${messages.disableAIGeneratedChapters}
-• ${messages.hideExperiencingInterruptions}${messages.desktopVersion}
-• ${messages.disableContinueWatching}${messages.desktopVersion}
-• ${messages.allowBackgroundPlay}${messages.mobileVersion}
-• ${messages.removePink}
-• ${messages.disableVideoPreviews}${messages.desktopVersion}
-• ${messages.disableNumberKeySeeking}${messages.desktopVersion}
-• ${messages.disableThemedHover}${messages.desktopVersion}
 • ${messages.hidePremiumUpsells}
 • ${messages.hideOpenApp}${messages.mobileVersion}
-• ${messages.hideInfoPanels}
 
-${messages.videoLists}:
+${messages.videoFiltering}:
 
 • ${messages.hideSuggestedSections}
-• ${messages.hideLive}
-• ${messages.hideStreamed}
 • ${messages.hideMixes}
 • ${messages.hidePlaylists}
 • ${messages.hideMoviesAndTV}
+• ${messages.hideHomePosts}${messages.mobileVersion}
 • ${messages.hideUpcoming}
+• ${messages.hideLive}
+• ${messages.hideStreamed}
 • ${messages.hideMembersOnly}
 • ${messages.hideCollaborations}
 • ${messages.hideLowViews}
-• ${messages.hideAutoDubbed} - ${messages.hideAutoDubbedNote}
+• ${messages.hideAutoDubbed} - ${messages.hideAutoDubbedInfo}
 • ${messages.hideWatched}
-• ${messages.hideHiddenVideos} - ${messages.hideHiddenVideosNote}
-• ${messages.hideChannels} - ${messages.hideChannelsNote}
-• ${messages.disableHomeFeed}
+• ${messages.hideHiddenVideos} - ${messages.hideHiddenVideosInfo}
+• ${messages.hideChannels} - ${messages.hideChannelsInfo}
+
+${messages.videoLists}:
+
+• ${messages.displayHomeGridAsList}${messages.desktopVersion}
+• ${messages.displaySubscriptionsGridAsList}${messages.desktopVersion}
+• ${messages.mobileGridView}${messages.mobileVersion}
+• ${messages.gridItemsPerRow}${messages.desktopVersion}
 • ${messages.searchThumbnailSize}${messages.desktopVersion}
-• ${messages.minimumGridItemsPerRow}${messages.desktopVersion}
-• ${messages.hideHomePosts}${messages.mobileVersion}
-
-${messages.videoPages}:
-
-• ${messages.disableAutoplay}
-• ${messages.disableStableVolume}
-• ${messages.disableAmbientMode}
-• ${messages.hideRelated}
-• ${messages.hideNextButton}
-• ${messages.hideChannelWatermark}
-• ${messages.hideShareThanksClip}
-• ${messages.hideAskButton}
-• ${messages.hideMetadata}
-• ${messages.hideComments}
-• ${messages.alwaysUseTheaterMode}${messages.desktopVersion}
-• ${messages.fullSizeTheaterMode}${messages.desktopVersion}
-• ${messages.alwaysUseOriginalAudio}${messages.desktopVersion}
-• ${messages.hideEndCards}${messages.desktopVersion}
-• ${messages.hideEndVideos}${messages.desktopVersion}
-• ${messages.hideJumpAheadButton}${messages.desktopVersion}
-• ${messages.hideChat}${messages.desktopVersion}
-• ${messages.hideSidebarWhenEmpty}${messages.desktopVersion}
-• ${messages.addTakeSnapshot} (JPEG / PNG) ${messages.desktopVersion}
-• ${messages.downloadTranscript}${messages.desktopVersion}
-
-${messages.channelPages}:
-• ${messages.redirectChannelToVideos}${messages.desktopVersion}
-• ${messages.fullWidthChannelPage}${messages.desktopVersion}
-• ${messages.hideChannelBanner}
-• ${messages.pauseChannelTrailers}${messages.desktopVersion}
+• ${messages.showFullVideoTitles}
+• ${messages.showViewsOnSeparateLine}${messages.desktopVersion}
+• ${messages.hideViewsIcon}${messages.desktopVersion}
+• ${messages.hideThumbnailBadges}
+• ${messages.disableVideoPreviews}${messages.desktopVersion}
+• ${messages.fixGhostCards}${messages.desktopVersion}
 
 ${messages.shorts}:
 
 • ${messages.hideShorts}
 • ${messages.redirectShorts}
+• ${messages.minimumShortsPerRow}${messages.desktopVersion}
+• ${messages.hideShortsMetadataUntilHover}${messages.desktopVersion}
 • ${messages.hideShortsSuggestedActions}
 • ${messages.hideShortsRelatedLink}
-• ${messages.stopShortsLooping}
+• ${messages.hideShortsMusicLink}
 • ${messages.hideShortsRemixButton}${messages.desktopVersion}
-• ${messages.hideShortsMetadataUntilHover}${messages.desktopVersion}
-• ${messages.minimumShortsPerRow}${messages.desktopVersion}
+• ${messages.stopShortsLooping}
+• ${messages.disableShortsScrolling}
 
-${messages.uiTweaks}:
+${messages.playback}:
 
-• ${messages.showFullVideoTitles}
-• ${messages.useSquareCorners}
-• ${messages.hideThumbnailBadges}
-• ${messages.hideHomeCategories}
-• ${messages.hideVoiceSearch}
-• ${messages.enforceTheme}${messages.desktopVersion}
+• ${messages.disableAutoplay}
+• ${messages.allowBackgroundPlay}${messages.mobileVersion}
+• ${messages.disableContinueWatching}${messages.desktopVersion}
+• ${messages.alwaysUseOriginalAudio}${messages.desktopVersion}
+• ${messages.disableStableVolume}
+• ${messages.disableAIGeneratedChapters}
+• ${messages.disableNumberKeySeeking}${messages.desktopVersion}
+
+${messages.videoPlayer}:
+
+• ${messages.playerRemoveDelhiExperimentFlags}${messages.desktopVersion} - ${messages.playerRemoveDelhiExperimentFlagsInfo}
+• ${messages.playerControlsBg}${messages.desktopVersion} - ${messages.blur} / ${messages.transparent}
+• ${messages.disableAmbientMode}
+• ${messages.hideNextButton}
+• ${messages.hideJumpAheadButton}${messages.desktopVersion}
+• ${messages.restoreMiniplayerButton}${messages.desktopVersion}
+• ${messages.playerFixFullScreenButton}${messages.desktopVersion}
+• ${messages.hideChannelWatermark}
+• ${messages.hideEndCards}${messages.desktopVersion}
+• ${messages.hideEndVideos}${messages.desktopVersion}
+• ${messages.playerHideFullScreenControls}
+• ${messages.playerHideFullScreenVoting}
+• ${messages.playerHideFullScreenMoreActions}${messages.desktopVersion}
+• ${messages.playerHideFullScreenTitle}${messages.desktopVersion}
+• ${messages.playerHideFullScreenMoreVideos}
+
+${messages.videoPages}:
+
+• ${messages.revertWatchLayout}${messages.desktopVersion} - ${messages.revertWatchLayoutInfo}
+• ${messages.alwaysUseTheaterMode}${messages.desktopVersion}
+• ${messages.fullSizeTheaterMode}${messages.desktopVersion}
+• ${messages.hideRelated}
+• ${messages.revertGiantRelated}${messages.desktopVersion}
+• ${messages.hideSidebarWhenEmpty}${messages.desktopVersion}
+• ${messages.hideMetadata}
+• ${messages.hideInfoPanels}
+• ${messages.hideAI}
+• ${messages.hideAskButton}
+• ${messages.hideShareThanksClip}
+• ${messages.hideComments}
+• ${messages.hideCommentGifs}
+• ${messages.hideChat}${messages.desktopVersion}
+• ${messages.addTakeSnapshot} (JPEG / PNG) ${messages.desktopVersion}
+• ${messages.downloadTranscript}${messages.desktopVersion}
+
+${messages.navigationAndFeeds}:
+
+• ${messages.disableHomeFeed}
 • ${messages.redirectLogoToSubscriptions}${messages.desktopVersion}
+• ${messages.restoreClassicSidebar}${messages.desktopVersion}
+  ◦ ${messages.sidebarYouAboveSubscriptions}
+  ◦ ${messages.restoreSidebarYouLinks}
 • ${messages.tidyGuideSidebar}${messages.desktopVersion}
-• ${messages.hideSubscriptionsLatestBar}${messages.desktopVersion}
-• ${messages.hideCreateButton}${messages.desktopVersion}
-• ${messages.hideNotifications}${messages.desktopVersion}
-• ${messages.fixGhostCards}${messages.desktopVersion}
-• ${messages.mobileGridView}${messages.mobileVersion}
+• ${messages.hideHomeCategories}
 • ${messages.hideExploreButton}${messages.mobileVersion}
 • ${messages.hideSubscriptionsChannelList}${messages.mobileVersion}
+• ${messages.hideSubscriptionsLatestBar}${messages.desktopVersion}
+• ${messages.hideAskYouTubeSearch}${messages.desktopVersion}
+• ${messages.hideVoiceSearch}
+• ${messages.hideCreateButton}${messages.desktopVersion}
+• ${messages.hideNotifications}${messages.desktopVersion}
+
+${messages.appearance}:
+
+• ${messages.enforceTheme}${messages.desktopVersion}
+• ${messages.useSquareCorners}
+• ${messages.disableThemedHover}${messages.desktopVersion}
+• ${messages.removePink}
+
+${messages.channelPages}:
+
+• ${messages.redirectChannelToVideos}${messages.desktopVersion}
+• ${messages.fullWidthChannelPage}${messages.desktopVersion}
+• ${messages.hideChannelBanner}
+• ${messages.pauseChannelTrailers}${messages.desktopVersion}
 
 ${messages.embeddedVideos}:
 
