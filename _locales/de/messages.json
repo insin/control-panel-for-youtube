@@ -178,7 +178,7 @@
     "message": "Funktionen"
   },
   "featuresDisabledInfo": {
-    "message": "Your changes will apply when the extension is enabled"
+    "message": "Deine Änderungen werden angewendet, sobald die Erweiterung aktiviert ist"
   },
   "fixGhostCards": {
     "message": "Platzhalter für das Laden von Rastern korrigieren"
@@ -443,7 +443,7 @@
     "message": "No file selected"
   },
   "noMatchingFeatures": {
-    "message": "No matching features"
+    "message": "Keine passenden Funktionen"
   },
   "noSettingsObject": {
     "message": "No settings object found in JSON file"
