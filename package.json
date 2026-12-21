@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@soitis/soext": "0.0.2",
+    "@soitis/soext": "0.0.3",
     "@types/chrome": "0.1.x",
     "@types/node": "25.x",
     "@types/trusted-types": "2.x",
