@@ -523,6 +523,9 @@
   "restoreClassicSidebar": {
     "message": "Rétablir la disposition classique de la barre latérale"
   },
+  "restoreClassicSidebarInfo": {
+    "message": "Uniquement dans la barre latérale déployée"
+  },
   "restoreMiniplayerButton": {
     "message": "Restaurer le bouton du mini-lecteur"
   },
@@ -587,7 +590,7 @@
     "message": "Dans les éléments de la grille"
   },
   "sidebarYouAboveSubscriptions": {
-    "message": "Placer Vous au-dessus des Abonnements"
+    "message": "Placer Vous au-dessus des chaînes auxquelles vous êtes abonné"
   },
   "small": {
     "message": "Petit"

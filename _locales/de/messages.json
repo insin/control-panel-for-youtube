@@ -523,6 +523,9 @@
   "restoreClassicSidebar": {
     "message": "Klassisches Seitenleistenlayout wiederherstellen"
   },
+  "restoreClassicSidebarInfo": {
+    "message": "Nur für die ausgeklappte Seitenleiste"
+  },
   "restoreMiniplayerButton": {
     "message": "\"Miniplayer\"-Schaltfläche wiederherstellen"
   },
@@ -587,7 +590,7 @@
     "message": "In Rasterelementen"
   },
   "sidebarYouAboveSubscriptions": {
-    "message": "Mein YouTube über Abonnements anzeigen"
+    "message": "Mein YouTube über abonnierten Kanälen anzeigen"
   },
   "small": {
     "message": "Klein"

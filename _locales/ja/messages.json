@@ -522,6 +522,9 @@
   "restoreClassicSidebar": {
     "message": "従来のサイドバーのレイアウトに戻す"
   },
+  "restoreClassicSidebarInfo": {
+    "message": "展開されたサイドバーのみ"
+  },
   "restoreMiniplayerButton": {
     "message": "ミニプレーヤーボタンを復元する"
   },
@@ -586,7 +589,7 @@
     "message": "グリッドアイテム内"
   },
   "sidebarYouAboveSubscriptions": {
-    "message": "「マイページ」を「登録チャンネル」の上に表示する"
+    "message": "「マイページ」を登録チャンネル一覧の上に表示する"
   },
   "small": {
     "message": "小"

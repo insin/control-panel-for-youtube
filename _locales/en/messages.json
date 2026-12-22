@@ -523,6 +523,9 @@
   "restoreClassicSidebar": {
     "message": "Restore classic sidebar layout"
   },
+  "restoreClassicSidebarInfo": {
+    "message": "Expanded sidebar only"
+  },
   "restoreMiniplayerButton": {
     "message": "Restore Miniplayer button"
   },
@@ -587,7 +590,7 @@
     "message": "In grid items"
   },
   "sidebarYouAboveSubscriptions": {
-    "message": "Place You above Subscriptions"
+    "message": "Place You above subscribed channels"
   },
   "small": {
     "message": "Small"

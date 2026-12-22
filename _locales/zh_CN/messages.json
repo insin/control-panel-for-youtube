@@ -523,6 +523,9 @@
   "restoreClassicSidebar": {
     "message": "恢复经典侧边栏布局"
   },
+  "restoreClassicSidebarInfo": {
+    "message": "仅适用于展开的侧边栏"
+  },
   "restoreMiniplayerButton": {
     "message": "恢复迷你播放器按钮"
   },
@@ -584,7 +587,7 @@
     "message": "在网格项目中"
   },
   "sidebarYouAboveSubscriptions": {
-    "message": "将“个人中心”显示在“订阅”上方"
+    "message": "将“个人中心”显示在已订阅频道列表上方"
   },
   "small": {
     "message": "小号"
