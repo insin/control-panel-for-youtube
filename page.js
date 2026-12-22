@@ -1762,6 +1762,7 @@ const configureCss = (() => {
           // Summary in Search and under video
           // e.g. https://www.youtube.com/results?search_query=howtobasic+wedges
           `#expandable-metadata:has(path[d="${Svgs.GEMINI_PATH_DESKTOP}"])`,
+          '#expandable-metadata:has(> ytd-expandable-metadata-renderer[has-video-summary])',
           // Summary in video description
           // e.g. https://www.youtube.com/watch?v=9AI8IBaWbTc
           '#video-summary.ytd-structured-description-content-renderer',
@@ -1777,6 +1778,7 @@ const configureCss = (() => {
       if (desktop) {
         hideCssSelectors.push(
           `yt-button-view-model:has(path[d="${Svgs.GEMINI_PATH_DESKTOP}"])`,
+          'yt-button-view-model:has(> button-view-model.you-chat-entrypoint-button)',
           // Full screen button
           'yt-player-quick-action-buttons > button-view-model.you-chat-entrypoint-button',
           // Ask section in video descriptions
@@ -1786,6 +1788,7 @@ const configureCss = (() => {
       if (mobile) {
         hideCssSelectors.push(
           `button-view-model:has(path[d="${Svgs.GEMINI_PATH_MOBILE}"])`,
+          'button-view-model.you-chat-entrypoint-button',
           // "Summarize the video" button
           `.engagement-panel-section-list-footer-wrapper:has(yt-input-composer-button-view-model path[d="${Svgs.GEMINI_PATH_MOBILE}"])`,
         )
