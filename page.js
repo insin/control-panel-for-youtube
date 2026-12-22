@@ -2909,7 +2909,7 @@ const configureCss = (() => {
             }
             /* Old: .ytd-rich-grid-renderer / #content.ytd-rich-item-renderer */
             /* New: .ytdRichItemRendererHost / .ytdRichItemRendererLockup */
-            ytd-rich-item-renderer:is(.ytd-rich-grid-renderer, .ytdRichItemRendererHost) {
+            ytd-rich-item-renderer:is(.ytd-rich-grid-renderer, .ytdRichItemRendererHost:not(.ytdRichItemRendererIsShelfItem)) {
               width: 100%;
               justify-content: flex-start;
               border-bottom: 1px solid var(--cpfyt-outline);
@@ -2919,7 +2919,7 @@ const configureCss = (() => {
               margin-right: 12px;
               margin-bottom: 0;
             }
-            ytd-rich-item-renderer:is(.ytd-rich-grid-renderer, .ytdRichItemRendererHost) > :is(#content.ytd-rich-item-renderer, yt-lockup-view-model.ytdRichItemRendererLockup) {
+            ytd-rich-item-renderer:is(.ytd-rich-grid-renderer, .ytdRichItemRendererHost:not(.ytdRichItemRendererIsShelfItem)) > :is(#content.ytd-rich-item-renderer, yt-lockup-view-model.ytdRichItemRendererLockup) {
               max-width: 862px;
               /* <yt-lockup-view-model> */
               &:not(:has(> ytd-rich-grid-media)) {
@@ -3015,10 +3015,10 @@ const configureCss = (() => {
             ${gridAsListPageSelector} {
               /* Old: .ytd-rich-grid-renderer / #content.ytd-rich-item-renderer */
               /* New: .ytdRichItemRendererHost / .ytdRichItemRendererLockup */
-              ytd-rich-item-renderer:is(.ytd-rich-grid-renderer, .ytdRichItemRendererHost):not(.${Classes.COLLABORATION}) {
+              ytd-rich-item-renderer:is(.ytd-rich-grid-renderer, .ytdRichItemRendererHost:not(.ytdRichItemRendererIsShelfItem)):not(.${Classes.COLLABORATION}) {
                 position: relative;
               }
-              ytd-rich-item-renderer:is(.ytd-rich-grid-renderer, .ytdRichItemRendererHost):not(.${Classes.COLLABORATION}) > :is(#content.ytd-rich-item-renderer, yt-lockup-view-model.ytdRichItemRendererLockup):not(:has(> ytd-rich-grid-media)) {
+              ytd-rich-item-renderer:is(.ytd-rich-grid-renderer, .ytdRichItemRendererHost:not(.ytdRichItemRendererIsShelfItem)):not(.${Classes.COLLABORATION}) > :is(#content.ytd-rich-item-renderer, yt-lockup-view-model.ytdRichItemRendererLockup):not(:has(> ytd-rich-grid-media)) {
                 &:not(:has(.ytDismissibleItemReplacedContent)) {
                   padding-top: 60px;
                 }
