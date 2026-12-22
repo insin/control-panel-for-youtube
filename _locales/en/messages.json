@@ -535,6 +535,9 @@
   "revertTitleFont": {
     "message": "Revert title font"
   },
+  "revertTitleFontInfo": {
+    "message": "Disables the narrow YouTube Marquee font"
+  },
   "revertWatchLayout": {
     "message": "Disable side-panel video layout"
   },

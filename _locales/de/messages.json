@@ -535,6 +535,9 @@
   "revertTitleFont": {
     "message": "Vorherige Schriftart für Titel wiederherstellen"
   },
+  "revertTitleFontInfo": {
+    "message": "Deaktiviert die schmale Schriftart YouTube Marquee"
+  },
   "revertWatchLayout": {
     "message": "Videoseitenlayout mit Seitenleiste deaktivieren"
   },

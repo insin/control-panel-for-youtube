@@ -535,6 +535,9 @@
   "revertTitleFont": {
     "message": "Rétablir l’ancienne police des titres"
   },
+  "revertTitleFontInfo": {
+    "message": "Désactive la police étroite YouTube Marquee"
+  },
   "revertWatchLayout": {
     "message": "Désactiver la disposition vidéo avec panneaux latéraux"
   },

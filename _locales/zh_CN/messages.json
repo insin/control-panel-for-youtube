@@ -535,6 +535,9 @@
   "revertTitleFont": {
     "message": "恢复旧版标题字体"
   },
+  "revertTitleFontInfo": {
+    "message": "禁用窄体 YouTube Marquee 字体"
+  },
   "revertWatchLayout": {
     "message": "禁用带侧面板的视频页面布局"
   },

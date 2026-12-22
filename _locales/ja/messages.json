@@ -534,6 +534,9 @@
   "revertTitleFont": {
     "message": "タイトルのフォントを元に戻す"
   },
+  "revertTitleFontInfo": {
+    "message": "幅の狭いYouTube Marqueeフォントを無効にします"
+  },
   "revertWatchLayout": {
     "message": "サイドパネル付き動画ページを無効化"
   },
