@@ -390,6 +390,9 @@
   "hideWatchedThreshold": {
     "message": "观看 %"
   },
+  "highestAvailable": {
+    "message": "最高可用"
+  },
   "importSettings": {
     "message": "导入"
   },
@@ -641,6 +644,9 @@
   },
   "videoPlayer": {
     "message": "视频播放器"
+  },
+  "videoQuality": {
+    "message": "视频画质"
   },
   "xsmall": {
     "message": "极小"

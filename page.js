@@ -54,6 +54,7 @@ const DEFAULT_SETTINGS = {
   showFullVideoTitles: false,
   stopShortsLooping: true,
   useSquareCorners: false,
+  videoQuality: 'default',
   // Desktop only
   addTakeSnapshot: true,
   alwaysUseOriginalAudio: true,
@@ -1072,10 +1073,27 @@ const cachedSettingsKeys = [
   'blockAds',
   'disableAIGeneratedChapters',
   'hideExperiencingInterruptions',
+  'hidePremiumUpsells',
   'playerRemoveDelhiExperimentFlags',
   'redirectShorts',
   'revertWatchLayout',
+  'videoQuality',
 ]
+
+/** @type {Record<string, number>} */
+const VIDEO_QUALITY_ORDINALS = {
+  highres: 4320,
+  hd2880: 2880,
+  hd2160: 2160,
+  hd1440: 1440,
+  hd1080: 1080,
+  hd720: 720,
+  large: 480,
+  medium: 360,
+  small: 240,
+  tiny: 144,
+  light: 144,
+}
 
 const ANIMATE_HIDE_DURATION_MS = 350
 const SHORT_REDIRECT_STORAGE_KEY = 'cpfyt:redirected-short'
@@ -4156,6 +4174,235 @@ function allowBackgroundPlay() {
 }
 
 /**
+ * @param {string} [quality]
+ * @param {string} [qualityLabel]
+ */
+function getVideoQualityOrdinal(quality, qualityLabel = '') {
+  if (quality && Object.hasOwn(VIDEO_QUALITY_ORDINALS, quality)) {
+    return VIDEO_QUALITY_ORDINALS[quality]
+  }
+  let match = String(qualityLabel).match(/\d+/)
+  return match ? Number(match[0]) : 0
+}
+
+/**
+ * @param {import('./types').VideoQualityPlayer} $player
+ */
+function getPlayableVideoQualities($player) {
+  /** @type {Array<{quality: string, qualityLabel: string, formatId?: string, ordinal: number, isPaygated: boolean}>} */
+  let playable = []
+  let qualityData = $player.getAvailableQualityData?.()
+  if (Array.isArray(qualityData)) {
+    for (let item of qualityData) {
+      if (!item || item.isPlayable === false || !item.quality || item.quality == 'auto') continue
+      let qualityLabel = typeof item.qualityLabel == 'string' ? item.qualityLabel : ''
+      let ordinal = getVideoQualityOrdinal(item.quality, qualityLabel)
+      if (ordinal <= 0) continue
+      playable.push({
+        quality: item.quality,
+        qualityLabel,
+        formatId: typeof item.formatId == 'string' && item.formatId ? item.formatId : undefined,
+        ordinal,
+        isPaygated: Boolean(item.paygatedQualityDetails),
+      })
+    }
+  }
+  if (!playable.length) {
+    let qualityLevels = $player.getAvailableQualityLevels?.()
+    if (Array.isArray(qualityLevels)) {
+      for (let quality of qualityLevels) {
+        if (!quality || quality == 'auto') continue
+        let ordinal = getVideoQualityOrdinal(quality)
+        if (ordinal <= 0) continue
+        playable.push({
+          quality,
+          qualityLabel: '',
+          formatId: undefined,
+          ordinal,
+          isPaygated: false,
+        })
+      }
+    }
+  }
+  playable.sort((a, b) => {
+    if (a.ordinal != b.ordinal) return b.ordinal - a.ordinal
+    if (a.isPaygated != b.isPaygated) return a.isPaygated ? -1 : 1
+    return 0
+  })
+  return playable
+}
+
+/**
+ * @param {ReturnType<typeof getPlayableVideoQualities>} playableQualities
+ * @param {import('./types').VideoQuality} targetQuality
+ */
+function selectVideoQuality(playableQualities, targetQuality) {
+  if (!playableQualities.length || targetQuality == 'default') return null
+  if (targetQuality == 'highest') return playableQualities[0]
+  let targetOrdinal = getVideoQualityOrdinal(targetQuality)
+  if (targetOrdinal <= 0) return null
+  return (
+    playableQualities.find((item) => item.ordinal <= targetOrdinal) ??
+    playableQualities[playableQualities.length - 1]
+  )
+}
+
+function seedPreferredVideoQuality() {
+  if (!enabled || settings.videoQuality == 'default') return
+  let ordinal =
+    settings.videoQuality == 'highest'
+      ? VIDEO_QUALITY_ORDINALS.highres
+      : getVideoQualityOrdinal(settings.videoQuality)
+  if (ordinal <= 0) return
+  try {
+    let now = Date.now()
+    let pref = JSON.parse(localStorage.getItem('yt-player-quality') || 'null')
+    let currentQuality = 0
+    if (pref && typeof pref == 'object') {
+      let rawData = pref.data
+      if (typeof rawData == 'string') {
+        try {
+          rawData = JSON.parse(rawData)
+        } catch {}
+      }
+      if (typeof rawData == 'string') {
+        currentQuality = getVideoQualityOrdinal(rawData)
+      } else if (rawData && typeof rawData == 'object' && typeof rawData.quality == 'number') {
+        currentQuality = rawData.quality
+      }
+    }
+    if (currentQuality === ordinal && (pref?.expiration ?? 0) > now) {
+      return
+    }
+    log('videoQuality: seeding yt-player-quality', ordinal)
+    localStorage.setItem(
+      'yt-player-quality',
+      JSON.stringify({
+        data: JSON.stringify({quality: ordinal, previousQuality: currentQuality}),
+        creation: now,
+        expiration: now + 360 * 24 * 60 * 60 * 1000,
+      }),
+    )
+  } catch (error) {
+    warn('videoQuality: could not seed yt-player-quality', error)
+  }
+}
+
+/**
+ * @param {import('./types').VideoQualityPlayer} $player
+ * @param {string | null} [expectedVideoId]
+ */
+function createVideoQualityController($player, expectedVideoId = null) {
+  let active = true
+  let applied = false
+
+  function applyQuality(event) {
+    if (!active) return
+    if (!enabled || settings.videoQuality == 'default') {
+      controller.disconnect()
+      return
+    }
+    if (event && typeof event == 'object' && event.playertype != null && event.playertype !== 1) {
+      return
+    }
+    if ($player.classList?.contains('ad-showing')) {
+      return
+    }
+    if (expectedVideoId != null) {
+      let playerVideoId =
+        $player.getPlayerResponse?.()?.videoDetails?.videoId ||
+        $player.getVideoData?.()?.video_id ||
+        null
+      if (playerVideoId !== expectedVideoId) {
+        return
+      }
+    }
+    let playable = getPlayableVideoQualities($player)
+    if (!playable.length) {
+      return
+    }
+    let chosen = selectVideoQuality(playable, settings.videoQuality)
+    if (!chosen) {
+      return
+    }
+    try {
+      if (chosen.formatId) {
+        $player.setPlaybackQualityRange?.(chosen.quality, chosen.quality, chosen.formatId)
+      } else {
+        $player.setPlaybackQualityRange?.(chosen.quality, chosen.quality)
+      }
+    } catch (error) {
+      warn('videoQuality: setPlaybackQualityRange failed', error)
+      return
+    }
+    if (typeof $player.getPreferredQuality == 'function' && $player.getPreferredQuality() == 'unknown') {
+      return
+    }
+    applied = true
+    log('videoQuality: set playback quality', {
+      target: settings.videoQuality,
+      quality: chosen.quality,
+      qualityLabel: chosen.qualityLabel || undefined,
+      formatId: chosen.formatId,
+      videoId: expectedVideoId,
+    })
+    controller.disconnect()
+  }
+
+  const controller = {
+    get applied() {
+      return applied
+    },
+    disconnect() {
+      if (!active) return
+      active = false
+      $player.removeEventListener('onVideoDataChange', applyQuality)
+      $player.removeEventListener('onStateChange', applyQuality)
+    },
+  }
+
+  $player.addEventListener('onVideoDataChange', applyQuality)
+  $player.addEventListener('onStateChange', applyQuality)
+  applyQuality()
+  return controller
+}
+
+function isVideoQualityEnabled() {
+  return enabled && settings.videoQuality != 'default'
+}
+
+/**
+ * @param {string} playerSelector
+ * @param {string | null} [expectedVideoId]
+ * @param {HTMLElement | null} [$player]
+ */
+async function configureVideoQuality(playerSelector, expectedVideoId = null, $player = null) {
+  if (!isVideoQualityEnabled()) return
+  let stopIf = currentUrlChanges()
+  if (!$player) {
+    $player = await getElement(playerSelector, {
+      name: `${playerSelector} (videoQuality)`,
+      stopIf,
+    })
+  }
+  if (!$player || stopIf() || !isVideoQualityEnabled()) return
+  let ready = await waitFor(
+    () => typeof $player['setPlaybackQualityRange'] == 'function',
+    `${playerSelector} player API (videoQuality)`,
+    {observers: pageObservers, stopIf},
+  )
+  if (!ready || stopIf() || !isVideoQualityEnabled()) return
+  pageObservers.get('video quality controller')?.disconnect()
+  let controller = createVideoQualityController(
+    /** @type {import('./types').VideoQualityPlayer} */ ($player),
+    expectedVideoId,
+  )
+  if (!controller.applied) {
+    pageObservers.set('video quality controller', controller)
+  }
+}
+
+/**
  * @param {string} playerSelector
  * @param {HTMLElement} [$player]
  */
@@ -7040,6 +7287,9 @@ async function tweakShortsPage() {
   if (desktop && settings.alwaysUseOriginalAudio) {
     alwaysUseOriginalAudio('#shorts-player')
   }
+  if (settings.videoQuality != 'default') {
+    configureVideoQuality(desktop ? '#shorts-player' : '#movie_player', getShortsVideoId())
+  }
 
   if (settings.disableShortsScrolling) {
     disableShortsScrolling()
@@ -7188,26 +7438,37 @@ async function tweakVideoPage() {
   if (settings.disableAutoplay) {
     disableAutoplay()
   }
-  if (desktop) {
+  if (desktop || settings.videoQuality != 'default') {
     run(async () => {
       let $player = await getElement('#movie_player', {
         name: 'player (tweakVideoPage)',
         stopIf: currentUrlChanges(),
       })
       if (!$player) return
-      if (settings.alwaysUseTheaterMode) {
-        alwaysUseTheaterMode($player)
+      if (settings.videoQuality != 'default') {
+        configureVideoQuality(
+          '#movie_player',
+          new URLSearchParams(location.search).get('v'),
+          $player,
+        )
       }
-      if (settings.alwaysUseOriginalAudio) {
-        alwaysUseOriginalAudio('#movie_player', $player)
-      }
-      if (settings.disableContinueWatching) {
-        disableContinueWatching()
-      }
-      if (settings.playerHideFullScreenMoreVideos) {
-        hideFullScreenMoreVideos($player)
+      if (desktop) {
+        if (settings.alwaysUseTheaterMode) {
+          alwaysUseTheaterMode($player)
+        }
+        if (settings.alwaysUseOriginalAudio) {
+          alwaysUseOriginalAudio('#movie_player', $player)
+        }
+        if (settings.disableContinueWatching) {
+          disableContinueWatching()
+        }
+        if (settings.playerHideFullScreenMoreVideos) {
+          hideFullScreenMoreVideos($player)
+        }
       }
     })
+  }
+  if (desktop) {
     if (settings.hideChannels && !settings.hideEndVideos && settings.hiddenChannels.length > 0) {
       observeDesktopEndscreenVideos()
     }
@@ -7435,17 +7696,22 @@ function getResponsePatcher(endpoint) {
   if (!enabled) return
   let ads = settings.blockAds
   let chapters = settings.disableAIGeneratedChapters
-  if (endpoint == 'get_watch' && (ads || chapters)) {
+  let premiumUpsells = settings.hidePremiumUpsells
+  if (endpoint == 'get_watch' && (ads || chapters || premiumUpsells)) {
     return (data, source) => {
       if (ads) removePlayerAds(data, source)
+      if (premiumUpsells) removePaygatedQualities(data, source)
       if (chapters) removeAutoChapters(data[0]?.response, source)
     }
   }
   else if (endpoint == 'next' && chapters) {
     return removeAutoChapters
   }
-  else if (endpoint == 'player' && ads) {
-    return removePlayerAds
+  else if (endpoint == 'player' && (ads || premiumUpsells)) {
+    return (data, source) => {
+      if (ads) removePlayerAds(data, source)
+      if (premiumUpsells) removePaygatedQualities(data, source)
+    }
   }
   else if (endpoint == 'reel_watch_sequence' && ads) {
     return removeShortsAds
@@ -7468,9 +7734,11 @@ function patchRequests() {
   // History navigation can restore cached responses without making a request
   window.addEventListener('yt-page-data-fetched', event => {
     if (playbackController?.url !== getCurrentUrl()) configurePlaybackController()
-    let patcher = getResponsePatcher('next')
-    let data = /** @type {CustomEvent} */ (event).detail?.pageData?.response
-    if (data != null && patcher) patcher(data, 'yt-page-data-fetched')
+    let pageData = /** @type {CustomEvent} */ (event).detail?.pageData
+    let nextPatcher = getResponsePatcher('next')
+    if (pageData?.response != null && nextPatcher) nextPatcher(pageData.response, 'yt-page-data-fetched')
+    let playerPatcher = getResponsePatcher('player')
+    if (pageData?.playerResponse != null && playerPatcher) playerPatcher(pageData.playerResponse, 'yt-page-data-fetched')
   }, true)
 
   let Request_clone = Request.prototype.clone
@@ -7612,8 +7880,23 @@ function removeAutoChapters(data, source) {
   log(`disableAIGeneratedChapters: patched auto-generated chapters response (${source})`)
 }
 
+function getPlayerResponseObject(data) {
+  if (!data || typeof data != 'object') return null
+  if (data.videoDetails || data.playabilityStatus) return data
+  if (Array.isArray(data)) return data.find(item => item?.playerResponse)?.playerResponse ?? null
+  return data.playerResponse ?? null
+}
+
+function removePaygatedQualities(data, source) {
+  let playerResponse = getPlayerResponseObject(data)
+  let paygatedMetadata = playerResponse?.playabilityStatus?.paygatedQualitiesMetadata
+  if (!Array.isArray(paygatedMetadata?.restrictedAdaptiveFormats) || !paygatedMetadata.restrictedAdaptiveFormats.length) return
+  delete paygatedMetadata.restrictedAdaptiveFormats
+  log(`hidePremiumUpsells: removed paygated quality formats (${source})`)
+}
+
 function removePlayerAds(data, source) {
-  let playerResponse = data.videoDetails ? data : Array.isArray(data) ? data[0]?.playerResponse : null
+  let playerResponse = getPlayerResponseObject(data)
   if (!playerResponse?.videoDetails) return
   delete playerResponse.adPlacements
   delete playerResponse.adSlots
@@ -8238,14 +8521,14 @@ function tweakFlags(paths, overrides, options) {
 //#endregion
 
 //#region Setup
-/** @returns {Record<string, boolean>} */
+/** @returns {Partial<import('./types').PageSettings> & {enabled?: boolean, debug?: boolean}} */
 function getCachedConfig() {
   try {
     let cached = JSON.parse(localStorage.getItem('cpfyt:startup-config') || 'null')
     if (cached == null || typeof cached != 'object' || Array.isArray(cached)) return {}
     const config = Object.fromEntries(
       cachedSettingsKeys
-        .filter(key => typeof cached[key] == 'boolean')
+        .filter(key => typeof cached[key] == typeof DEFAULT_SETTINGS[key])
         .map(key => [key, cached[key]])
     )
     if (typeof cached.enabled == 'boolean') config.enabled = cached.enabled
@@ -8350,13 +8633,17 @@ function main() {
     if (videoId && tryReplaceShortUrl(videoId)) return
   }
 
+  if (['enabled', 'videoQuality'].every(key => Object.hasOwn(cachedConfig, key))) {
+    seedPreferredVideoQuality()
+  }
+
   configurePlaybackController()
   patchRequests()
   window.addEventListener('yt-navigate-finish', () => {
     if (playbackController?.url !== getCurrentUrl()) configurePlaybackController()
   })
   // Avoid installing initial-response hooks the user may have disabled
-  if (['enabled', 'blockAds', 'disableAIGeneratedChapters'].every(key => Object.hasOwn(cachedConfig, key))) {
+  if (['enabled', 'blockAds', 'disableAIGeneratedChapters', 'hidePremiumUpsells'].every(key => Object.hasOwn(cachedConfig, key))) {
     configureInitialResponses()
   }
   if (desktop) {
@@ -8394,6 +8681,7 @@ function configurePage() {
   }
 
   if (enabled) {
+    seedPreferredVideoQuality()
     if (settings.disableStableVolume) {
       let pref = JSON.parse(localStorage['yt-player-drc-pref'] || 'null')
       if (pref?.data !== '0' || (pref?.expiration ?? 0) < Date.now()) {
@@ -8455,7 +8743,7 @@ function configurePage() {
  */
 function configChanged(changes, enabledChanged) {
   if (enabledChanged || Object.hasOwn(changes, 'revertTitleFont')) configureTitleFont()
-  if (enabledChanged || ['blockAds', 'disableAIGeneratedChapters'].some(key => Object.hasOwn(changes, key))) {
+  if (enabledChanged || ['blockAds', 'disableAIGeneratedChapters', 'hidePremiumUpsells'].some(key => Object.hasOwn(changes, key))) {
     configureInitialResponses()
   }
   if (desktop && (enabledChanged || Object.hasOwn(changes, 'hideExperiencingInterruptions'))) {
@@ -8463,6 +8751,9 @@ function configChanged(changes, enabledChanged) {
   }
   if (!enabledChanged) {
     log('config changed', changes)
+    if (Object.hasOwn(changes, 'videoQuality')) {
+      seedPreferredVideoQuality()
+    }
     if (desktop && Object.hasOwn(changes, 'disableVideoPreviews')) {
       disableVideoPreviews()
     }

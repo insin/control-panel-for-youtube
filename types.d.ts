@@ -28,6 +28,35 @@ export type PlaybackControllerPlayer = HTMLElement & {
   }
 }
 
+export type VideoQuality =
+  | 'default'
+  | 'highest'
+  | 'hd2160'
+  | 'hd1440'
+  | 'hd1080'
+  | 'hd720'
+  | 'large'
+  | 'medium'
+  | 'small'
+  | 'tiny'
+
+export type VideoQualityData = {
+  quality?: string
+  qualityLabel?: string
+  formatId?: string
+  isPlayable?: boolean
+  paygatedQualityDetails?: unknown
+}
+
+export type VideoQualityPlayer = HTMLElement & {
+  getAvailableQualityData?: () => VideoQualityData[]
+  getAvailableQualityLevels?: () => string[]
+  getPlayerResponse?: () => {videoDetails?: {videoId?: string}}
+  getPreferredQuality?: () => string
+  getVideoData?: () => {video_id?: string}
+  setPlaybackQualityRange?: (minQuality: string, maxQuality?: string, formatId?: string) => void
+}
+
 export type EmbedSettings = Pick<UserSettings,
   | 'hideEmbedPauseOverlay'
   | 'hideEmbedShareButton'
@@ -152,6 +181,7 @@ export type UserSettings = {
   showFullVideoTitles: boolean
   stopShortsLooping: boolean
   useSquareCorners: boolean
+  videoQuality: VideoQuality
   // Desktop only
   addTakeSnapshot: boolean
   alwaysUseOriginalAudio: boolean

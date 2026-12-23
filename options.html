@@ -407,6 +407,20 @@
             <span id="playback">Playback</span>
           </label>
           <div class="options">
+            <section class="select option">
+              <options-select name="videoQuality">
+                <option value="default" label-key="default">Default</option>
+                <option value="highest" label-key="highestAvailable">Highest available</option>
+                <option value="hd2160">2160p (4K)</option>
+                <option value="hd1440">1440p</option>
+                <option value="hd1080">1080p</option>
+                <option value="hd720">720p</option>
+                <option value="large">480p</option>
+                <option value="medium">360p</option>
+                <option value="small">240p</option>
+                <option value="tiny">144p</option>
+              </options-select>
+            </section>
             <section class="checkbox option">
               <options-toggle name="disableAutoplay"></options-toggle>
             </section>

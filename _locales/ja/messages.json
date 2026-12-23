@@ -389,6 +389,9 @@
   "hideWatchedThreshold": {
     "message": "視聴済みの割合"
   },
+  "highestAvailable": {
+    "message": "利用可能な最高画質"
+  },
   "importSettings": {
     "message": "インポート"
   },
@@ -643,6 +646,9 @@
   },
   "videoPlayer": {
     "message": "動画プレーヤー"
+  },
+  "videoQuality": {
+    "message": "動画の画質"
   },
   "xsmall": {
     "message": "極小"

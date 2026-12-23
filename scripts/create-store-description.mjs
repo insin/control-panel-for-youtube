@@ -147,6 +147,7 @@ ${messages.shorts}:
 
 ${messages.playback}:
 
+• ${messages.videoQuality}
 • ${messages.disableAutoplay}
 • ${messages.allowBackgroundPlay}${messages.mobileVersion}
 • ${messages.disableContinueWatching}${messages.desktopVersion}

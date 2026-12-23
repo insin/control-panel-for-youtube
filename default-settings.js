@@ -50,6 +50,7 @@ export const DEFAULT_SETTINGS = {
   showFullVideoTitles: false,
   stopShortsLooping: true,
   useSquareCorners: false,
+  videoQuality: 'default',
   // Desktop only
   addTakeSnapshot: true,
   alwaysUseOriginalAudio: true,

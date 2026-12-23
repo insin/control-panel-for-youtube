@@ -390,6 +390,9 @@
   "hideWatchedThreshold": {
     "message": "Pourcentage visionné"
   },
+  "highestAvailable": {
+    "message": "Maximale disponible"
+  },
   "importSettings": {
     "message": "Importer"
   },
@@ -644,6 +647,9 @@
   },
   "videoPlayer": {
     "message": "Lecteur vidéo"
+  },
+  "videoQuality": {
+    "message": "Qualité vidéo"
   },
   "xsmall": {
     "message": "Très petit"

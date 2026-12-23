@@ -390,6 +390,9 @@
   "hideWatchedThreshold": {
     "message": "Watched %"
   },
+  "highestAvailable": {
+    "message": "Highest available"
+  },
   "importSettings": {
     "message": "Import"
   },
@@ -644,6 +647,9 @@
   },
   "videoPlayer": {
     "message": "Video player"
+  },
+  "videoQuality": {
+    "message": "Video quality"
   },
   "xsmall": {
     "message": "Extra small"
