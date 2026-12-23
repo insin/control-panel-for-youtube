@@ -164,6 +164,8 @@ ${messages.videoPlayer}:
 • ${messages.hideJumpAheadButton}${messages.desktopVersion}
 • ${messages.restoreMiniplayerButton}${messages.desktopVersion}
 • ${messages.playerFixFullScreenButton}${messages.desktopVersion}
+• ${messages.playerKeepControlsVisibleWhenSeeking}${messages.desktopVersion}
+  ◦ ${messages.playerHideSeekIndicator}
 • ${messages.hideChannelWatermark}
 • ${messages.hideEndCards}${messages.desktopVersion}
 • ${messages.hideEndVideos}${messages.desktopVersion}

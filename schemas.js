@@ -99,6 +99,8 @@ export const currentSettingsSchema = {
   playerHideFullScreenMoreActions: boolean(),
   playerHideFullScreenTitle: boolean(),
   playerHideFullScreenVoting: boolean(),
+  playerHideSeekIndicator: boolean(),
+  playerKeepControlsVisibleWhenSeeking: boolean(),
   playerRemoveDelhiExperimentFlags: boolean(),
   redirectChannelToVideos: boolean(),
   redirectLogoToSubscriptions: boolean(),

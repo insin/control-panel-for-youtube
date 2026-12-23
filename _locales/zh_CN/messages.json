@@ -490,6 +490,15 @@
   "playerHideFullScreenVoting": {
     "message": "隐藏全屏下的“顶”/“踩”按钮"
   },
+  "playerHideSeekIndicator": {
+    "message": "隐藏进度条上的跳转指示器"
+  },
+  "playerHideSeekIndicatorInfo": {
+    "message": "改为显示常规进度圆点"
+  },
+  "playerKeepControlsVisibleWhenSeeking": {
+    "message": "跳转时保持播放器控件可见"
+  },
   "playerRemoveDelhiExperimentFlags": {
     "message": "使用经典播放器控件"
   },

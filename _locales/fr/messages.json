@@ -490,6 +490,15 @@
   "playerHideFullScreenVoting": {
     "message": "Masquer les boutons J'aime/Je n'aime pas en plein écran"
   },
+  "playerHideSeekIndicator": {
+    "message": "Masquer l’indicateur de navigation sur la barre de progression"
+  },
+  "playerHideSeekIndicatorInfo": {
+    "message": "Affiche le point de progression normal à la place"
+  },
+  "playerKeepControlsVisibleWhenSeeking": {
+    "message": "Garder les commandes du lecteur visibles lors de la navigation"
+  },
   "playerRemoveDelhiExperimentFlags": {
     "message": "Utiliser les commandes classiques du lecteur"
   },

@@ -93,6 +93,8 @@ export const DEFAULT_SETTINGS = {
   playerHideFullScreenMoreActions: true,
   playerHideFullScreenTitle: true,
   playerHideFullScreenVoting: true,
+  playerHideSeekIndicator: false,
+  playerKeepControlsVisibleWhenSeeking: true,
   playerRemoveDelhiExperimentFlags: false,
   redirectChannelToVideos: false,
   redirectLogoToSubscriptions: false,

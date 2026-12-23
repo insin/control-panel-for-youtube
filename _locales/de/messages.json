@@ -490,6 +490,15 @@
   "playerHideFullScreenVoting": {
     "message": "\"Gefällt mir\"- & \"Gefällt mir nicht\"-Schaltflächen im Vollbildmodus ausblenden"
   },
+  "playerHideSeekIndicator": {
+    "message": "Spulanzeige auf der Fortschrittsleiste ausblenden"
+  },
+  "playerHideSeekIndicatorInfo": {
+    "message": "Zeigt stattdessen den normalen Fortschrittspunkt an"
+  },
+  "playerKeepControlsVisibleWhenSeeking": {
+    "message": "Player-Steuerelemente beim Spulen sichtbar lassen"
+  },
   "playerRemoveDelhiExperimentFlags": {
     "message": "Klassische Player-Steuerelemente verwenden"
   },

@@ -489,6 +489,15 @@
   "playerHideFullScreenVoting": {
     "message": "全画面の高評価/低評価ボタンを非表示にする"
   },
+  "playerHideSeekIndicator": {
+    "message": "進捗バーのシーク表示を非表示"
+  },
+  "playerHideSeekIndicatorInfo": {
+    "message": "代わりに通常の進捗ドットを表示します"
+  },
+  "playerKeepControlsVisibleWhenSeeking": {
+    "message": "シーク中もプレーヤーコントロールを表示したままにする"
+  },
   "playerRemoveDelhiExperimentFlags": {
     "message": "従来のプレーヤーコントロールを使用"
   },

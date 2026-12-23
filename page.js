@@ -97,6 +97,8 @@ const DEFAULT_SETTINGS = {
   playerHideFullScreenMoreActions: true,
   playerHideFullScreenTitle: true,
   playerHideFullScreenVoting: true,
+  playerHideSeekIndicator: false,
+  playerKeepControlsVisibleWhenSeeking: true,
   playerRemoveDelhiExperimentFlags: false,
   redirectChannelToVideos: false,
   redirectLogoToSubscriptions: false,
@@ -3370,9 +3372,57 @@ const configureCss = (() => {
       if (settings.playerHideFullScreenTitle) {
         hideCssSelectors.push('.ytp-fullscreen-metadata')
       }
+      if (settings.playerKeepControlsVisibleWhenSeeking) {
+        cssRules.push(`
+          :is(.ytp-unified-seek-active, .ytp-autohide).ytp-unified-seek-hide-controls .ytp-chrome-controls {
+            opacity: 1 !important;
+          }
+          .ytp-unified-seek-active.ytp-unified-seek-hide-controls .ytp-chrome-controls {
+            pointer-events: auto !important;
+          }
+        `)
+        if (settings.playerHideSeekIndicator) {
+          cssRules.push(`
+            .ytp-unified-seek-wrapper,
+            .ytp-unified-seek-content {
+              opacity: 0 !important;
+              visibility: hidden !important;
+              pointer-events: none !important;
+            }
+            .ytp-unified-seek-active .ytp-scrubber-container:not(.ytp-decorated-scrubber-container) .ytp-scrubber-button.ytp-swatch-background-color {
+              background-color: var(--yt-sys-color-baseline--static-brand-red, #f03) !important;
+            }
+            .ytp-unified-seek-active.ytp-dni .ytp-scrubber-container:not(.ytp-decorated-scrubber-container) .ytp-scrubber-button.ytp-swatch-background-color {
+              background-color: #fff !important;
+            }
+            .ytp-unified-seek-active.ytp-color-white .ytp-scrubber-container:not(.ytp-decorated-scrubber-container) .ytp-scrubber-button.ytp-swatch-background-color {
+              background-color: #ddd !important;
+            }
+            .ytp-unified-seek-active.ypc-loaded .ytp-scrubber-container:not(.ytp-decorated-scrubber-container) .ytp-scrubber-button.ytp-swatch-background-color {
+              background-color: #2793e6 !important;
+            }
+            .ytp-unified-seek-active.ad-interrupting .ytp-scrubber-container:not(.ytp-decorated-scrubber-container) .ytp-scrubber-button.ytp-swatch-background-color {
+              background-color: #fc0 !important;
+            }
+            .ytp-unified-seek-active .ytp-decorated-scrubber-container .ytp-decorated-scrubber-button {
+              opacity: 1 !important;
+            }
+            .ytp-unified-seek-active.ytp-delhi-modern :is(.ytp-drag, .ytp-progress-bar-container:hover:not([aria-disabled="true"])) .ytp-scrubber-container:not(.ytp-decorated-scrubber-container) .ytp-scrubber-button:not(.ytp-hide-scrubber-button) {
+              transform: scale(1.67) !important;
+            }
+            .ytp-unified-seek-active:not(.ytp-delhi-modern) :is(.ytp-drag, .ytp-progress-bar-container:hover:not([aria-disabled="true"])) .ytp-scrubber-container:not(.ytp-decorated-scrubber-container) .ytp-scrubber-button.ytp-scrubber-button-hover:not(.ytp-hide-scrubber-button) {
+              transform: scale(1.54) !important;
+            }
+            .ytp-unified-seek-active :is(.ytp-drag, .ytp-progress-bar-container:hover:not([aria-disabled="true"])) .ytp-decorated-scrubber-container .ytp-scrubber-button:not(.ytp-hide-scrubber-button) {
+              transform: scale(1.1666666667) !important;
+            }
+          `)
+        }
+      }
       if (settings.removePink) {
         cssRules.push(`
           .ytp-play-progress,
+          .ytp-unified-seek-active .ytp-unified-seek-wrapper,
           #progress.ytd-thumbnail-overlay-resume-playback-renderer,
           .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment,
           .ytChapteredProgressBarChapteredPlayerBarChapterSeen,

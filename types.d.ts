@@ -193,6 +193,8 @@ export type UserSettings = {
   playerHideFullScreenMoreActions: boolean
   playerHideFullScreenTitle: boolean
   playerHideFullScreenVoting: boolean
+  playerHideSeekIndicator: boolean
+  playerKeepControlsVisibleWhenSeeking: boolean
   playerControlsBg: 'default' | 'blur' | 'transparent'
   playerRemoveDelhiExperimentFlags: boolean
   redirectChannelToVideos: boolean

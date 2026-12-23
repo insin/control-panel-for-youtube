@@ -490,6 +490,15 @@
   "playerHideFullScreenVoting": {
     "message": "Hide full screen like/dislike buttons"
   },
+  "playerHideSeekIndicator": {
+    "message": "Hide seek indicator on progress bar"
+  },
+  "playerHideSeekIndicatorInfo": {
+    "message": "Shows the normal progress dot instead"
+  },
+  "playerKeepControlsVisibleWhenSeeking": {
+    "message": "Keep player controls visible when seeking"
+  },
   "playerRemoveDelhiExperimentFlags": {
     "message": "Use classic player controls"
   },
