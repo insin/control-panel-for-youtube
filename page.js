@@ -4133,10 +4133,15 @@ function isVideoPage() {
 //#region Tweak functions
 function allowBackgroundPlay() {
   realDocumentHidden = document.hidden
-  Object.defineProperties(document, {
-    hidden: {value: false},
-    visibilityState: {value: 'visible'},
-  })
+  // Another extension may have already locked these properties. Don't let that
+  // throw, as it would prevent the rest of configurePage() from running.
+  for (let [name, value] of Object.entries({hidden: false, visibilityState: 'visible'})) {
+    try {
+      Object.defineProperty(document, name, {configurable: true, value})
+    } catch (error) {
+      warn('allowBackgroundPlay: could not override', name, error)
+    }
+  }
   let activityTimeout = null
   document.addEventListener('visibilitychange', async (e) => {
     e.stopImmediatePropagation()
