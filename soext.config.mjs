@@ -47,4 +47,16 @@ export default {
       style: 'optionsStyle',
     },
   },
+  publish: {
+    apple: {
+      appId: '6478456678',
+      locales: ['en', 'ja'],
+    },
+    chrome: {
+      extensionId: 'lodcanccmfbpjjpnngindkkmiehimile',
+    },
+    edge: {
+      productId: '497fa06a-06c1-42a3-b51c-8ef52a052964',
+    },
+  },
 }
