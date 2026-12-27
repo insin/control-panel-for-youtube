@@ -1864,12 +1864,16 @@ const configureCss = (() => {
       if (desktop) {
         hideCssSelectors.push(
           'ytd-browse[page-subtype="channels"] #page-header-banner',
-          // "cinematic" header gradient
-          'ytd-browse[page-subtype="channels"] .ytPageHeaderViewModelBackground .ytLightContainerShapePositioningContainer',
+          // "cinematic" header gradient and video backdrop
+          'ytd-browse[page-subtype="channels"] .ytPageHeaderViewModelBackground',
+          'ytd-browse[page-subtype="channels"] .ytPageHeaderViewModelVideoBannerSpacer',
           'ytd-browse[page-subtype="you"] .ytPageHeaderViewModelBackground',
         )
-        // Restore tab bar underline hidden by the "cinematic" layout
+        // Restore header spacing and tab bar underline changed by the "cinematic" layout
         cssRules.push(`
+          ytd-browse[page-subtype="channels"] ytd-tabbed-page-header[has-seamless-video-banner] #page-header.ytd-tabbed-page-header {
+            padding-top: 24px;
+          }
           ytd-browse[page-subtype="channels"] ytd-tabbed-page-header[has-seamless-cinematic-container] #tabs-divider {
             display: block !important;
           }

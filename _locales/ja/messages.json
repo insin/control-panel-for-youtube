@@ -219,7 +219,7 @@
     "message": "明示的にラベルが表示されている場合のみ"
   },
   "hideChannelBanner": {
-    "message": "チャンネルバナー画像を非表示にする"
+    "message": "チャンネルバナーを非表示にする"
   },
   "hideChannelWatermark": {
     "message": "チャンネルの透かしを非表示にする"
