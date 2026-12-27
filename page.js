@@ -4207,21 +4207,16 @@ function getPlayableVideoQualities($player) {
       })
     }
   }
-  if (!playable.length) {
-    let qualityLevels = $player.getAvailableQualityLevels?.()
-    if (Array.isArray(qualityLevels)) {
-      for (let quality of qualityLevels) {
-        if (!quality || quality == 'auto') continue
-        let ordinal = getVideoQualityOrdinal(quality)
-        if (ordinal <= 0) continue
-        playable.push({
-          quality,
-          qualityLabel: '',
-          formatId: undefined,
-          ordinal,
-          isPaygated: false,
-        })
-      }
+  // The detailed API can hide a free tier behind an unplayable Premium entry
+  let qualityLevels = $player.getAvailableQualityLevels?.()
+  if (Array.isArray(qualityLevels)) {
+    let represented = new Set(playable.map(item => item.quality))
+    for (let quality of qualityLevels) {
+      if (!quality || quality == 'auto' || represented.has(quality)) continue
+      let ordinal = getVideoQualityOrdinal(quality)
+      if (ordinal <= 0) continue
+      playable.push({quality, qualityLabel: '', formatId: undefined, ordinal, isPaygated: false})
+      represented.add(quality)
     }
   }
   playable.sort((a, b) => {
@@ -4247,8 +4242,59 @@ function selectVideoQuality(playableQualities, targetQuality) {
   )
 }
 
+/** @param {() => void} update */
+function updateVideoQualityPreference(update) {
+  let previous
+  let original
+  try {
+    previous = localStorage.getItem('yt-player-quality')
+    original = previous
+    let backup = JSON.parse(localStorage.getItem('cpfyt:video-quality-pref') || 'null')
+    if (backup?.applied === previous && (backup.original === null || typeof backup.original == 'string')) {
+      original = backup.original
+    }
+  } catch (error) {
+    warn('videoQuality: could not read preference backup', error)
+  }
+  try {
+    update()
+  } finally {
+    if (previous !== undefined) {
+      try {
+        let applied = localStorage.getItem('yt-player-quality')
+        if (applied !== previous) {
+          localStorage.setItem('cpfyt:video-quality-pref', JSON.stringify({original, applied}))
+        }
+      } catch (error) {
+        warn('videoQuality: could not back up preference', error)
+      }
+    }
+  }
+}
+
+function restoreVideoQualityPreference() {
+  try {
+    let saved = localStorage.getItem('cpfyt:video-quality-pref')
+    if (saved === null) return
+    let backup = JSON.parse(saved)
+    let current = localStorage.getItem('yt-player-quality')
+    // Restore only our own write, leaving any later manual choice intact
+    if (backup?.applied === current && backup.original !== current &&
+        (backup.original === null || typeof backup.original == 'string')) {
+      if (backup.original === null) localStorage.removeItem('yt-player-quality')
+      else localStorage.setItem('yt-player-quality', backup.original)
+    }
+    localStorage.removeItem('cpfyt:video-quality-pref')
+  } catch (error) {
+    warn('videoQuality: could not restore preference', error)
+  }
+}
+
 function seedPreferredVideoQuality() {
-  if (!enabled || settings.videoQuality == 'default') return
+  if (!isVideoQualityEnabled()) {
+    restoreVideoQualityPreference()
+    return
+  }
   let ordinal =
     settings.videoQuality == 'highest'
       ? VIDEO_QUALITY_ORDINALS.highres
@@ -4271,18 +4317,20 @@ function seedPreferredVideoQuality() {
         currentQuality = rawData.quality
       }
     }
-    if (currentQuality === ordinal && (pref?.expiration ?? 0) > now) {
+    if (currentQuality === ordinal && (pref?.expiration ?? 0) > now &&
+        typeof pref?.creation == 'number' && pref.creation <= now &&
+        now - pref.creation < 30 * 24 * 60 * 60 * 1000) {
       return
     }
     log('videoQuality: seeding yt-player-quality', ordinal)
-    localStorage.setItem(
+    updateVideoQualityPreference(() => localStorage.setItem(
       'yt-player-quality',
       JSON.stringify({
         data: JSON.stringify({quality: ordinal, previousQuality: currentQuality}),
         creation: now,
         expiration: now + 360 * 24 * 60 * 60 * 1000,
       }),
-    )
+    ))
   } catch (error) {
     warn('videoQuality: could not seed yt-player-quality', error)
   }
@@ -4326,11 +4374,13 @@ function createVideoQualityController($player, expectedVideoId = null) {
       return
     }
     try {
-      if (chosen.formatId) {
-        $player.setPlaybackQualityRange?.(chosen.quality, chosen.quality, chosen.formatId)
-      } else {
-        $player.setPlaybackQualityRange?.(chosen.quality, chosen.quality)
-      }
+      updateVideoQualityPreference(() => {
+        if (chosen.formatId) {
+          $player.setPlaybackQualityRange?.(chosen.quality, chosen.quality, chosen.formatId)
+        } else {
+          $player.setPlaybackQualityRange?.(chosen.quality, chosen.quality)
+        }
+      })
     } catch (error) {
       warn('videoQuality: setPlaybackQualityRange failed', error)
       return
@@ -8672,6 +8722,7 @@ function main() {
 }
 
 function configurePage() {
+  seedPreferredVideoQuality()
   configureTitleFont()
   if (desktop) {
     suppressPlaybackInterruptions()
@@ -8681,7 +8732,6 @@ function configurePage() {
   }
 
   if (enabled) {
-    seedPreferredVideoQuality()
     if (settings.disableStableVolume) {
       let pref = JSON.parse(localStorage['yt-player-drc-pref'] || 'null')
       if (pref?.data !== '0' || (pref?.expiration ?? 0) < Date.now()) {
@@ -8742,6 +8792,7 @@ function configurePage() {
  * @param {boolean} enabledChanged
  */
 function configChanged(changes, enabledChanged) {
+  if (enabledChanged && !enabled) seedPreferredVideoQuality()
   if (enabledChanged || Object.hasOwn(changes, 'revertTitleFont')) configureTitleFont()
   if (enabledChanged || ['blockAds', 'disableAIGeneratedChapters', 'hidePremiumUpsells'].some(key => Object.hasOwn(changes, key))) {
     configureInitialResponses()
