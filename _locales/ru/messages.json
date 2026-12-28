@@ -1,0 +1,657 @@
+{
+   "addTakeSnapshot": {
+      "message": "Добавить «Сделать снимок кадра» в меню видео"
+   },
+   "ads": {
+      "message": "Реклама и акции"
+   },
+   "allowBackgroundPlay": {
+      "message": "Разрешить фоновое воспроизведение"
+   },
+   "alwaysUseOriginalAudio": {
+      "message": "Всегда использовать оригинальную аудиодорожку"
+   },
+   "alwaysUseTheaterMode": {
+      "message": "Всегда использовать театральный режим"
+   },
+   "animateHiding": {
+      "message": "Анимировать скрытие"
+   },
+   "animateHidingInfo": {
+      "message": "На главной и в подписках"
+   },
+   "anyPercent": {
+      "message": "любой %"
+   },
+   "appearance": {
+      "message": "Внешний вид"
+   },
+   "atLeastX": {
+      "message": "Не менее $AMOUNT$",
+      "placeholders": {
+         "amount": {
+            "content": "$1",
+            "example": "3"
+         }
+      }
+   },
+   "auto": {
+      "message": "Авто"
+   },
+   "autoPlusX": {
+      "message": "Авто $AMOUNT$",
+      "placeholders": {
+         "amount": {
+            "content": "$1",
+            "example": "+1"
+         }
+      }
+   },
+   "backupAndRestoreOptions": {
+      "message": "Резервная копия и восстановление"
+   },
+   "blockAds": {
+      "message": "Блокировать рекламу"
+   },
+   "blockAdsInfo": {
+      "message": "Отключите во избежание конфликтов с другими блокировщиками рекламы"
+   },
+   "blur": {
+      "message": "Размытие"
+   },
+   "channelPages": {
+      "message": "Страницы каналов"
+   },
+   "clearFeatureSearch": {
+      "message": "Очистить поиск"
+   },
+   "dark": {
+      "message": "Тёмная"
+   },
+   "debug": {
+      "message": "Режим отладки"
+   },
+   "debugInfo": {
+      "message": "Включает отладочное логирование"
+   },
+   "debugLogGetElementStats": {
+      "message": "Логировать статистику getElement()"
+   },
+   "debugLogGridObservers": {
+      "message": "Логировать наблюдатели сетки"
+   },
+   "debugManualHiding": {
+      "message": "Отладка ручного скрытия"
+   },
+   "debugManualHidingInfo": {
+      "message": "Подсвечивает элементы вместо их скрытия"
+   },
+   "default": {
+      "message": "По умолчанию"
+   },
+   "desktopOnly": {
+      "message": "Только на компьютере"
+   },
+   "developerOptions": {
+      "message": "Для разработчика"
+   },
+   "device": {
+      "message": "Тема устройства"
+   },
+   "disableAIGeneratedChapters": {
+      "message": "Отключить главы видео, созданные ИИ"
+   },
+   "disableAmbientMode": {
+      "message": "Отключить фоновое свечение"
+   },
+   "disableAutoplay": {
+      "message": "Отключить автоплей"
+   },
+   "disableContinueWatching": {
+      "message": "Отключить всплывающее окно «Видео поставлено на паузу. Продолжить просмотр?»"
+   },
+   "disableHomeFeed": {
+      "message": "Отключить ленту на главной"
+   },
+   "disableHomeFeedInfo": {
+      "message": "Только для вошедших аккаунтов — переадресация на «Подписки»"
+   },
+   "disableNumberKeySeeking": {
+      "message": "Отключить перемотку клавишами цифр"
+   },
+   "disableShortsScrolling": {
+      "message": "Отключить прокрутку Shorts"
+   },
+   "disableStableVolume": {
+      "message": "Отключить стабильную громкость"
+   },
+   "disableStableVolumeInfo": {
+      "message": "Требует обновления страницы"
+   },
+   "disableThemedHover": {
+      "message": "Отключить эффекты при наведении"
+   },
+   "disableVideoPreviews": {
+      "message": "Отключить превью видео"
+   },
+   "disabled": {
+      "message": "Отключено"
+   },
+   "displayHomeGridAsList": {
+      "message": "Показывать главную списком"
+   },
+   "displaySubscriptionsGridAsList": {
+      "message": "Показывать подписки списком"
+   },
+   "downloadTranscript": {
+      "message": "Сделать расшифровку доступной для скачивания"
+   },
+   "embeddedVideos": {
+      "message": "Встроенные видео"
+   },
+   "enabled": {
+      "message": "Включено"
+   },
+   "enforceTheme": {
+      "message": "Тема YouTube"
+   },
+   "experimentalFeatures": {
+      "message": "Экспериментальные функции"
+   },
+   "exportSettings": {
+      "message": "Экспорт"
+   },
+   "exportSettingsLabel": {
+      "message": "Экспорт настроек"
+   },
+   "extensionDescription": {
+      "description": "\u003C= 112 characters",
+      "message": "Больше контроля над YouTube: недостающие настройки и улучшения интерфейса"
+   },
+   "extensionName": {
+      "message": "Панель управления для YouTube"
+   },
+   "extensionNameDisabled": {
+      "message": "Панель управления для YouTube (отключено)"
+   },
+   "features": {
+      "message": "Функции"
+   },
+   "featuresDisabledInfo": {
+      "message": "Изменения применятся, когда расширение включено"
+   },
+   "fixGhostCards": {
+      "message": "Исправлять заглушки загрузки сетки"
+   },
+   "fullSizeTheaterMode": {
+      "message": "Полноразмерный театральный режим"
+   },
+   "fullSizeTheaterModeHideHeader": {
+      "message": "Скрывать заголовок"
+   },
+   "fullWidthChannelPage": {
+      "message": "Страница канала на всю ширину"
+   },
+   "gridItemsPerRow": {
+      "message": "Элементов сетки в ряд"
+   },
+   "hiddenChannelsSummary": {
+      "message": "Скрытые каналы ($COUNT$)",
+      "placeholders": {
+         "count": {
+            "content": "$1",
+            "example": "1"
+         }
+      }
+   },
+   "hideAI": {
+      "message": "Скрывать сводки ИИ"
+   },
+   "hideAskButton": {
+      "message": "Скрывать кнопку «Спросить»"
+   },
+   "hideAskYouTubeSearch": {
+      "message": "Скрывать «Спросить YouTube» в поиске"
+   },
+   "hideAutoDubbed": {
+      "message": "Скрывать видео с автоматическим дубляжом"
+   },
+   "hideAutoDubbedInfo": {
+      "message": "Только где это явно указано"
+   },
+   "hideChannelBanner": {
+      "message": "Скрывать баннеры каналов"
+   },
+   "hideChannelWatermark": {
+      "message": "Скрывать водяной знак канала"
+   },
+   "hideChannels": {
+      "message": "Скрывать каналы"
+   },
+   "hideChannelsInfo": {
+      "message": "Добавляет пункт «Скрыть канал» в меню видео"
+   },
+   "hideChat": {
+      "message": "Скрывать чат"
+   },
+   "hideChatFullScreen": {
+      "message": "Только в полноэкранном режиме"
+   },
+   "hideCollaborations": {
+      "message": "Скрывать совместные видео в подписках"
+   },
+   "hideCommentGifs": {
+      "message": "Скрывать GIF в комментариях"
+   },
+   "hideComments": {
+      "message": "Скрывать комментарии"
+   },
+   "hideCreateButton": {
+      "message": "Скрывать кнопку «Создать»"
+   },
+   "hideEmbedPauseOverlay": {
+      "message": "Скрывать оверлей паузы"
+   },
+   "hideEmbedShareButton": {
+      "message": "Скрывать кнопку «Поделиться»"
+   },
+   "hideEndCards": {
+      "message": "Скрывать конечные заставки видео"
+   },
+   "hideEndVideos": {
+      "message": "Скрывать контент на конечной заставке"
+   },
+   "hideExperiencingInterruptions": {
+      "message": "Скрывать окно «Проблемы с воспроизведением?»"
+   },
+   "hideExploreButton": {
+      "message": "Скрывать кнопку «Обзор» на главной"
+   },
+   "hideHiddenVideos": {
+      "message": "Скрывать скрытые видео"
+   },
+   "hideHiddenVideosInfo": {
+      "message": "Скрывает кнопку «Отменить» через 5 секунд"
+   },
+   "hideHomeCategories": {
+      "message": "Скрывать категории на главной"
+   },
+   "hideHomePosts": {
+      "message": "Скрывать публикации на главной"
+   },
+   "hideInfoPanels": {
+      "message": "Скрывать информационные панели"
+   },
+   "hideJumpAheadButton": {
+      "message": "Скрывать кнопку Premium «Перейти к самому интересному»"
+   },
+   "hideLive": {
+      "message": "Скрывать прямые эфиры"
+   },
+   "hideLowViews": {
+      "message": "Скрывать видео с малым числом просмотров в похожих"
+   },
+   "hideMembersOnly": {
+      "message": "Скрывать видео только для спонсоров"
+   },
+   "hideMerchEtc": {
+      "message": "Скрывать мерч, предложения и т. п."
+   },
+   "hideMetadata": {
+      "message": "Упорядочивать метаданные видео"
+   },
+   "hideMixes": {
+      "message": "Скрывать миксы"
+   },
+   "hideMoviesAndTV": {
+      "message": "Скрывать фильмы и сериалы"
+   },
+   "hideNextButton": {
+      "message": "Скрывать кнопку «Далее»"
+   },
+   "hideNextButtonInfo": {
+      "message": "Когда вы не смотрите видео в плейлисте"
+   },
+   "hideNotifications": {
+      "message": "Скрывать уведомления"
+   },
+   "hideOpenApp": {
+      "message": "Скрывать ссылки «Открыть в приложении»"
+   },
+   "hidePlaylists": {
+      "message": "Скрывать плейлисты"
+   },
+   "hidePremiumUpsells": {
+      "message": "Скрывать предложения Premium"
+   },
+   "hideRelated": {
+      "message": "Скрывать похожие видео"
+   },
+   "hideRelatedBelow": {
+      "message": "Только когда они показываются под видео"
+   },
+   "hideShareThanksClip": {
+      "message": "Скрывать «Поделиться», «Спасибо», «Клип» и т. п."
+   },
+   "hideShorts": {
+      "message": "Скрывать Shorts"
+   },
+   "hideShortsMetadataUntilHover": {
+      "message": "Скрывать метаданные Shorts до наведения"
+   },
+   "hideShortsMusicLink": {
+      "message": "Скрывать ссылку на музыку"
+   },
+   "hideShortsRelatedLink": {
+      "message": "Скрывать ссылку на похожий Short того же канала"
+   },
+   "hideShortsRemixButton": {
+      "message": "Скрывать кнопку «Ремикс»"
+   },
+   "hideShortsSuggestedActions": {
+      "message": "Скрывать предлагаемые действия"
+   },
+   "hideSidebarSubscriptions": {
+      "message": "Скрывать список подписок"
+   },
+   "hideSidebarWhenEmpty": {
+      "message": "Скрывать боковую панель, когда она пуста"
+   },
+   "hideSponsored": {
+      "message": "Скрывать рекламные видео и промоакции"
+   },
+   "hideStreamed": {
+      "message": "Скрывать видео трансляций"
+   },
+   "hideSubscriptionsChannelList": {
+      "message": "Скрывать список каналов в подписках"
+   },
+   "hideSubscriptionsLatestBar": {
+      "message": "Скрывать панель «Новые» в подписках"
+   },
+   "hideSuggestedSections": {
+      "message": "Скрывать разделы рекомендаций"
+   },
+   "hideThumbnailBadges": {
+      "message": "Скрывать значки на миниатюрах (новое, 4K и т. п.)"
+   },
+   "hideUpcoming": {
+      "message": "Скрывать предстоящие видео"
+   },
+   "hideViewsIcon": {
+      "message": "Скрывать значок просмотров"
+   },
+   "hideVoiceSearch": {
+      "message": "Скрывать голосовой поиск"
+   },
+   "hideWatched": {
+      "message": "Скрывать просмотренные видео"
+   },
+   "hideWatchedThreshold": {
+      "message": "Просмотрено, %"
+   },
+   "highestAvailable": {
+      "message": "Наивысшее доступное"
+   },
+   "importSettings": {
+      "message": "Импорт"
+   },
+   "importSettingsInfo": {
+      "message": "Заменяет настройки в этом браузере"
+   },
+   "importSettingsLabel": {
+      "message": "Импорт настроек"
+   },
+   "invalidJsonFile": {
+      "message": "Недопустимый JSON-файл: $ERROR$",
+      "placeholders": {
+         "ERROR": {
+            "content": "$1"
+         }
+      }
+   },
+   "invalidSettings": {
+      "message": "Недопустимые настройки: $KEYS$",
+      "placeholders": {
+         "KEYS": {
+            "content": "$1"
+         }
+      }
+   },
+   "invalidSettingsSchemaVersion": {
+      "message": "Отсутствует или недопустима версия формата настроек. Выберите файл, экспортированный через «Экспорт настроек»"
+   },
+   "large": {
+      "message": "Крупный"
+   },
+   "light": {
+      "message": "Светлая"
+   },
+   "medium": {
+      "message": "Средний"
+   },
+   "minimumShortsPerRow": {
+      "message": "Минимум Shorts в ряд"
+   },
+   "mobileGridView": {
+      "message": "Использовать вид сеткой для подписок и поиска (только вертикальная ориентация)"
+   },
+   "mobileOnly": {
+      "message": "Только на мобильных устройствах"
+   },
+   "navigationAndFeeds": {
+      "message": "Навигация и ленты"
+   },
+   "noFileSelected": {
+      "message": "Файл не выбран"
+   },
+   "noMatchingFeatures": {
+      "message": "Нет подходящих функций"
+   },
+   "noSettingsObject": {
+      "message": "В JSON-файле не найден объект настроек"
+   },
+   "openOptionsPage": {
+      "message": "Открыть страницу настроек"
+   },
+   "option_automatic": {
+      "message": "Автоматически"
+   },
+   "optionsPageExportSettingsNote": {
+      "message": "Используйте страницу настроек для экспорта настроек"
+   },
+   "optionsPageImportSettingsNote": {
+      "message": "Используйте страницу настроек для импорта настроек"
+   },
+   "optionsStyle": {
+      "message": "Стиль страницы настроек"
+   },
+   "pauseChannelTrailers": {
+      "message": "Автоматически ставить на паузу трейлеры каналов"
+   },
+   "playback": {
+      "message": "Воспроизведение"
+   },
+   "playerControlsBg": {
+      "message": "Фон элементов управления плеера"
+   },
+   "playerFixFullScreenButton": {
+      "message": "Восстановить переключение на весь экран по клику в угол"
+   },
+   "playerHideFullScreenControls": {
+      "message": "Скрывать панель действий на весь экран"
+   },
+   "playerHideFullScreenMoreActions": {
+      "message": "Скрывать полноэкранное меню «Ещё действия»"
+   },
+   "playerHideFullScreenMoreVideos": {
+      "message": "Скрывать «Ещё видео» на весь экран"
+   },
+   "playerHideFullScreenTitle": {
+      "message": "Скрывать название на весь экран"
+   },
+   "playerHideFullScreenVoting": {
+      "message": "Скрывать кнопки лайка/дизлайка на весь экран"
+   },
+   "playerHideSeekIndicator": {
+      "message": "Скрывать индикатор перемотки на полосе прогресса"
+   },
+   "playerHideSeekIndicatorInfo": {
+      "message": "Вместо него показывается обычная точка прогресса"
+   },
+   "playerKeepControlsVisibleWhenSeeking": {
+      "message": "Оставлять элементы управления видимыми при перемотке"
+   },
+   "playerRemoveDelhiExperimentFlags": {
+      "message": "Использовать классические элементы управления плеером"
+   },
+   "playerRemoveDelhiExperimentFlagsInfo": {
+      "message": "Элементы управления до редизайна 2025 года; только пока YouTube их ещё поддерживает."
+   },
+   "qualityFull": {
+      "message": "Полное"
+   },
+   "qualityHigh": {
+      "message": "Высокое"
+   },
+   "qualityLow": {
+      "message": "Низкое"
+   },
+   "qualityMedium": {
+      "message": "Среднее"
+   },
+   "redirectChannelToVideos": {
+      "message": "Открывать каналы на вкладке «Видео»"
+   },
+   "redirectLogoToSubscriptions": {
+      "message": "Ссылка логотипа YouTube на «Подписки»"
+   },
+   "redirectShorts": {
+      "message": "Перенаправлять Shorts в обычный плеер"
+   },
+   "removePink": {
+      "message": "Убрать розовый градиент с полос прогресса"
+   },
+   "restoreClassicSidebar": {
+      "message": "Восстановить классический вид боковой панели"
+   },
+   "restoreClassicSidebarInfo": {
+      "message": "Только для развёрнутой боковой панели"
+   },
+   "restoreMiniplayerButton": {
+      "message": "Восстановить кнопку мини-плеера"
+   },
+   "restoreSidebarYouLinks": {
+      "message": "Восстановить ссылки «Понравившиеся видео» и «Ваши видео»"
+   },
+   "revertGiantRelated": {
+      "message": "Восстановить прежний вид бокового блока похожих видео"
+   },
+   "revertTitleFont": {
+      "message": "Вернуть прежний шрифт заголовков"
+   },
+   "revertTitleFontInfo": {
+      "message": "Отключает узкий шрифт YouTube Marquee"
+   },
+   "revertWatchLayout": {
+      "message": "Отключить боковую раскладку страницы видео"
+   },
+   "revertWatchLayoutInfo": {
+      "message": "Применится после обновления страницы"
+   },
+   "searchFeatures": {
+      "message": "Поиск функций…"
+   },
+   "searchThumbnailSize": {
+      "message": "Размер миниатюр в поиске"
+   },
+   "settings": {
+      "message": "Настройки"
+   },
+   "settingsExportFailed": {
+      "message": "Не удалось экспортировать настройки. Попробуйте ещё раз."
+   },
+   "settingsExtensionMismatch": {
+      "message": "Этот файл настроек предназначен не для этого расширения. Выберите экспорт, созданный этим расширением."
+   },
+   "settingsImportFailed": {
+      "message": "Импорт не удался. Настройки в этом браузере не изменены. Попробуйте ещё раз"
+   },
+   "settingsImported": {
+      "message": "Настройки импортированы"
+   },
+   "settingsMigrationFailed": {
+      "message": "Не удалось преобразовать этот файл настроек к текущему формату. Настройки не изменены."
+   },
+   "settingsNotImported": {
+      "message": "Настройки не импортированы"
+   },
+   "shorts": {
+      "message": "Shorts"
+   },
+   "showChannelHeadersInListView": {
+      "message": "Показывать заголовки каналов в виде списка"
+   },
+   "showFullVideoTitles": {
+      "message": "Показывать названия видео полностью"
+   },
+   "showViewsOnSeparateLine": {
+      "message": "Показывать просмотры с новой строки"
+   },
+   "showViewsOnSeparateLineInfo": {
+      "message": "В элементах сетки"
+   },
+   "sidebarYouAboveSubscriptions": {
+      "message": "Поместить раздел «Вы» выше списка каналов"
+   },
+   "small": {
+      "message": "Мелкий"
+   },
+   "snapshotFormat": {
+      "message": "Формат снимка кадра"
+   },
+   "snapshotQuality": {
+      "message": "Качество"
+   },
+   "stopShortsLooping": {
+      "message": "Останавливать зацикливание Shorts"
+   },
+   "tidyGuideSidebar": {
+      "message": "Приводить в порядок боковую панель навигации"
+   },
+   "transparent": {
+      "message": "Прозрачный"
+   },
+   "unknownSettings": {
+      "message": "В файле содержатся настройки, которые эта версия не распознаёт: $KEYS$. Обновите расширение перед импортом.",
+      "placeholders": {
+         "KEYS": {
+            "content": "$1"
+         }
+      }
+   },
+   "unsupportedSettingsSchemaVersion": {
+      "message": "Этот файл настроек использует неподдерживаемый формат. Обновите расширение и попробуйте ещё раз."
+   },
+   "useSquareCorners": {
+      "message": "Использовать квадратные углы для миниатюр и видео"
+   },
+   "videoFiltering": {
+      "message": "Фильтрация видео"
+   },
+   "videoLists": {
+      "message": "Раскладка списка видео"
+   },
+   "videoPages": {
+      "message": "Страницы видео"
+   },
+   "videoPlayer": {
+      "message": "Видеоплеер"
+   },
+   "videoQuality": {
+      "message": "Качество видео"
+   },
+   "xsmall": {
+      "message": "Очень мелкий"
+   }
+}
