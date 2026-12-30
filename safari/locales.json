@@ -1,0 +1,59 @@
+{
+  "enforceTheme": {
+    "en": "Site theme",
+    "de": "Website-Design",
+    "fr": "Thème du site",
+    "ja": "サイトのテーマ",
+    "zh_CN": "网站主题"
+  },
+  "extensionDescription": {
+    "en": "Gives you more control over web video by adding missing options and UI improvements",
+    "de": "Mehr Kontrolle über Webvideos durch Hinzufügen fehlender Optionen und Verbesserungen der Benutzeroberfläche",
+    "fr": "Améliore l'interface et rend le contrôle à l'utilisateur sur la vidéo web en ajoutant des fonctionnalités manquantes",
+    "ja": "Web動画に不足しているオプションやUIの改善を追加し、より自由にカスタマイズできるようにします",
+    "zh_CN": "通过添加缺失的选项和界面改进，让您更好地控制网页视频"
+  },
+  "extensionName": {
+    "en": "Control Panel for Tube",
+    "de": "Steuerung für Tube",
+    "fr": "Panneau de contrôle pour Tube",
+    "ja": "コントロールパネル for Tube",
+    "zh_CN": "适用于 Tube 的控制面板"
+  },
+  "extensionNameDisabled": {
+    "en": "Control Panel for Tube (disabled)",
+    "de": "Steuerung für Tube (deaktiviert)",
+    "fr": "Panneau de contrôle pour Tube (désactivé)",
+    "ja": "コントロールパネル for Tube (無効)",
+    "zh_CN": "适用于 Tube 的控制面板 (已停用)"
+  },
+  "hideAskYouTubeSearch": {
+    "en": "Hide Ask in search",
+    "de": "„Fragen“ in der Suche ausblenden",
+    "fr": "Masquer \"Demander\" dans la recherche",
+    "ja": "検索の「質問」を非表示",
+    "zh_CN": "隐藏搜索中的“提问”"
+  },
+  "playerRemoveDelhiExperimentFlagsInfo": {
+    "en": "Controls from before the 2025 redesign; only while still supported.",
+    "de": "Steuerelemente vor der Neugestaltung von 2025, solange sie noch unterstützt werden.",
+    "fr": "Commandes antérieures à la refonte de 2025, tant qu'elles sont encore prises en charge.",
+    "ja": "対応している間、2025年の刷新前の操作UIを使用します。",
+    "zh_CN": "2025 年改版前的控件，仅在仍受支持时有效。"
+  },
+  "redirectLogoToSubscriptions": {
+    "en": "Link site logo to Subscriptions",
+    "de": "Website-Logo mit Abonnements verknüpfen",
+    "fr": "Rediriger le logo du site vers les Abonnements"
+  },
+  "revertTitleFontInfo": {
+    "en": "Disables the narrow Marquee font",
+    "de": "Deaktiviert die schmale Schriftart Marquee",
+    "fr": "Désactive la police étroite Marquee",
+    "ja": "幅の狭いMarqueeフォントを無効にします",
+    "zh_CN": "禁用窄体 Marquee 字体"
+  },
+  "sidebarYouAboveSubscriptions": {
+    "de": "„Mein Bereich“ über abonnierten Kanälen anzeigen"
+  }
+}
