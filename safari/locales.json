@@ -9,7 +9,7 @@
   "extensionDescription": {
     "en": "Gives you more control over web video by adding missing options and UI improvements",
     "de": "Mehr Kontrolle über Webvideos durch Hinzufügen fehlender Optionen und Verbesserungen der Benutzeroberfläche",
-    "fr": "Améliore l'interface et rend le contrôle à l'utilisateur sur la vidéo web en ajoutant des fonctionnalités manquantes",
+    "fr": "Améliore l'interface et vous rend le contrôle sur la vidéo web en ajoutant des options manquantes",
     "ja": "Web動画に不足しているオプションやUIの改善を追加し、より自由にカスタマイズできるようにします",
     "zh_CN": "通过添加缺失的选项和界面改进，让您更好地控制网页视频"
   },
@@ -35,11 +35,11 @@
     "zh_CN": "隐藏搜索中的“提问”"
   },
   "playerRemoveDelhiExperimentFlagsInfo": {
-    "en": "Controls from before the 2025 redesign; only while still supported.",
-    "de": "Steuerelemente vor der Neugestaltung von 2025, solange sie noch unterstützt werden.",
-    "fr": "Commandes antérieures à la refonte de 2025, tant qu'elles sont encore prises en charge.",
-    "ja": "対応している間、2025年の刷新前の操作UIを使用します。",
-    "zh_CN": "2025 年改版前的控件，仅在仍受支持时有效。"
+    "en": "Controls from before the 2025 redesign, only while still supported",
+    "de": "Steuerelemente vor der Neugestaltung von 2025, solange sie noch unterstützt werden",
+    "fr": "Commandes antérieures à la refonte de 2025, tant qu'elles sont encore prises en charge",
+    "ja": "対応している間、2025年の刷新前の操作UIを使用します",
+    "zh_CN": "2025 年改版前的控件，仅在仍受支持时有效"
   },
   "redirectLogoToSubscriptions": {
     "en": "Link site logo to Subscriptions",

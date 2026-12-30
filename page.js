@@ -4347,9 +4347,11 @@ function seedPreferredVideoQuality() {
 function createVideoQualityController($player, expectedVideoId = null) {
   let active = true
   let applied = false
+  let applying = false
+  let listening = false
 
   function applyQuality(event) {
-    if (!active) return
+    if (!active || applying) return
     if (!enabled || settings.videoQuality == 'default') {
       controller.disconnect()
       return
@@ -4377,6 +4379,7 @@ function createVideoQualityController($player, expectedVideoId = null) {
     if (!chosen) {
       return
     }
+    applying = true
     try {
       updateVideoQualityPreference(() => {
         if (chosen.formatId) {
@@ -4388,7 +4391,10 @@ function createVideoQualityController($player, expectedVideoId = null) {
     } catch (error) {
       warn('videoQuality: setPlaybackQualityRange failed', error)
       return
+    } finally {
+      applying = false
     }
+    if (!active) return
     if (typeof $player.getPreferredQuality == 'function' && $player.getPreferredQuality() == 'unknown') {
       return
     }
@@ -4410,14 +4416,20 @@ function createVideoQualityController($player, expectedVideoId = null) {
     disconnect() {
       if (!active) return
       active = false
-      $player.removeEventListener('onVideoDataChange', applyQuality)
-      $player.removeEventListener('onStateChange', applyQuality)
+      if (listening) {
+        listening = false
+        $player.removeEventListener('onVideoDataChange', applyQuality)
+        $player.removeEventListener('onStateChange', applyQuality)
+      }
     },
   }
 
-  $player.addEventListener('onVideoDataChange', applyQuality)
-  $player.addEventListener('onStateChange', applyQuality)
   applyQuality()
+  if (active && !applied) {
+    listening = true
+    $player.addEventListener('onVideoDataChange', applyQuality)
+    $player.addEventListener('onStateChange', applyQuality)
+  }
   return controller
 }
 
