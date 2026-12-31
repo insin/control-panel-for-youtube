@@ -2680,12 +2680,17 @@ const configureCss = (() => {
     if (settings.playerHideFullScreenControls && settings.playerHideFullScreenMoreVideos) {
       if (mobile) {
         cssRules.push(`
-          /* Move full screen progress bar down when hiding all controls under it */
+          /* Move full screen progress bar down when hiding all controls under it,
+             staying clear of the system gesture area, which cancels seeking */
           body[faux-fullscreen="true"] .enable-fullscreen-controls.fs-watch-system .watch-page-progress-bar {
-            bottom: 0 !important;
+            bottom: 16px !important;
           }
           body[faux-fullscreen="true"] .enable-fullscreen-controls.fs-watch-system .player-controls-bottom {
-            bottom: 30px !important;
+            bottom: 46px !important;
+          }
+          /* The empty controls container would otherwise cover the progress bar */
+          body[faux-fullscreen="true"] .enable-fullscreen-controls.fs-watch-system .fullscreen-action-menu {
+            pointer-events: none !important;
           }
         `)
       }
