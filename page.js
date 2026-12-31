@@ -3260,6 +3260,8 @@ const configureCss = (() => {
           '#offer-module',
           // Products panels
           'ytd-engagement-panel-section-list-renderer[target-id^="shopping_panel_for_entry_point_"]',
+          // In-video products overlay
+          '#movie_player .ytp-timely-shelf-overlay',
           // Related video products row
           `#related yt-lockup-view-model .ytContentMetadataViewModelMetadataRow:has(> .ytContentMetadataViewModelBadge path[d="${Svgs.SHOPPING_BAG_PATH}"])`,
         )
