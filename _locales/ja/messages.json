@@ -418,7 +418,7 @@
     }
   },
   "invalidSettingsSchemaVersion": {
-    "message": "Missing or invalid settings format version. Select a settings export created using Export settings"
+    "message": "設定形式のバージョンがないか、無効です。「設定をエクスポート」で作成したファイルを選択してください"
   },
   "large": {
     "message": "大"
@@ -568,10 +568,10 @@
     "message": "設定"
   },
   "settingsExportFailed": {
-    "message": "Settings could not be exported. Please try again."
+    "message": "設定をエクスポートできませんでした。もう一度お試しください。"
   },
   "settingsExtensionMismatch": {
-    "message": "This settings file is not for this extension. Select a settings export created by this extension."
+    "message": "この設定ファイルはこの拡張機能のものではありません。この拡張機能でエクスポートした設定ファイルを選択してください。"
   },
   "settingsImportFailed": {
     "message": "インポートに失敗しました。このブラウザーの設定は変更されていません。もう一度お試しください"
@@ -580,7 +580,7 @@
     "message": "設定がインポートされました"
   },
   "settingsMigrationFailed": {
-    "message": "This settings file could not be converted to the current format. No settings were changed."
+    "message": "この設定ファイルを現在の形式に変換できませんでした。設定は変更されていません。"
   },
   "settingsNotImported": {
     "message": "設定はインポートされませんでした"
@@ -622,7 +622,7 @@
     "message": "透明"
   },
   "unknownSettings": {
-    "message": "不明な設定: $KEYS$",
+    "message": "このファイルには、このバージョンで認識できない設定が含まれています: $KEYS$。インポートする前に拡張機能を更新してください。",
     "placeholders": {
       "KEYS": {
         "content": "$1"
@@ -630,7 +630,7 @@
     }
   },
   "unsupportedSettingsSchemaVersion": {
-    "message": "This settings file uses an unsupported format. Update the extension and try again."
+    "message": "この設定ファイルの形式はサポートされていません。拡張機能を更新して、もう一度お試しください。"
   },
   "useSquareCorners": {
     "message": "サムネイルと動画の角を四角にする"
